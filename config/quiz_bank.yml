@@ -1,0 +1,965 @@
+# Static quiz bank used to build challenges.
+#
+# Structure: category > level (1 = beginner, 2 = intermediate, 3 = advanced) > questions.
+# Each question has one `correct` answer and exactly three `wrong` ones, so every
+# question always ends up with four propositions and a single correct answer.
+# Categories must match Challenge::CATEGORIES and levels Challenge::LEVELS.
+# Each category and level has ten questions: five topics with two variants each.
+# Question IDs are unique across the bank.
+
+Ruby:
+  1:
+    - id: ruby_1_output_01
+      topic: output
+      question: "Which method prints text followed by a newline?"
+      correct: "puts"
+      wrong: ["echo", "console.log", "say"]
+
+    - id: ruby_1_strings_01
+      topic: strings
+      question: "What does \"ruby\".upcase return?"
+      correct: "\"RUBY\""
+      wrong: ["\"Ruby\"", "\"ruby\"", "nil"]
+
+    - id: ruby_1_methods_01
+      topic: methods
+      question: "Which keyword defines a method?"
+      correct: "def"
+      wrong: ["function", "fn", "method"]
+
+    - id: ruby_1_arrays_01
+      topic: arrays
+      question: "What does [1, 2, 3].length return?"
+      correct: "3"
+      wrong: ["2", "6", "1"]
+
+    - id: ruby_1_comments_01
+      topic: comments
+      question: "Which character starts a single-line comment in Ruby?"
+      correct: "#"
+      wrong: ["//", "--", "%%"]
+
+    - id: ruby_1_output_02
+      topic: output
+      question: "Which method displays text without automatically adding a newline?"
+      correct: "print"
+      wrong: ["puts", "return", "gets"]
+
+    - id: ruby_1_strings_02
+      topic: strings
+      question: "What does \"HELLO\".downcase return?"
+      correct: "\"hello\""
+      wrong: ["\"HELLO\"", "\"Hello\"", "nil"]
+
+    - id: ruby_1_methods_02
+      topic: methods
+      question: "Which keyword closes a standard method definition in Ruby?"
+      correct: "end"
+      wrong: ["stop", "close", "finish"]
+
+    - id: ruby_1_arrays_02
+      topic: arrays
+      question: "What does [10, 20, 30].first return?"
+      correct: "10"
+      wrong: ["20", "30", "0"]
+
+    - id: ruby_1_comments_02
+      topic: comments
+      question: "What happens to code placed after # on a line outside a string?"
+      correct: "Ruby ignores it"
+      wrong: ["Ruby executes it", "Ruby prints it", "Ruby creates a variable"]
+
+  2:
+    - id: ruby_2_enumerable_map_01
+      topic: enumerable_map
+      question: "What does [1, 2, 3].map { |n| n * 2 } return?"
+      correct: "[2, 4, 6]"
+      wrong: ["[1, 2, 3]", "12", "nil"]
+    - id: ruby_2_enumerable_select_01
+      topic: enumerable_select
+      question: "Which method keeps only the elements for which the block returns true?"
+      correct: "select"
+      wrong: ["map", "reduce", "each"]
+    - id: ruby_2_symbols_01
+      topic: symbols
+      question: "What is a Ruby symbol?"
+      correct: "An immutable, reusable identifier such as :name"
+      wrong: ["A mutable string", "A kind of number", "A reserved keyword"]
+    - id: ruby_2_nil_conversion_01
+      topic: nil_conversion
+      question: "What does nil.to_a return?"
+      correct: "[]"
+      wrong: ["nil", "[nil]", "It raises an error"]
+    - id: ruby_2_interpolation_01
+      topic: interpolation
+      question: "How do you interpolate a variable called name in a string?"
+      correct: '"#{name}" with double quotes'
+      wrong: ['"${name}" with double quotes', "'#{name}' with single quotes", '"{{name}}" with double quotes']
+
+    - id: ruby_2_enumerable_map_02
+      topic: enumerable_map
+      question: "What does [2, 4].map { |n| n + 1 } return?"
+      correct: "[3, 5]"
+      wrong: ["[2, 4]", "[4, 8]", "[1, 1]"]
+    - id: ruby_2_enumerable_select_02
+      topic: enumerable_select
+      question: "What does [1, 2, 3, 4].select(&:even?) return?"
+      correct: "[2, 4]"
+      wrong: ["[1, 3]", "[false, true, false, true]", "4"]
+    - id: ruby_2_symbols_02
+      topic: symbols
+      question: "Which expression is a Ruby symbol literal?"
+      correct: ":pending"
+      wrong: ["\"pending\"", "[:pending]", "%w[pending]"]
+    - id: ruby_2_nil_conversion_02
+      topic: nil_conversion
+      question: "What does nil.to_h return?"
+      correct: "{}"
+      wrong: ["[]", "nil", "{ nil => nil }"]
+    - id: ruby_2_interpolation_02
+      topic: interpolation
+      question: "If count = 3, what does \"Items: #{count}\" evaluate to?"
+      correct: "Items: 3"
+      wrong: ["Items: #{count}", "Items: count", "3 Items"]
+  3:
+    - id: ruby_3_comparable_01
+      topic: comparable
+      question: "Which method must a class define to include Comparable?"
+      correct: "<=>"
+      wrong: ["==", "compare", "<<"]
+    - id: ruby_3_lambdas_and_procs_01
+      topic: lambdas_and_procs
+      question: "What is the main difference between a lambda and a proc?"
+      correct: "A lambda enforces its number of arguments, a proc does not"
+      wrong: ["A proc enforces its number of arguments, a lambda does not", "A lambda cannot be called", "There is no difference"]
+    - id: ruby_3_freezing_01
+      topic: freezing
+      question: "What does Object#freeze do?"
+      correct: "It prevents further modification of the object"
+      wrong: ["It deletes the object", "It turns the object into a constant", "It copies the object"]
+    - id: ruby_3_method_missing_01
+      topic: method_missing
+      question: "When is method_missing called?"
+      correct: "When an object receives a message it does not respond to"
+      wrong: ["When a method is defined twice", "When a method is overridden", "When an object is garbage collected"]
+    - id: ruby_3_reduce_01
+      topic: reduce
+      question: "What does [1, 2, 3].reduce(:+) return?"
+      correct: "6"
+      wrong: ["[1, 2, 3]", "123", "nil"]
+
+    - id: ruby_3_comparable_02
+      topic: comparable
+      question: "If a class includes Comparable, what should a <=> b return when a sorts before b?"
+      correct: "A negative integer"
+      wrong: ["Zero", "A positive integer", "true"]
+    - id: ruby_3_lambdas_and_procs_02
+      topic: lambdas_and_procs
+      question: "Which callable treats return inside its body as a return from the callable itself?"
+      correct: "A lambda"
+      wrong: ["A non-lambda proc created by proc", "A non-lambda proc created by Proc.new", "A regular block passed directly to each"]
+    - id: ruby_3_freezing_02
+      topic: freezing
+      question: "What happens with items = [1].freeze; items << 2?"
+      correct: "It raises FrozenError"
+      wrong: ["The same array becomes [1, 2]", "It returns a new array [1, 2]", "It returns nil"]
+    - id: ruby_3_method_missing_02
+      topic: method_missing
+      question: "Which method should accompany method_missing so respond_to? recognizes dynamically handled names?"
+      correct: "respond_to_missing?"
+      wrong: ["singleton_method_added", "const_missing", "method_added"]
+    - id: ruby_3_reduce_02
+      topic: reduce
+      question: "What does [2, 3, 4].reduce(1, :*) return?"
+      correct: "24"
+      wrong: ["9", "10", "0"]
+
+OOP:
+  1:
+    - id: oop_1_classes_01
+      topic: classes
+      question: "What is a class?"
+      correct: "A blueprint used to create objects"
+      wrong: ["A single object", "A variable", "A database table"]
+    - id: oop_1_instantiation_01
+      topic: instantiation
+      question: "How do you create an instance of a class named Dog?"
+      correct: "Dog.new"
+      wrong: ["new Dog", "Dog.create_instance", "Dog.build!"]
+    - id: oop_1_instance_variables_01
+      topic: instance_variables
+      question: "Which prefix identifies an instance variable?"
+      correct: "@"
+      wrong: ["@@", "$", "&"]
+    - id: oop_1_initialization_01
+      topic: initialization
+      question: "Which method runs automatically when an object is created with new?"
+      correct: "initialize"
+      wrong: ["constructor", "build", "setup"]
+    - id: oop_1_encapsulation_01
+      topic: encapsulation
+      question: "What is encapsulation?"
+      correct: "Hiding the internal state of an object behind its methods"
+      wrong: ["Creating subclasses", "Running code in parallel", "Converting one type into another"]
+
+    - id: oop_1_classes_02
+      topic: classes
+      question: "What does class Dog; end define in Ruby when Dog does not yet exist?"
+      correct: "A class named Dog"
+      wrong: ["An instance of Dog", "A method named Dog", "An instance variable named Dog"]
+    - id: oop_1_instantiation_02
+      topic: instantiation
+      question: "If Bike is a Ruby class, what does Bike.new normally return?"
+      correct: "An instance of Bike"
+      wrong: ["The Bike class itself", "The string \"Bike\"", "The initialize method"]
+    - id: oop_1_instance_variables_02
+      topic: instance_variables
+      question: "Which assignment stores a value on the current Ruby object?"
+      correct: "@name = \"Ada\""
+      wrong: ["name = \"Ada\"", "@@name = \"Ada\"", "$name = \"Ada\""]
+    - id: oop_1_initialization_02
+      topic: initialization
+      question: "With def initialize(name); @name = name; end, what value does User.new(\"Ada\") store in @name?"
+      correct: "\"Ada\""
+      wrong: ["\"User\"", "nil", "The User class"]
+    - id: oop_1_encapsulation_02
+      topic: encapsulation
+      question: "Which design lets a BankAccount enforce its balance rules?"
+      correct: "Expose deposit and withdraw methods that validate changes"
+      wrong: ["Let callers write the balance directly", "Require each caller to maintain a separate balance", "Expose a public setter that accepts every value"]
+  2:
+    - id: oop_2_inheritance_01
+      topic: inheritance
+      question: "What does inheritance allow?"
+      correct: "A class to reuse the behavior of a parent class"
+      wrong: ["Two objects to share the same memory", "A class to be instantiated only once", "Private methods to become public"]
+    - id: oop_2_subclass_syntax_01
+      topic: subclass_syntax
+      question: "Which syntax makes Dog inherit from Animal in Ruby?"
+      correct: "class Dog < Animal"
+      wrong: ["class Dog extends Animal", "class Dog : Animal", "class Dog inherits Animal"]
+    - id: oop_2_super_01
+      topic: super
+      question: "What does super do inside a method?"
+      correct: "It calls the same method in the parent class"
+      wrong: ["It creates a subclass", "It makes the method public", "It deletes the parent method"]
+    - id: oop_2_attribute_readers_01
+      topic: attribute_readers
+      question: "What does attr_reader :name define?"
+      correct: "A getter method called name"
+      wrong: ["A setter method called name", "A class variable called name", "A constant called name"]
+    - id: oop_2_polymorphism_01
+      topic: polymorphism
+      question: "What is polymorphism?"
+      correct: "Different objects responding to the same message in their own way"
+      wrong: ["Having one class per file", "Making every attribute public", "Copying an object"]
+
+    - id: oop_2_inheritance_02
+      topic: inheritance
+      question: "If Dog inherits from Animal and does not override eat, which implementation does Dog.new.eat use?"
+      correct: "Animal's eat method"
+      wrong: ["An automatically generated Dog method", "The Animal constructor", "No implementation because inheritance excludes instance methods"]
+    - id: oop_2_subclass_syntax_02
+      topic: subclass_syntax
+      question: "In class Car < Vehicle; end, which class is Car's direct superclass?"
+      correct: "Vehicle"
+      wrong: ["Car", "Object", "Class"]
+    - id: oop_2_super_02
+      topic: super
+      question: "What arguments does super() pass to the superclass method?"
+      correct: "No arguments"
+      wrong: ["All arguments received by the overriding method", "Only the first received argument", "Only the keyword arguments"]
+    - id: oop_2_attribute_readers_02
+      topic: attribute_readers
+      question: "After attr_reader :age, which call reads @age through the public accessor?"
+      correct: "person.age"
+      wrong: ["person.age(20)", "person.age = 20", "person.read_age"]
+    - id: oop_2_polymorphism_02
+      topic: polymorphism
+      question: "A report calls render on either an HtmlRenderer or a PdfRenderer. Which principle lets each respond in its own way?"
+      correct: "Polymorphism"
+      wrong: ["Encapsulation", "Memoization", "Initialization"]
+  3:
+    - id: oop_3_module_include_01
+      topic: module_include
+      question: "What does include SomeModule do inside a class?"
+      correct: "It adds the module's methods as instance methods"
+      wrong: ["It adds the module's methods as class methods", "It copies the module's file", "It makes the class inherit from the module's parent"]
+    - id: oop_3_module_extend_01
+      topic: module_extend
+      question: "What does extend SomeModule do inside a class?"
+      correct: "It adds the module's methods as class methods"
+      wrong: ["It adds the module's methods as instance methods", "It makes the class abstract", "It deletes the module"]
+    - id: oop_3_single_responsibility_01
+      topic: single_responsibility
+      question: "What does the Single Responsibility Principle state?"
+      correct: "A class should have only one reason to change"
+      wrong: ["A class should have only one method", "A method should return only one value", "A file should contain only one class"]
+    - id: oop_3_composition_01
+      topic: composition
+      question: "What does \"composition over inheritance\" recommend?"
+      correct: "Building objects by combining other objects rather than extending a parent class"
+      wrong: ["Never using classes", "Always using deep inheritance chains", "Writing all code in one class"]
+    - id: oop_3_method_visibility_01
+      topic: method_visibility
+      question: "What is the difference between private and protected methods in Ruby?"
+      correct: "A protected method can be called with an explicit receiver from another instance of the same class, a private one cannot"
+      wrong: ["Protected methods can be called from anywhere, private ones only from subclasses", "There is no difference", "Protected methods are class methods"]
+
+    - id: oop_3_module_include_02
+      topic: module_include
+      question: "A module defines an instance method speak. After class Dog; include Speech; end, which expression calls it?"
+      correct: "Dog.new.speak"
+      wrong: ["Dog.speak", "Speech.speak", "Dog.new.include(Speech)"]
+    - id: oop_3_module_extend_02
+      topic: module_extend
+      question: "A module defines an instance method build. After class Widget; extend Factory; end, which expression calls it?"
+      correct: "Widget.build"
+      wrong: ["Widget.new.build", "Factory.build", "Widget.build?"]
+    - id: oop_3_single_responsibility_02
+      topic: single_responsibility
+      question: "A class calculates invoices and emails them. Which refactoring gives each responsibility its own place?"
+      correct: "Extract email delivery into a separate class"
+      wrong: ["Move both tasks into the constructor", "Rename the class without splitting its behavior", "Make both methods private"]
+    - id: oop_3_composition_02
+      topic: composition
+      question: "A Car delegates start to an injected Engine object. What relationship does this illustrate?"
+      correct: "Composition"
+      wrong: ["Class inheritance", "Method overriding", "Class reopening"]
+    - id: oop_3_method_visibility_02
+      topic: method_visibility
+      question: "Which non-public visibility allows a Ruby instance method to call a peer object's method through an explicit receiver when both objects belong to the defining class?"
+      correct: "protected"
+      wrong: ["private", "public", "module_function"]
+
+SQL:
+  1:
+    - id: sql_1_select_01
+      topic: select
+      question: "Which statement reads data from a table?"
+      correct: "SELECT"
+      wrong: ["GET", "READ", "FETCH"]
+    - id: sql_1_where_01
+      topic: where
+      question: "Which clause filters rows?"
+      correct: "WHERE"
+      wrong: ["ORDER BY", "GROUP BY", "LIMIT"]
+    - id: sql_1_order_by_01
+      topic: order_by
+      question: "Which clause sorts the results?"
+      correct: "ORDER BY"
+      wrong: ["SORT BY", "GROUP BY", "ARRANGE"]
+    - id: sql_1_insert_01
+      topic: insert
+      question: "Which statement adds a new row?"
+      correct: "INSERT INTO"
+      wrong: ["ADD ROW", "APPEND", "PUT"]
+    - id: sql_1_count_01
+      topic: count
+      question: "What does SELECT COUNT(*) FROM users return?"
+      correct: "The number of rows in the users table"
+      wrong: ["All the user names", "The sum of the user ids", "The last user"]
+
+    - id: sql_1_select_02
+      topic: select
+      question: "Which query reads only the email column from users?"
+      correct: "SELECT email FROM users"
+      wrong: ["SELECT users FROM email", "SELECT * FROM users", "INSERT INTO users (email)"]
+    - id: sql_1_where_02
+      topic: where
+      question: "Which query returns only orders whose total exceeds 100?"
+      correct: "SELECT * FROM orders WHERE total > 100"
+      wrong: ["SELECT * FROM orders ORDER BY total", "SELECT * FROM orders WHERE total < 100", "SELECT * FROM orders LIMIT 100"]
+    - id: sql_1_order_by_02
+      topic: order_by
+      question: "Which clause sorts prices from highest to lowest?"
+      correct: "ORDER BY price DESC"
+      wrong: ["ORDER BY price ASC", "GROUP BY price", "WHERE price DESC"]
+    - id: sql_1_insert_02
+      topic: insert
+      question: "Which statement creates a row with name Ada in users?"
+      correct: "INSERT INTO users (name) VALUES ('Ada')"
+      wrong: ["UPDATE users SET name = 'Ada'", "SELECT 'Ada' FROM users", "DELETE FROM users WHERE name = 'Ada'"]
+    - id: sql_1_count_02
+      topic: count
+      question: "What does COUNT(*) return for an empty table with no GROUP BY?"
+      correct: "0"
+      wrong: ["NULL", "1", "No result row"]
+  2:
+    - id: sql_2_primary_keys_01
+      topic: primary_keys
+      question: "What is a primary key?"
+      correct: "A column that uniquely identifies each row"
+      wrong: ["A column that can be empty", "A column that stores passwords", "An index on every column"]
+    - id: sql_2_foreign_keys_01
+      topic: foreign_keys
+      question: "What is a foreign key?"
+      correct: "A column that references the primary key of another table"
+      wrong: ["A column that is encrypted", "A column stored in another database", "A duplicate of the primary key"]
+    - id: sql_2_inner_joins_01
+      topic: inner_joins
+      question: "What does an INNER JOIN return?"
+      correct: "Only the rows with matching values in both tables"
+      wrong: ["All the rows from both tables", "Only the rows without a match", "The first table without its columns"]
+    - id: sql_2_group_by_01
+      topic: group_by
+      question: "What is GROUP BY used for?"
+      correct: "To aggregate rows sharing a value, for example with COUNT"
+      wrong: ["To sort rows alphabetically", "To delete duplicate tables", "To rename columns"]
+    - id: sql_2_having_01
+      topic: having
+      question: "What is the difference between WHERE and HAVING?"
+      correct: "WHERE filters rows before grouping, HAVING filters groups after aggregation"
+      wrong: ["HAVING filters rows before grouping, WHERE filters groups", "They are identical", "HAVING only works with INSERT"]
+
+    - id: sql_2_primary_keys_02
+      topic: primary_keys
+      question: "Can a PostgreSQL primary key contain NULL?"
+      correct: "No, every primary-key column must be non-NULL"
+      wrong: ["Yes, exactly one row may have NULL", "Yes, if the table has no foreign keys", "Yes, if the key has only one column"]
+    - id: sql_2_foreign_keys_02
+      topic: foreign_keys
+      question: "With an enforced foreign key from orders.user_id to users.id, what happens when an order references a nonexistent user ID?"
+      correct: "The database rejects the insert"
+      wrong: ["The database inserts a matching user", "The database replaces the ID with zero", "The database silently removes the constraint"]
+    - id: sql_2_inner_joins_02
+      topic: inner_joins
+      question: "An INNER JOIN pairs orders with users on user ID. What happens to a user with no matching orders?"
+      correct: "That user contributes no result rows"
+      wrong: ["That user appears once with NULL order columns", "That user appears once per order overall", "The query always fails"]
+    - id: sql_2_group_by_02
+      topic: group_by
+      question: "Which query counts orders for each customer_id?"
+      correct: "SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id"
+      wrong: ["SELECT COUNT(*) FROM orders", "SELECT customer_id FROM orders ORDER BY customer_id", "SELECT DISTINCT customer_id FROM orders"]
+    - id: sql_2_having_02
+      topic: having
+      question: "Which clause keeps only groups with at least three rows?"
+      correct: "HAVING COUNT(*) >= 3"
+      wrong: ["WHERE COUNT(*) >= 3", "ORDER BY COUNT(*)", "LIMIT 3"]
+  3:
+    - id: sql_3_left_joins_01
+      topic: left_joins
+      question: "What does a LEFT JOIN return?"
+      correct: "All rows from the left table, with NULL where the right table has no match"
+      wrong: ["Only rows present in both tables", "Only rows missing from the left table", "All rows from the right table only"]
+    - id: sql_3_indexes_01
+      topic: indexes
+      question: "What is the purpose of an index?"
+      correct: "To speed up lookups on a column, at the cost of slower writes and more storage"
+      wrong: ["To encrypt a column", "To duplicate a table", "To limit the number of rows"]
+    - id: sql_3_transactions_01
+      topic: transactions
+      question: "What is a transaction?"
+      correct: "A group of statements that all succeed or all fail together"
+      wrong: ["A single SELECT statement", "A backup of the database", "A permanent lock on a table"]
+    - id: sql_3_n_plus_one_01
+      topic: n_plus_one
+      question: "What is an N+1 query problem?"
+      correct: "One query to load a list, then one extra query for each item of the list"
+      wrong: ["A query that returns N+1 columns", "A query that joins N+1 tables", "A query that always runs twice"]
+    - id: sql_3_null_comparisons_01
+      topic: null_comparisons
+      question: "What does WHERE column = NULL return?"
+      correct: "No rows, because a comparison with NULL is never true (use IS NULL)"
+      wrong: ["All rows where the column is empty", "All rows of the table", "An error in every database"]
+
+    - id: sql_3_left_joins_02
+      topic: left_joins
+      question: "In users LEFT JOIN orders ON users.id = orders.user_id, what appears in orders.id for a user with no order?"
+      correct: "NULL"
+      wrong: ["0", "The user's ID", "An empty string"]
+    - id: sql_3_indexes_02
+      topic: indexes
+      question: "Which index directly supports lookups with WHERE email = 'ada@example.com'?"
+      correct: "An index on email"
+      wrong: ["An index on created_at", "An index on last_name", "An index on the length of phone_number"]
+    - id: sql_3_transactions_02
+      topic: transactions
+      question: "After two successful updates in one uncommitted transaction, what does ROLLBACK do?"
+      correct: "Reverts both updates"
+      wrong: ["Commits the first update only", "Reverts only the second update", "Creates a savepoint after both updates"]
+    - id: sql_3_n_plus_one_02
+      topic: n_plus_one
+      question: "One query loads 20 orders and the program issues one separate customer query per order. How many queries run?"
+      correct: "21"
+      wrong: ["20", "2", "40"]
+    - id: sql_3_null_comparisons_02
+      topic: null_comparisons
+      question: "Which predicate matches rows where deleted_at is NULL?"
+      correct: "deleted_at IS NULL"
+      wrong: ["deleted_at = NULL", "deleted_at <> NULL", "deleted_at IS NOT NULL"]
+
+HTML/CSS:
+  1:
+    - id: html_css_1_headings_01
+      topic: headings
+      question: "Which tag defines the largest heading?"
+      correct: "<h1>"
+      wrong: ["<h6>", "<head>", "<title>"]
+    - id: html_css_1_links_01
+      topic: links
+      question: "Which attribute holds the destination of a link?"
+      correct: "href"
+      wrong: ["src", "link", "url"]
+    - id: html_css_1_lists_01
+      topic: lists
+      question: "Which tag creates an unordered list?"
+      correct: "<ul>"
+      wrong: ["<ol>", "<li>", "<list>"]
+    - id: html_css_1_text_color_01
+      topic: text_color
+      question: "Which CSS property changes the text color?"
+      correct: "color"
+      wrong: ["text-color", "font-color", "foreground"]
+    - id: html_css_1_images_01
+      topic: images
+      question: "Which tag displays an image?"
+      correct: "<img>"
+      wrong: ["<image>", "<picture-src>", "<src>"]
+
+    - id: html_css_1_headings_02
+      topic: headings
+      question: "Which element represents a heading one level below h1?"
+      correct: "<h2>"
+      wrong: ["<p>", "<header>", "<strong>"]
+    - id: html_css_1_links_02
+      topic: links
+      question: "Which markup links the text Help to /help?"
+      correct: "<a href=\"/help\">Help</a>"
+      wrong: ["<a src=\"/help\">Help</a>", "<a alt=\"/help\">Help</a>", "<a id=\"/help\">Help</a>"]
+    - id: html_css_1_lists_02
+      topic: lists
+      question: "Which tag represents an item inside a ul?"
+      correct: "<li>"
+      wrong: ["<ol>", "<td>", "<dd>"]
+    - id: html_css_1_text_color_02
+      topic: text_color
+      question: "Which declaration makes text blue?"
+      correct: "color: blue;"
+      wrong: ["background-color: blue;", "border-color: blue;", "outline-color: blue;"]
+    - id: html_css_1_images_02
+      topic: images
+      question: "Which attribute supplies the URL of an image in a basic img element?"
+      correct: "src"
+      wrong: ["href", "alt", "title"]
+  2:
+    - id: html_css_2_class_selectors_01
+      topic: class_selectors
+      question: "Which selector targets elements with the class \"card\"?"
+      correct: ".card"
+      wrong: ["#card", "card", "*card"]
+    - id: html_css_2_box_model_01
+      topic: box_model
+      question: "In the CSS box model, what is the order from the inside out?"
+      correct: "Content, padding, border, margin"
+      wrong: ["Content, margin, padding, border", "Margin, border, padding, content", "Padding, content, border, margin"]
+    - id: html_css_2_flexbox_01
+      topic: flexbox
+      question: "What does display: flex do on a container?"
+      correct: "It lays out its children in a flexible row or column"
+      wrong: ["It hides the container", "It makes the text flexible", "It removes the children's margins"]
+    - id: html_css_2_semantic_navigation_01
+      topic: semantic_navigation
+      question: "Which semantic element is meant for the main navigation links?"
+      correct: "<nav>"
+      wrong: ["<div>", "<span>", "<links>"]
+    - id: html_css_2_media_queries_01
+      topic: media_queries
+      question: "What is a media query used for?"
+      correct: "To apply styles depending on conditions such as the screen width"
+      wrong: ["To load images faster", "To query a database", "To embed a video"]
+
+    - id: html_css_2_class_selectors_02
+      topic: class_selectors
+      question: "Which selector matches elements with both the card and featured classes?"
+      correct: ".card.featured"
+      wrong: [".card .featured", "#card#featured", "card.featured"]
+    - id: html_css_2_box_model_02
+      topic: box_model
+      question: "In the CSS box model, which layer lies between padding and margin?"
+      correct: "Border"
+      wrong: ["Content", "Line height", "Outline"]
+    - id: html_css_2_flexbox_02
+      topic: flexbox
+      question: "With display: flex and flex-direction: row, which property distributes items along the main axis?"
+      correct: "justify-content"
+      wrong: ["align-items", "align-self", "z-index"]
+    - id: html_css_2_semantic_navigation_02
+      topic: semantic_navigation
+      question: "Which semantic HTML element should wrap a major table of contents made of links?"
+      correct: "<nav>"
+      wrong: ["<footer>", "<figure>", "<address>"]
+    - id: html_css_2_media_queries_02
+      topic: media_queries
+      question: "Which media query applies styles when the viewport is at least 48rem wide?"
+      correct: "@media (min-width: 48rem)"
+      wrong: ["@media (max-width: 48rem)", "@media (min-height: 48rem)", "@media (orientation: portrait)"]
+  3:
+    - id: html_css_3_specificity_01
+      topic: specificity
+      question: "Which selector has the highest specificity?"
+      correct: "#header"
+      wrong: [".header", "div", "div p"]
+    - id: html_css_3_absolute_positioning_01
+      topic: absolute_positioning
+      question: "What does position: absolute position an element relative to?"
+      correct: "Its nearest positioned ancestor"
+      wrong: ["Its previous sibling", "Its normal position in the flow", "The bottom of the page"]
+    - id: html_css_3_grid_tracks_01
+      topic: grid_tracks
+      question: "What does grid-template-columns: repeat(3, 1fr) create?"
+      correct: "Three columns of equal width"
+      wrong: ["One column repeated three times in height", "Three rows of equal height", "Three columns of fixed 1px width"]
+    - id: html_css_3_mobile_first_01
+      topic: mobile_first
+      question: "What does a mobile-first approach mean in CSS?"
+      correct: "Base styles target small screens and min-width media queries add rules for larger ones"
+      wrong: ["The site only works on phones", "Desktop styles come first and are removed on mobile", "Images are only loaded on mobile"]
+    - id: html_css_3_custom_properties_01
+      topic: custom_properties
+      question: "How do you use a CSS custom property named --main-color?"
+      correct: "var(--main-color)"
+      wrong: ["$main-color", "get(--main-color)", "@main-color"]
+
+    - id: html_css_3_specificity_02
+      topic: specificity
+      question: "With equal origin, importance and layer, which selector wins on an element matching all four?"
+      correct: "#menu .item"
+      wrong: [".menu .item.active", "ul.menu li.item", ".item.active"]
+    - id: html_css_3_absolute_positioning_02
+      topic: absolute_positioning
+      question: "Given div { position: relative; } on a parent, what does top: 0 align against for its absolutely positioned child with zero margin?"
+      correct: "The top padding edge of the positioned parent"
+      wrong: ["The top margin edge of the parent", "The top edge of the viewport in every case", "The bottom content edge of the parent"]
+    - id: html_css_3_grid_tracks_02
+      topic: grid_tracks
+      question: "What does grid-template-columns: 2fr 1fr specify?"
+      correct: "Two tracks with a 2-to-1 flexible sizing ratio"
+      wrong: ["Three equal tracks", "Two fixed-width tracks in pixels", "A single track spanning three rows"]
+    - id: html_css_3_mobile_first_02
+      topic: mobile_first
+      question: "Which pattern follows a mobile-first stylesheet?"
+      correct: "Set narrow-screen defaults and enhance them with min-width queries"
+      wrong: ["Set wide-screen defaults and override them with max-width queries", "Use separate HTML documents for every viewport width", "Set all layouts using print queries"]
+    - id: html_css_3_custom_properties_02
+      topic: custom_properties
+      question: "Which declaration uses --accent and falls back to navy if it is undefined?"
+      correct: "color: var(--accent, navy);"
+      wrong: ["color: var(navy, --accent);", "color: --accent(navy);", "color: calc(--accent, navy);"]
+
+JavaScript:
+  1:
+    - id: javascript_1_const_bindings_01
+      topic: const_bindings
+      question: "Which keyword declares a variable that cannot be reassigned?"
+      correct: "const"
+      wrong: ["let", "var", "final"]
+    - id: javascript_1_typeof_01
+      topic: typeof
+      question: "What does typeof \"hello\" return?"
+      correct: "\"string\""
+      wrong: ["\"text\"", "\"char\"", "\"object\""]
+    - id: javascript_1_array_push_01
+      topic: array_push
+      question: "Which array method adds an element at the end?"
+      correct: "push"
+      wrong: ["pop", "shift", "unshift"]
+    - id: javascript_1_strict_equality_01
+      topic: strict_equality
+      question: "What does the === operator do?"
+      correct: "It compares both value and type"
+      wrong: ["It assigns a value", "It compares only the value", "It compares memory addresses"]
+    - id: javascript_1_line_comments_01
+      topic: line_comments
+      question: "Which characters start a single-line comment in JavaScript?"
+      correct: "//"
+      wrong: ["#", "--", "%%"]
+
+    - id: javascript_1_const_bindings_02
+      topic: const_bindings
+      question: "With const items = []; which operation is allowed?"
+      correct: "items.push(1)"
+      wrong: ["items = [1]", "items = null", "const items = [1] in the same scope"]
+    - id: javascript_1_typeof_02
+      topic: typeof
+      question: "What does typeof false return?"
+      correct: "\"boolean\""
+      wrong: ["\"false\"", "\"number\"", "\"object\""]
+    - id: javascript_1_array_push_02
+      topic: array_push
+      question: "After const values = [1, 2]; values.push(3); what is values?"
+      correct: "[1, 2, 3]"
+      wrong: ["[3, 1, 2]", "[1, 2]", "[3]"]
+    - id: javascript_1_strict_equality_02
+      topic: strict_equality
+      question: "What does 5 === \"5\" evaluate to?"
+      correct: "false"
+      wrong: ["true", "undefined", "\"5\""]
+    - id: javascript_1_line_comments_02
+      topic: line_comments
+      question: "In let total = 4; // total = 9; what is total after this line?"
+      correct: "4"
+      wrong: ["9", "undefined", "13"]
+  2:
+    - id: javascript_2_array_map_01
+      topic: array_map
+      question: "What does [1, 2, 3].map(n => n * 2) return?"
+      correct: "[2, 4, 6]"
+      wrong: ["[1, 2, 3]", "12", "undefined"]
+    - id: javascript_2_event_listeners_01
+      topic: event_listeners
+      question: "What does addEventListener do?"
+      correct: "It runs a function when an event occurs on an element"
+      wrong: ["It adds an element to the page", "It listens to the server", "It creates a new event type"]
+    - id: javascript_2_arrow_this_01
+      topic: arrow_this
+      question: "What is special about an arrow function regarding this?"
+      correct: "It does not have its own this"
+      wrong: ["It always refers to window", "It can only be used in classes", "It has two this values"]
+    - id: javascript_2_json_parsing_01
+      topic: json_parsing
+      question: "What does JSON.parse do?"
+      correct: "It converts a JSON string into a JavaScript object"
+      wrong: ["It converts an object into a JSON string", "It validates HTML", "It sends a request"]
+    - id: javascript_2_fetch_01
+      topic: fetch
+      question: "What does fetch return?"
+      correct: "A Promise"
+      wrong: ["A string", "An array", "A DOM element"]
+
+    - id: javascript_2_array_map_02
+      topic: array_map
+      question: "What does [3, 5].map(n => n - 1) return?"
+      correct: "[2, 4]"
+      wrong: ["[3, 5]", "[4, 6]", "[1, 1]"]
+    - id: javascript_2_event_listeners_02
+      topic: event_listeners
+      question: "Which call registers handleClick for future click events on button?"
+      correct: "button.addEventListener(\"click\", handleClick)"
+      wrong: ["button.addEventListener(\"click\", handleClick())", "button.removeEventListener(\"click\", handleClick)", "button.addEventListener(handleClick, \"click\")"]
+    - id: javascript_2_arrow_this_02
+      topic: arrow_this
+      question: "Where does an arrow function take its this value from?"
+      correct: "The enclosing lexical scope"
+      wrong: ["The object on which the arrow is called", "Its first argument", "The nearest event target"]
+    - id: javascript_2_json_parsing_02
+      topic: json_parsing
+      question: "What does JSON.parse(\"[1,2]\") return?"
+      correct: "The array [1, 2]"
+      wrong: ["The string \"[1,2]\"", "The number 2", "An object with a property named \"[1,2]\""]
+    - id: javascript_2_fetch_02
+      topic: fetch
+      question: "If fetch receives a normal HTTP 404 response, what happens to its promise?"
+      correct: "It fulfills with a Response whose ok is false"
+      wrong: ["It rejects solely because the status is 404", "It fulfills with undefined", "It fulfills with the parsed JSON body"]
+  3:
+    - id: javascript_3_closures_01
+      topic: closures
+      question: "What is a closure?"
+      correct: "A function that remembers the variables of its outer scope"
+      wrong: ["A function that cannot be called", "A way to close the browser tab", "A block that ends a loop"]
+    - id: javascript_3_await_01
+      topic: await
+      question: "What does await do inside an async function?"
+      correct: "It pauses the function until a promise settles"
+      wrong: ["It blocks the whole browser", "It cancels the promise", "It makes the function synchronous for every caller"]
+    - id: javascript_3_event_loop_01
+      topic: event_loop
+      question: "What does the event loop do?"
+      correct: "It runs queued callbacks when the call stack is empty"
+      wrong: ["It repeats the same function forever", "It loops over DOM events only", "It compiles the code"]
+    - id: javascript_3_var_hoisting_01
+      topic: var_hoisting
+      question: "What does console.log(a); var a = 1; print?"
+      correct: "undefined"
+      wrong: ["1", "null", "It throws a ReferenceError"]
+    - id: javascript_3_loose_equality_01
+      topic: loose_equality
+      question: "What does 0 == \"0\" return?"
+      correct: "true"
+      wrong: ["false", "undefined", "It throws a TypeError"]
+
+    - id: javascript_3_closures_02
+      topic: closures
+      question: "A function returns () => x after defining let x = 7. What does calling the returned function produce?"
+      correct: "7"
+      wrong: ["undefined", "A ReferenceError", "The string \"x\""]
+    - id: javascript_3_await_02
+      topic: await
+      question: "What value is assigned by const value = await Promise.resolve(6) inside an async function?"
+      correct: "6"
+      wrong: ["A pending Promise", "undefined", "The Promise constructor"]
+    - id: javascript_3_event_loop_02
+      topic: event_loop
+      question: "What is the log order for console.log(\"A\"); setTimeout(() => console.log(\"B\"), 0); console.log(\"C\");?"
+      correct: "A, C, B"
+      wrong: ["A, B, C", "B, A, C", "C, B, A"]
+    - id: javascript_3_var_hoisting_02
+      topic: var_hoisting
+      question: "Inside a function, what does reading a local var before its declaration's initializer runs produce?"
+      correct: "undefined"
+      wrong: ["A ReferenceError", "null", "The value from the initializer"]
+    - id: javascript_3_loose_equality_02
+      topic: loose_equality
+      question: "What does false == 0 evaluate to?"
+      correct: "true"
+      wrong: ["false", "undefined", "It throws TypeError"]
+
+Rails:
+  1:
+    - id: rails_1_app_creation_01
+      topic: app_creation
+      question: "Which command creates a new Rails application?"
+      correct: "rails new"
+      wrong: ["rails create", "rails init", "rails start"]
+    - id: rails_1_routes_file_01
+      topic: routes_file
+      question: "In which file are the routes defined?"
+      correct: "config/routes.rb"
+      wrong: ["app/routes.rb", "config/application.rb", "db/routes.rb"]
+    - id: rails_1_mvc_roles_01
+      topic: mvc_roles
+      question: "What does the M in MVC stand for?"
+      correct: "Model"
+      wrong: ["Module", "Method", "Middleware"]
+    - id: rails_1_running_migrations_01
+      topic: running_migrations
+      question: "Which command runs pending migrations?"
+      correct: "rails db:migrate"
+      wrong: ["rails db:run", "rails migrate:up", "rails db:seed"]
+    - id: rails_1_erb_views_01
+      topic: erb_views
+      question: "Which file extension is used for views with embedded Ruby?"
+      correct: ".html.erb"
+      wrong: [".rb", ".html.ruby", ".erb.css"]
+
+    - id: rails_1_app_creation_02
+      topic: app_creation
+      question: "Which command creates a new Rails application in a directory called catalog?"
+      correct: "rails new catalog"
+      wrong: ["rails server catalog", "rails console catalog", "rails db:create catalog"]
+    - id: rails_1_routes_file_02
+      topic: routes_file
+      question: "Where would you usually add get \"/about\", to: \"pages#about\"?"
+      correct: "config/routes.rb"
+      wrong: ["config/database.yml", "app/views/pages/about.html.erb", "db/schema.rb"]
+    - id: rails_1_mvc_roles_02
+      topic: mvc_roles
+      question: "In Rails MVC, which layer typically holds persistence rules and validations?"
+      correct: "Model"
+      wrong: ["View", "Controller", "Router"]
+    - id: rails_1_running_migrations_02
+      topic: running_migrations
+      question: "After adding a migration, which project command applies it to the current database?"
+      correct: "bin/rails db:migrate"
+      wrong: ["bin/rails db:rollback", "bin/rails routes", "bin/rails db:schema:dump"]
+    - id: rails_1_erb_views_02
+      topic: erb_views
+      question: "Which filename is an HTML ERB view template for the show action?"
+      correct: "show.html.erb"
+      wrong: ["show.rb", "show.html.css", "show.erb.rb"]
+  2:
+    - id: rails_2_has_many_01
+      topic: has_many
+      question: "What does has_many declare?"
+      correct: "A one-to-many association"
+      wrong: ["A database index", "A validation rule", "A route"]
+    - id: rails_2_strong_parameters_01
+      topic: strong_parameters
+      question: "What are strong parameters for?"
+      correct: "To whitelist which request parameters can be mass assigned"
+      wrong: ["To encrypt the parameters", "To make parameters required in the URL", "To speed up the controller"]
+    - id: rails_2_before_action_01
+      topic: before_action
+      question: "What does before_action do in a controller?"
+      correct: "It runs a method before the controller actions"
+      wrong: ["It runs a method after the view is rendered", "It defines a new route", "It validates the model"]
+    - id: rails_2_presence_validation_01
+      topic: presence_validation
+      question: "What does validates :name, presence: true do?"
+      correct: "It prevents saving a record when name is blank"
+      wrong: ["It makes name unique", "It creates a name column", "It capitalizes the name"]
+    - id: rails_2_migration_generation_01
+      topic: migration_generation
+      question: "What does rails generate migration create?"
+      correct: "A file describing a change of the database schema"
+      wrong: ["A new model class only", "A backup of the database", "A new controller"]
+
+    - id: rails_2_has_many_02
+      topic: has_many
+      question: "With has_many :books on Author, which call accesses an author's associated books?"
+      correct: "author.books"
+      wrong: ["author.book", "author.find_books!", "Author.books"]
+    - id: rails_2_strong_parameters_02
+      topic: strong_parameters
+      question: "What does params.require(:user).permit(:name) allow for mass assignment?"
+      correct: "The name attribute from user parameters"
+      wrong: ["Every attribute from user parameters", "The user ID only", "Every top-level parameter"]
+    - id: rails_2_before_action_02
+      topic: before_action
+      question: "How do you run :set_article before only the show action?"
+      correct: "before_action :set_article, only: :show"
+      wrong: ["after_action :set_article, only: :show", "before_action :set_article, except: :show", "skip_before_action :set_article, only: :show"]
+    - id: rails_2_presence_validation_02
+      topic: presence_validation
+      question: "With a presence validation on name, what does valid? return when name is an empty string and all other attributes are valid?"
+      correct: "false"
+      wrong: ["true", "nil", "The empty string"]
+    - id: rails_2_migration_generation_02
+      topic: migration_generation
+      question: "Which command generates a migration named AddStatusToOrders?"
+      correct: "bin/rails generate migration AddStatusToOrders"
+      wrong: ["bin/rails db:migrate AddStatusToOrders", "bin/rails routes AddStatusToOrders", "bin/rails generate controller AddStatusToOrders"]
+  3:
+    - id: rails_3_eager_loading_01
+      topic: eager_loading
+      question: "What problem does includes solve?"
+      correct: "N+1 queries, by eager loading associations"
+      wrong: ["Missing validations", "Slow asset compilation", "Duplicate routes"]
+    - id: rails_3_dependent_destroy_01
+      topic: dependent_destroy
+      question: "What does dependent: :destroy do on an association?"
+      correct: "It destroys the associated records when the parent is destroyed"
+      wrong: ["It prevents the parent from being destroyed", "It destroys the parent when a child is destroyed", "It only deletes the foreign key column"]
+    - id: rails_3_concerns_01
+      topic: concerns
+      question: "What is a Rails concern?"
+      correct: "A module used to share code between models or controllers"
+      wrong: ["A background job", "A database constraint", "A type of view"]
+    - id: rails_3_turbo_drive_01
+      topic: turbo_drive
+      question: "What does Turbo Drive do?"
+      correct: "It speeds up navigation by replacing the page body without a full reload"
+      wrong: ["It compiles the assets", "It generates the database schema", "It caches SQL queries"]
+    - id: rails_3_encrypted_credentials_01
+      topic: encrypted_credentials
+      question: "Where does Rails store encrypted secrets such as API keys?"
+      correct: "config/credentials.yml.enc"
+      wrong: ["config/secrets.txt", "db/seeds.rb", "app/assets/keys.yml"]
+
+    - id: rails_3_eager_loading_02
+      topic: eager_loading
+      question: "Which expression can preload posts before iterating through users to read user.posts?"
+      correct: "User.includes(:posts)"
+      wrong: ["User.order(:id)", "User.limit(100)", "User.distinct"]
+    - id: rails_3_dependent_destroy_02
+      topic: dependent_destroy
+      question: "With has_many :comments, dependent: :destroy, what happens to comment destroy callbacks when the parent is destroyed?"
+      correct: "Each comment's destroy callbacks participate in its destruction"
+      wrong: ["Callbacks run only on the parent", "Callbacks run only when the association was already loaded", "Callbacks are replaced by validations"]
+    - id: rails_3_concerns_02
+      topic: concerns
+      question: "Which module can simplify included hooks and class_methods in shared Rails model code?"
+      correct: "ActiveSupport::Concern"
+      wrong: ["ActiveRecord::Migration", "ActionView::Base", "Rails::Engine"]
+    - id: rails_3_turbo_drive_02
+      topic: turbo_drive
+      question: "When Turbo Drive handles a same-origin link visit and receives a normal HTML response, what does it typically replace?"
+      correct: "The page body using the fetched HTML"
+      wrong: ["Only the link that was clicked", "Only a matching Turbo Frame regardless of the link", "The database record referenced by the URL"]
+    - id: rails_3_encrypted_credentials_02
+      topic: encrypted_credentials
+      question: "Which command opens the default Rails encrypted credentials for editing?"
+      correct: "bin/rails credentials:edit"
+      wrong: ["bin/rails db:prepare", "bin/rails secrets:decrypt", "bin/rails config:open"]

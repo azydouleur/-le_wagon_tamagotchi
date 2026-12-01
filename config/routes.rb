@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
-  get "chats/new"
-  get "chats/create"
-  get "chats/show"
+
+  resources :challenges, only: [ :show ] do
+    resource :chat, only: :show do
+      resources :messages, only: :create
+    end
+  end
+
   get "challenges/new"
   get "challenges/create"
   get "challenges/show"

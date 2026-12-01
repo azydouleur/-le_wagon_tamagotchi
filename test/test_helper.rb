@@ -13,3 +13,8 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
   end
 end
+
+# Gives integration tests access to sign_in / sign_out
+class ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+end
