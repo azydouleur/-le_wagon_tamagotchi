@@ -5,5 +5,5 @@ has_many :user_answers, dependent: :destroy
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  validates :tama_name, presence: true, message: "Give a name to your pet"
+  validates :tama_name, presence: { message: "Give a name to your pet" }, length: { maximum: 20 }, format: { with: /\A\w+\z/, message: "only letters, numbers and underscores" }
 end
