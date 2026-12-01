@@ -8,6 +8,27 @@ class ChallengeBuilder
     YAML.load_file(BANK_PATH)
   end
 
+  def self.next_for(user:, level:, bank: self.bank)
+    level = level.to_i
+
+    selection = QuizSelector.next_for(
+      user: user,
+      level: level,
+      bank: bank
+    )
+
+    return nil if selection.nil?
+
+    category = selection.keys.first
+
+    new(
+      user: user,
+      category: category,
+      level: level,
+      bank: selection
+    ).call
+  end
+
   def initialize(user:, category:, level:, bank: nil)
     @user = user
     @category = category
@@ -26,7 +47,9 @@ class ChallengeBuilder
         level: @level
       )
 
-      entries.each { |entry| create_question(challenge, entry) }
+      entries.each do |entry|
+        create_question(challenge, entry)
+      end
 
       challenge
     end

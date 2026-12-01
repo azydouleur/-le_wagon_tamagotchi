@@ -157,6 +157,50 @@ test "returns nil when no complete quiz is available" do
   assert_nil result
   end
 
+  test "automatically builds a challenge for a new player" do
+  challenge = ChallengeBuilder.next_for(
+    user: @user,
+    level: 1
+  )
+
+  assert_equal "Ruby", challenge.category
+  assert_equal @user, challenge.user
+  assert_equal 1, challenge.level
+  assert_equal 5, challenge.questions.count
+  assert_equal 20, challenge.answers.count
+end
+
+test "builds a challenge in another category when Ruby is exhausted" do
+  first_challenge = build_first_challenge
+  answer_questions(first_challenge)
+
+  bank = {
+    "Ruby" => { 1 => @bank["Ruby"][1].first(5) },
+    "OOP" => { 1 => @bank["OOP"][1] }
+  }
+
+  challenge = ChallengeBuilder.next_for(
+    user: @user,
+    level: 1,
+    bank: bank
+  )
+
+  assert_equal "OOP", challenge.category
+  assert_equal 5, challenge.questions.count
+  assert_equal 20, challenge.answers.count
+end
+
+test "does not create a challenge when no questions are available" do
+  assert_no_difference "Challenge.count" do
+    result = ChallengeBuilder.next_for(
+      user: @user,
+      level: 1,
+      bank: {}
+    )
+
+    assert_nil result
+  end
+  end
 
   private
 
