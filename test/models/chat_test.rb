@@ -10,7 +10,7 @@ class ChatTest < ActiveSupport::TestCase
       email: "chat_test@example.com", password: "password",
       tama_name: "Pixel", feeling: "happy", level: 1, xp: 0, satisfaction: 50
     )
-    @challenge = Challenge.create!(user: @user, category: "ruby", level: 1)
+    @challenge = Challenge.create!(user: @user, category: "Ruby", level: 1)
   end
 
   test "find_or_create_for! creates a chat with a default title" do

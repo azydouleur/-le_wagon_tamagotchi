@@ -11,8 +11,7 @@ class Chat < ApplicationRecord
   end
 
   def self.default_title_for(challenge)
-    category = challenge.category.presence || "Challenge"
-    "#{category.capitalize} debrief"
+    "#{challenge.category.presence || 'Challenge'} debrief"
   end
 
 end
