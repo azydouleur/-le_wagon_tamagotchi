@@ -1,4 +1,7 @@
 class ChallengesController < ApplicationController
+  # Categories a random challenge can be drawn from (to be confirmed with the team)
+  CATEGORIES = %w[Ruby Rails SQL JavaScript].freeze
+
   # Every action works on a challenge owned by the logged-in user,
   # so a player can never open someone else's quiz.
   before_action :set_challenge, only: [:show]
@@ -28,11 +31,15 @@ class ChallengesController < ApplicationController
                                 .where(answers: { question_id: @questions.map(&:id) })
                                 .includes(:answer)
 
-    answered_question_ids = @user_answers.map { |user_answer| user_answer.answer.question_id }
-    @current_question = @questions.find { |question| !answered_question_ids.include?(question.id) }
+    user_answers_by_question = @user_answers.index_by { |user_answer| user_answer.answer.question_id }
+    @current_question = @questions.find { |question| !user_answers_by_question.key?(question.id) }
 
     @completed = @questions.any? && @current_question.nil?
-    @score = @user_answers.count(&:correct?) if @completed
+    return unless @completed
+
+    # One boolean per question, in order: true = correct, false = wrong
+    @results = @questions.map { |question| user_answers_by_question[question.id].correct? }
+    @score = @results.count(true)
   end
 
   private

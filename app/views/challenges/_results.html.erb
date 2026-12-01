@@ -1,0 +1,17 @@
+<section class="qcm-card">
+  <ol class="results-strip" aria-label="Your results: <%= score %> out of <%= results.size %>">
+    <% results.each_with_index do |correct, index| %>
+      <li class="results-chip <%= correct ? "results-chip--correct" : "results-chip--wrong" %>"
+          aria-label="Question <%= index + 1 %>: <%= correct ? "correct" : "wrong" %>">
+        <%= index + 1 %> <span aria-hidden="true"><%= correct ? "✓" : "✕" %></span>
+      </li>
+    <% end %>
+  </ol>
+
+  <h1 class="qcm-card__title">Chat</h1>
+
+  <%# Chat area: built by the chat developer. The link or embed is to be agreed with them. %>
+  <div class="results-chat">
+    <%= link_to "Talk to your assistant", "#", class: "results-chat__link" %>
+  </div>
+</section>
