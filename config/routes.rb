@@ -7,6 +7,12 @@ Rails.application.routes.draw do
   get "challenges/show"
   devise_for :users
   root to: "pages#home"
+
+  # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
+  resources :challenges, only: [:create, :show] do
+    # POST /challenges/:challenge_id/user_answers validates one answer
+    resources :user_answers, only: [:create]
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

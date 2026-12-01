@@ -1,18 +1,13 @@
 require "test_helper"
 
 class ChallengesControllerTest < ActionDispatch::IntegrationTest
-  test "should get new" do
-    get challenges_new_url
-    assert_response :success
+  test "create redirects anonymous visitors to login" do
+    post challenges_url
+    assert_redirected_to new_user_session_url
   end
 
-  test "should get create" do
-    get challenges_create_url
-    assert_response :success
-  end
-
-  test "should get show" do
-    get challenges_show_url
-    assert_response :success
+  test "show redirects anonymous visitors to login" do
+    get challenge_url(1)
+    assert_redirected_to new_user_session_url
   end
 end
