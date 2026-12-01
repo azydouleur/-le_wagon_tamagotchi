@@ -29,6 +29,19 @@ class UserAnswerTest < ActiveSupport::TestCase
     assert_not UserAnswer.new(user: @user, answer: @correct).valid?
   end
 
+  test "checks for a duplicate again at insertion time" do
+    second_submission = UserAnswer.new(user: @user, answer: @correct)
+    assert second_submission.valid?
+    first_submission = UserAnswer.create!(user: @user, answer: @wrong)
+
+    # The second submission already passed validation before the first insert.
+    assert_no_difference "UserAnswer.count" do
+      assert_not second_submission.save(validate: false)
+    end
+    assert_equal first_submission, @user.user_answers.find_by!(answer: @wrong)
+    assert_includes second_submission.errors[:base], "This question has already been answered"
+  end
+
   test "a validated answer cannot be changed" do
     user_answer = UserAnswer.create!(user: @user, answer: @wrong)
     user_answer.answer = @correct

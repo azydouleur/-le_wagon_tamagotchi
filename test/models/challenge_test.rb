@@ -53,6 +53,20 @@ class ChallengeTest < ActiveSupport::TestCase
     assert_equal 2, challenge.score
   end
 
+  test "counts old duplicate correct answers as one point" do
+    challenge = build_challenge
+    challenge.save!
+    question = challenge.questions.create!(content: "What does #map return?")
+    answer = question.answers.create!(content: "An array", score: Answer::CORRECT_SCORE)
+    UserAnswer.create!(user: @user, answer: answer)
+
+    # Reproduce data written before duplicate submissions were guarded.
+    UserAnswer.insert_all!([{ user_id: @user.id, answer_id: answer.id }])
+
+    assert_equal 2, challenge.correct_answers.count
+    assert_equal 1, challenge.score
+  end
+
   test "a challenge without questions is not completed" do
     assert_not build_challenge.tap(&:save!).completed?
   end

@@ -31,7 +31,7 @@ class Challenge < ApplicationRecord
   end
 
   def score
-    correct_answers.count
+    correct_answers.distinct.count("answers.question_id")
   end
 
   def completed?

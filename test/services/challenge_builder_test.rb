@@ -20,6 +20,20 @@ class ChallengeBuilderTest < ActiveSupport::TestCase
     end
   end
 
+  test "a replay after a completed quiz uses unseen questions" do
+    first = ChallengeBuilder.next_for(user: @user)
+    first.questions.each do |question|
+      UserAnswer.create!(user: @user, answer: question.answers.find_by!(score: 0))
+    end
+    assert first.completed?
+
+    replay = ChallengeBuilder.next_for(user: @user)
+
+    assert_equal [first.category, first.level], [replay.category, replay.level]
+    assert_equal Challenge::QUESTIONS_COUNT, replay.questions.count
+    assert_empty first.questions.pluck(:content) & replay.questions.pluck(:content)
+  end
+
   test "the stored correct answer matches the bank" do
     bank = { "Ruby" => { 1 => Array.new(5) { |i| entry(i) } } }
     challenge = ChallengeBuilder.new(user: @user, category: "Ruby", level: 1, bank: bank).call

@@ -7,6 +7,8 @@ class UserAnswer < ApplicationRecord
   # A validated answer can never be changed afterwards.
   validate :answer_unchanged, on: :update
 
+  before_create :guard_against_concurrent_answer
+
   def xp_eligible?
     return false unless persisted? && answer.correct?
 
@@ -44,6 +46,13 @@ class UserAnswer < ApplicationRecord
                             .exists?
 
     errors.add(:base, "This question has already been answered")
+  end
+
+  # The save transaction holds the challenge lock until the insert commits.
+  def guard_against_concurrent_answer
+    answer.question.challenge.lock!
+    question_not_already_answered
+    throw(:abort) if errors.any?
   end
 
   def answer_unchanged
