@@ -1,3 +1,4 @@
+
 class ChallengeBuilder
   class Error < StandardError; end
 
@@ -7,10 +8,10 @@ class ChallengeBuilder
     YAML.load_file(BANK_PATH)
   end
 
-  def initialize(user:, category:, level:, bank: self.class.bank)
+  def initialize(user:, category:, level:, bank: nil)
     @user = user
     @category = category
-    @level = level
+    @level = level.to_i
     @bank = bank
   end
 
@@ -34,9 +35,17 @@ class ChallengeBuilder
   private
 
   def pick_questions
-    pool = @bank.dig(@category, @level.to_i).to_a
+    bank = @bank || QuizSelector.new(
+      user: @user,
+      category: @category,
+      level: @level
+    ).call
 
-    raise Error, "Not enough questions" if pool.size < Challenge::QUESTIONS_COUNT
+    pool = bank.dig(@category, @level).to_a
+
+    if pool.size < Challenge::QUESTIONS_COUNT
+      raise Error, "Not enough questions"
+    end
 
     pool.sample(Challenge::QUESTIONS_COUNT)
   end

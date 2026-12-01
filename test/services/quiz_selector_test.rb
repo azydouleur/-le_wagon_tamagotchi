@@ -83,6 +83,35 @@ class QuizSelectorTest < ActiveSupport::TestCase
     end
   end
 
+  test "challenge builder automatically adapts questions to player history" do
+  first_challenge = ChallengeBuilder.new(
+    user: @user,
+    category: "Ruby",
+    level: 1
+  ).call
+
+  answer_questions(
+    first_challenge,
+    failed_topics: ["strings", "arrays"]
+  )
+
+  expected_questions = select_questions.map do |q|
+    q["question"]
+  end
+
+  next_challenge = ChallengeBuilder.new(
+    user: @user,
+    category: "Ruby",
+    level: 1
+  ).call
+
+  assert_equal 5, next_challenge.questions.count
+  assert_equal 20, next_challenge.answers.count
+
+  assert_equal expected_questions.sort,
+               next_challenge.questions.pluck(:content).sort
+  end
+
   private
 
   def select_questions
