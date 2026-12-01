@@ -1,2 +1,25 @@
-<h1>Chats#show</h1>
-<p>Find me in app/views/chats/show.html.erb</p>
+<% content_for :title, "Chat with #{current_user.tama_name}" %>
+
+<div class="chat-screen">
+  <%# Shared slots, built by Developer 1: HUD, space background, Tama sprite %>
+  <div class="chat-screen__hud" data-slot="hud"></div>
+  <div class="chat-screen__tama" data-slot="tama" aria-hidden="true"></div>
+
+  <section class="chat-card" aria-labelledby="chat-title">
+    <%= render "chats/results", challenge: @challenge %>
+
+    <h1 id="chat-title" class="chat-card__title">Chat</h1>
+
+    <div id="messages" class="chat-card__messages">
+      <div class="chat-bubble chat-bubble--assistant">
+        <p><%= chat_greeting(@challenge) %></p>
+      </div>
+      <%= render partial: "messages/message", collection: @messages, as: :message %>
+    </div>
+
+    <%= render "messages/form", challenge: @challenge %>
+  </section>
+
+  <%# TODO: point to the question explanations page once its route exists %>
+  <%= link_to "Next", "#", class: "pixel-button chat-screen__next" %>
+</div>
