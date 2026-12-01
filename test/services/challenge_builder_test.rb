@@ -62,4 +62,29 @@ class ChallengeBuilderTest < ActiveSupport::TestCase
   def entry(index)
     { "question" => "Question #{index}", "correct" => "Right #{index}", "wrong" => [ "Wrong A", "Wrong B", "Wrong C" ] }
   end
+  test "rejects questions with missing answers" do
+    bank = {
+      "Ruby" => {
+        1 => Array.new(5) do |i|
+          {
+            "question" => "Question #{i}",
+            "correct" => "Correct answer",
+            "wrong" => ["Wrong A", "Wrong B"]
+          }
+        end
+      }
+    }
+  
+    assert_raises(ChallengeBuilder::Error) do
+      ChallengeBuilder.new(
+        user: @user,
+        category: "Ruby",
+        level: 1,
+        bank: bank
+      ).call
+    end
+  
+    assert_equal 0, Challenge.count
+  end
 end
+
