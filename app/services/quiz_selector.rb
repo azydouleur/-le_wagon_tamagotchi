@@ -1,4 +1,3 @@
-
 class QuizSelector
   class Error < StandardError; end
   class InsufficientQuestions < Error; end
@@ -78,6 +77,47 @@ class QuizSelector
     end
 
     { @category => { @level => selected } }
+  end
+
+
+  def progress
+    questions = @bank.dig(@category, @level).to_a
+
+    correct_contents = history
+      .select { |content, score| score == Answer::CORRECT_SCORE }
+      .map(&:first)
+      .uniq
+
+    answered_contents = history.map(&:first).uniq
+
+    topics = questions
+      .select { |q| q["topic"].present? }
+      .group_by { |q| q["topic"] }
+
+    topics.transform_values do |entries|
+      contents = entries.map { |q| q["question"] }.uniq
+
+      total = contents.count
+      correct = (contents & correct_contents).count
+      answered = (contents & answered_contents).count
+
+      status = if answered.zero?
+                 "not_started"
+               elsif total >= 2 && correct == total
+                 "mastered"
+               else
+                 "learning"
+               end
+
+      {
+        total: total,
+        answered: answered,
+        correct: correct,
+        remaining: total - correct,
+        percentage: (correct.to_f / total * 100).round,
+        status: status
+      }
+    end
   end
 
   private

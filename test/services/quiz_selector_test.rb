@@ -262,6 +262,97 @@ test "does not create a challenge when no questions are available" do
   end
 
 
+  test "reports topics as not started for a new player" do
+    progress = QuizSelector.new(
+      user: @user,
+      category: "Ruby",
+      level: 1
+    ).progress
+
+    assert_equal 5, progress.count
+
+    progress.each_value do |topic|
+      assert_equal "not_started", topic[:status]
+      assert_equal 0, topic[:correct]
+      assert_equal 0, topic[:percentage]
+    end
+  end
+
+  test "calculates progress based on correct answers" do
+    challenge = build_first_challenge
+
+    answer_questions(
+      challenge,
+      failed_topics: ["strings", "arrays"]
+    )
+
+    progress = QuizSelector.new(
+      user: @user,
+      category: "Ruby",
+      level: 1
+    ).progress
+
+    assert_equal 50, progress["methods"][:percentage]
+    assert_equal 0, progress["arrays"][:percentage]
+    assert_equal 0, progress["strings"][:percentage]
+    assert_equal "learning", progress["arrays"][:status]
+    assert_equal 2, progress["arrays"][:remaining]
+  end
+
+  test "marks topics as mastered when all questions are correct" do
+    2.times do
+      challenge = ChallengeBuilder.new(
+        user: @user,
+        category: "Ruby",
+        level: 1
+      ).call
+
+      answer_questions(challenge)
+    end
+
+    progress = QuizSelector.new(
+      user: @user,
+      category: "Ruby",
+      level: 1
+    ).progress
+
+    progress.each_value do |topic|
+      assert_equal "mastered", topic[:status]
+      assert_equal 100, topic[:percentage]
+      assert_equal 0, topic[:remaining]
+    end
+  end
+
+  test "does not count the same correct question twice" do
+    bank = {
+      "Ruby" => {
+        1 => @bank["Ruby"][1].first(5)
+      }
+    }
+
+    2.times do
+      challenge = ChallengeBuilder.new(
+        user: @user,
+        category: "Ruby",
+        level: 1,
+        bank: bank
+      ).call
+
+      answer_questions(challenge)
+    end
+
+    progress = QuizSelector.new(
+      user: @user,
+      category: "Ruby",
+      level: 1
+    ).progress
+
+    assert_equal 1, progress["arrays"][:correct]
+    assert_equal 50, progress["arrays"][:percentage]
+    assert_equal "learning", progress["arrays"][:status]
+  end
+
+
   private
 
   def select_questions
