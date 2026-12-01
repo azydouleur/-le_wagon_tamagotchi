@@ -36,6 +36,27 @@ class ChallengeTest < ActiveSupport::TestCase
     assert_not build_challenge(level: 4).valid?
   end
 
+  test "tracks the current question, the score and the completion" do
+    challenge = ChallengeBuilder.new(user: @user, category: "Ruby", level: 1).call
+    assert_not challenge.completed?
+
+    challenge.questions.order(:id).each_with_index do |question, index|
+      assert_equal question, challenge.current_question
+      # Answer the first two questions correctly, the others wrongly.
+      score = index < 2 ? Answer::CORRECT_SCORE : 0
+      UserAnswer.create!(user: @user, answer: question.answers.find_by!(score: score))
+    end
+
+    assert_nil challenge.current_question
+    assert challenge.completed?
+    assert_equal Challenge::QUESTIONS_COUNT, challenge.answered_count
+    assert_equal 2, challenge.score
+  end
+
+  test "a challenge without questions is not completed" do
+    assert_not build_challenge.tap(&:save!).completed?
+  end
+
   def create_user
     User.create!(
       email: "player@example.com", password: "password123", tama_name: "Tama",
