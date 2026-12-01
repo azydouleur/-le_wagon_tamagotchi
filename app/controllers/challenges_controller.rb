@@ -19,8 +19,20 @@ class ChallengesController < ApplicationController
   end
 
   # GET /challenges/:id
-  # Shows the current question, or the final result once all 5 questions are answered.
+  # Shows the first unanswered question, or the results once every question is answered.
   def show
+    @questions = @challenge.questions.order(:id).includes(:answers)
+
+    @user_answers = current_user.user_answers
+                                .joins(:answer)
+                                .where(answers: { question_id: @questions.map(&:id) })
+                                .includes(:answer)
+
+    answered_question_ids = @user_answers.map { |user_answer| user_answer.answer.question_id }
+    @current_question = @questions.find { |question| !answered_question_ids.include?(question.id) }
+
+    @completed = @questions.any? && @current_question.nil?
+    @score = @user_answers.count(&:correct?) if @completed
   end
 
   private
