@@ -1,0 +1,307 @@
+# Static quiz bank used to build challenges.
+#
+# Structure: category > level (1 = beginner, 2 = intermediate, 3 = advanced) > questions.
+# Each question has one `correct` answer and exactly three `wrong` ones, so every
+# question always ends up with four propositions and a single correct answer.
+# Categories must match Challenge::CATEGORIES and levels Challenge::LEVELS.
+# Keep at least Challenge::QUESTIONS_COUNT questions per category and level.
+
+Ruby:
+  1:
+    - question: "Which method prints text followed by a newline?"
+      correct: "puts"
+      wrong: ["echo", "console.log", "say"]
+    - question: "What does \"ruby\".upcase return?"
+      correct: "\"RUBY\""
+      wrong: ["\"Ruby\"", "\"ruby\"", "nil"]
+    - question: "Which keyword defines a method?"
+      correct: "def"
+      wrong: ["function", "fn", "method"]
+    - question: "What does [1, 2, 3].length return?"
+      correct: "3"
+      wrong: ["2", "6", "1"]
+    - question: "Which character starts a single-line comment in Ruby?"
+      correct: "#"
+      wrong: ["//", "--", "%%"]
+  2:
+    - question: "What does [1, 2, 3].map { |n| n * 2 } return?"
+      correct: "[2, 4, 6]"
+      wrong: ["[1, 2, 3]", "12", "nil"]
+    - question: "Which method keeps only the elements for which the block returns true?"
+      correct: "select"
+      wrong: ["map", "reduce", "each"]
+    - question: "What is a Ruby symbol?"
+      correct: "An immutable, reusable identifier such as :name"
+      wrong: ["A mutable string", "A kind of number", "A reserved keyword"]
+    - question: "What does nil.to_a return?"
+      correct: "[]"
+      wrong: ["nil", "[nil]", "It raises an error"]
+    - question: "How do you interpolate a variable called name in a string?"
+      correct: '"#{name}" with double quotes'
+      wrong: ['"${name}" with double quotes', "'#{name}' with single quotes", '"{{name}}" with double quotes']
+  3:
+    - question: "Which method must a class define to include Comparable?"
+      correct: "<=>"
+      wrong: ["==", "compare", "<<"]
+    - question: "What is the main difference between a lambda and a proc?"
+      correct: "A lambda enforces its number of arguments, a proc does not"
+      wrong: ["A proc enforces its number of arguments, a lambda does not", "A lambda cannot be called", "There is no difference"]
+    - question: "What does Object#freeze do?"
+      correct: "It prevents further modification of the object"
+      wrong: ["It deletes the object", "It turns the object into a constant", "It copies the object"]
+    - question: "When is method_missing called?"
+      correct: "When an object receives a message it does not respond to"
+      wrong: ["When a method is defined twice", "When a method is overridden", "When an object is garbage collected"]
+    - question: "What does [1, 2, 3].reduce(:+) return?"
+      correct: "6"
+      wrong: ["[1, 2, 3]", "123", "nil"]
+
+OOP:
+  1:
+    - question: "What is a class?"
+      correct: "A blueprint used to create objects"
+      wrong: ["A single object", "A variable", "A database table"]
+    - question: "How do you create an instance of a class named Dog?"
+      correct: "Dog.new"
+      wrong: ["new Dog", "Dog.create_instance", "Dog.build!"]
+    - question: "Which prefix identifies an instance variable?"
+      correct: "@"
+      wrong: ["@@", "$", "&"]
+    - question: "Which method runs automatically when an object is created with new?"
+      correct: "initialize"
+      wrong: ["constructor", "build", "setup"]
+    - question: "What is encapsulation?"
+      correct: "Hiding the internal state of an object behind its methods"
+      wrong: ["Creating subclasses", "Running code in parallel", "Converting one type into another"]
+  2:
+    - question: "What does inheritance allow?"
+      correct: "A class to reuse the behavior of a parent class"
+      wrong: ["Two objects to share the same memory", "A class to be instantiated only once", "Private methods to become public"]
+    - question: "Which syntax makes Dog inherit from Animal in Ruby?"
+      correct: "class Dog < Animal"
+      wrong: ["class Dog extends Animal", "class Dog : Animal", "class Dog inherits Animal"]
+    - question: "What does super do inside a method?"
+      correct: "It calls the same method in the parent class"
+      wrong: ["It creates a subclass", "It makes the method public", "It deletes the parent method"]
+    - question: "What does attr_reader :name define?"
+      correct: "A getter method called name"
+      wrong: ["A setter method called name", "A class variable called name", "A constant called name"]
+    - question: "What is polymorphism?"
+      correct: "Different objects responding to the same message in their own way"
+      wrong: ["Having one class per file", "Making every attribute public", "Copying an object"]
+  3:
+    - question: "What does include SomeModule do inside a class?"
+      correct: "It adds the module's methods as instance methods"
+      wrong: ["It adds the module's methods as class methods", "It copies the module's file", "It makes the class inherit from the module's parent"]
+    - question: "What does extend SomeModule do inside a class?"
+      correct: "It adds the module's methods as class methods"
+      wrong: ["It adds the module's methods as instance methods", "It makes the class abstract", "It deletes the module"]
+    - question: "What does the Single Responsibility Principle state?"
+      correct: "A class should have only one reason to change"
+      wrong: ["A class should have only one method", "A method should return only one value", "A file should contain only one class"]
+    - question: "What does \"composition over inheritance\" recommend?"
+      correct: "Building objects by combining other objects rather than extending a parent class"
+      wrong: ["Never using classes", "Always using deep inheritance chains", "Writing all code in one class"]
+    - question: "What is the difference between private and protected methods in Ruby?"
+      correct: "A protected method can be called with an explicit receiver from another instance of the same class, a private one cannot"
+      wrong: ["Protected methods can be called from anywhere, private ones only from subclasses", "There is no difference", "Protected methods are class methods"]
+
+SQL:
+  1:
+    - question: "Which statement reads data from a table?"
+      correct: "SELECT"
+      wrong: ["GET", "READ", "FETCH"]
+    - question: "Which clause filters rows?"
+      correct: "WHERE"
+      wrong: ["ORDER BY", "GROUP BY", "LIMIT"]
+    - question: "Which clause sorts the results?"
+      correct: "ORDER BY"
+      wrong: ["SORT BY", "GROUP BY", "ARRANGE"]
+    - question: "Which statement adds a new row?"
+      correct: "INSERT INTO"
+      wrong: ["ADD ROW", "APPEND", "PUT"]
+    - question: "What does SELECT COUNT(*) FROM users return?"
+      correct: "The number of rows in the users table"
+      wrong: ["All the user names", "The sum of the user ids", "The last user"]
+  2:
+    - question: "What is a primary key?"
+      correct: "A column that uniquely identifies each row"
+      wrong: ["A column that can be empty", "A column that stores passwords", "An index on every column"]
+    - question: "What is a foreign key?"
+      correct: "A column that references the primary key of another table"
+      wrong: ["A column that is encrypted", "A column stored in another database", "A duplicate of the primary key"]
+    - question: "What does an INNER JOIN return?"
+      correct: "Only the rows with matching values in both tables"
+      wrong: ["All the rows from both tables", "Only the rows without a match", "The first table without its columns"]
+    - question: "What is GROUP BY used for?"
+      correct: "To aggregate rows sharing a value, for example with COUNT"
+      wrong: ["To sort rows alphabetically", "To delete duplicate tables", "To rename columns"]
+    - question: "What is the difference between WHERE and HAVING?"
+      correct: "WHERE filters rows before grouping, HAVING filters groups after aggregation"
+      wrong: ["HAVING filters rows before grouping, WHERE filters groups", "They are identical", "HAVING only works with INSERT"]
+  3:
+    - question: "What does a LEFT JOIN return?"
+      correct: "All rows from the left table, with NULL where the right table has no match"
+      wrong: ["Only rows present in both tables", "Only rows missing from the left table", "All rows from the right table only"]
+    - question: "What is the purpose of an index?"
+      correct: "To speed up lookups on a column, at the cost of slower writes and more storage"
+      wrong: ["To encrypt a column", "To duplicate a table", "To limit the number of rows"]
+    - question: "What is a transaction?"
+      correct: "A group of statements that all succeed or all fail together"
+      wrong: ["A single SELECT statement", "A backup of the database", "A permanent lock on a table"]
+    - question: "What is an N+1 query problem?"
+      correct: "One query to load a list, then one extra query for each item of the list"
+      wrong: ["A query that returns N+1 columns", "A query that joins N+1 tables", "A query that always runs twice"]
+    - question: "What does WHERE column = NULL return?"
+      correct: "No rows, because a comparison with NULL is never true (use IS NULL)"
+      wrong: ["All rows where the column is empty", "All rows of the table", "An error in every database"]
+
+HTML/CSS:
+  1:
+    - question: "Which tag defines the largest heading?"
+      correct: "<h1>"
+      wrong: ["<h6>", "<head>", "<title>"]
+    - question: "Which attribute holds the destination of a link?"
+      correct: "href"
+      wrong: ["src", "link", "url"]
+    - question: "Which tag creates an unordered list?"
+      correct: "<ul>"
+      wrong: ["<ol>", "<li>", "<list>"]
+    - question: "Which CSS property changes the text color?"
+      correct: "color"
+      wrong: ["text-color", "font-color", "foreground"]
+    - question: "Which tag displays an image?"
+      correct: "<img>"
+      wrong: ["<image>", "<picture-src>", "<src>"]
+  2:
+    - question: "Which selector targets elements with the class \"card\"?"
+      correct: ".card"
+      wrong: ["#card", "card", "*card"]
+    - question: "In the CSS box model, what is the order from the inside out?"
+      correct: "Content, padding, border, margin"
+      wrong: ["Content, margin, padding, border", "Margin, border, padding, content", "Padding, content, border, margin"]
+    - question: "What does display: flex do on a container?"
+      correct: "It lays out its children in a flexible row or column"
+      wrong: ["It hides the container", "It makes the text flexible", "It removes the children's margins"]
+    - question: "Which semantic element is meant for the main navigation links?"
+      correct: "<nav>"
+      wrong: ["<div>", "<span>", "<links>"]
+    - question: "What is a media query used for?"
+      correct: "To apply styles depending on conditions such as the screen width"
+      wrong: ["To load images faster", "To query a database", "To embed a video"]
+  3:
+    - question: "Which selector has the highest specificity?"
+      correct: "#header"
+      wrong: [".header", "div", "div p"]
+    - question: "What does position: absolute position an element relative to?"
+      correct: "Its nearest positioned ancestor"
+      wrong: ["Its previous sibling", "Its normal position in the flow", "The bottom of the page"]
+    - question: "What does grid-template-columns: repeat(3, 1fr) create?"
+      correct: "Three columns of equal width"
+      wrong: ["One column repeated three times in height", "Three rows of equal height", "Three columns of fixed 1px width"]
+    - question: "What does a mobile-first approach mean in CSS?"
+      correct: "Base styles target small screens and min-width media queries add rules for larger ones"
+      wrong: ["The site only works on phones", "Desktop styles come first and are removed on mobile", "Images are only loaded on mobile"]
+    - question: "How do you use a CSS custom property named --main-color?"
+      correct: "var(--main-color)"
+      wrong: ["$main-color", "get(--main-color)", "@main-color"]
+
+JavaScript:
+  1:
+    - question: "Which keyword declares a variable that cannot be reassigned?"
+      correct: "const"
+      wrong: ["let", "var", "final"]
+    - question: "What does typeof \"hello\" return?"
+      correct: "\"string\""
+      wrong: ["\"text\"", "\"char\"", "\"object\""]
+    - question: "Which array method adds an element at the end?"
+      correct: "push"
+      wrong: ["pop", "shift", "unshift"]
+    - question: "What does the === operator do?"
+      correct: "It compares both value and type"
+      wrong: ["It assigns a value", "It compares only the value", "It compares memory addresses"]
+    - question: "Which characters start a single-line comment in JavaScript?"
+      correct: "//"
+      wrong: ["#", "--", "%%"]
+  2:
+    - question: "What does [1, 2, 3].map(n => n * 2) return?"
+      correct: "[2, 4, 6]"
+      wrong: ["[1, 2, 3]", "12", "undefined"]
+    - question: "What does addEventListener do?"
+      correct: "It runs a function when an event occurs on an element"
+      wrong: ["It adds an element to the page", "It listens to the server", "It creates a new event type"]
+    - question: "What is special about an arrow function regarding this?"
+      correct: "It does not have its own this"
+      wrong: ["It always refers to window", "It can only be used in classes", "It has two this values"]
+    - question: "What does JSON.parse do?"
+      correct: "It converts a JSON string into a JavaScript object"
+      wrong: ["It converts an object into a JSON string", "It validates HTML", "It sends a request"]
+    - question: "What does fetch return?"
+      correct: "A Promise"
+      wrong: ["A string", "An array", "A DOM element"]
+  3:
+    - question: "What is a closure?"
+      correct: "A function that remembers the variables of its outer scope"
+      wrong: ["A function that cannot be called", "A way to close the browser tab", "A block that ends a loop"]
+    - question: "What does await do inside an async function?"
+      correct: "It pauses the function until a promise settles"
+      wrong: ["It blocks the whole browser", "It cancels the promise", "It makes the function synchronous for every caller"]
+    - question: "What does the event loop do?"
+      correct: "It runs queued callbacks when the call stack is empty"
+      wrong: ["It repeats the same function forever", "It loops over DOM events only", "It compiles the code"]
+    - question: "What does console.log(a); var a = 1; print?"
+      correct: "undefined"
+      wrong: ["1", "null", "It throws a ReferenceError"]
+    - question: "What does 0 == \"0\" return?"
+      correct: "true"
+      wrong: ["false", "undefined", "It throws a TypeError"]
+
+Rails:
+  1:
+    - question: "Which command creates a new Rails application?"
+      correct: "rails new"
+      wrong: ["rails create", "rails init", "rails start"]
+    - question: "In which file are the routes defined?"
+      correct: "config/routes.rb"
+      wrong: ["app/routes.rb", "config/application.rb", "db/routes.rb"]
+    - question: "What does the M in MVC stand for?"
+      correct: "Model"
+      wrong: ["Module", "Method", "Middleware"]
+    - question: "Which command runs pending migrations?"
+      correct: "rails db:migrate"
+      wrong: ["rails db:run", "rails migrate:up", "rails db:seed"]
+    - question: "Which file extension is used for views with embedded Ruby?"
+      correct: ".html.erb"
+      wrong: [".rb", ".html.ruby", ".erb.css"]
+  2:
+    - question: "What does has_many declare?"
+      correct: "A one-to-many association"
+      wrong: ["A database index", "A validation rule", "A route"]
+    - question: "What are strong parameters for?"
+      correct: "To whitelist which request parameters can be mass assigned"
+      wrong: ["To encrypt the parameters", "To make parameters required in the URL", "To speed up the controller"]
+    - question: "What does before_action do in a controller?"
+      correct: "It runs a method before the controller actions"
+      wrong: ["It runs a method after the view is rendered", "It defines a new route", "It validates the model"]
+    - question: "What does validates :name, presence: true do?"
+      correct: "It prevents saving a record when name is blank"
+      wrong: ["It makes name unique", "It creates a name column", "It capitalizes the name"]
+    - question: "What does rails generate migration create?"
+      correct: "A file describing a change of the database schema"
+      wrong: ["A new model class only", "A backup of the database", "A new controller"]
+  3:
+    - question: "What problem does includes solve?"
+      correct: "N+1 queries, by eager loading associations"
+      wrong: ["Missing validations", "Slow asset compilation", "Duplicate routes"]
+    - question: "What does dependent: :destroy do on an association?"
+      correct: "It destroys the associated records when the parent is destroyed"
+      wrong: ["It prevents the parent from being destroyed", "It destroys the parent when a child is destroyed", "It only deletes the foreign key column"]
+    - question: "What is a Rails concern?"
+      correct: "A module used to share code between models or controllers"
+      wrong: ["A background job", "A database constraint", "A type of view"]
+    - question: "What does Turbo Drive do?"
+      correct: "It speeds up navigation by replacing the page body without a full reload"
+      wrong: ["It compiles the assets", "It generates the database schema", "It caches SQL queries"]
+    - question: "Where does Rails store encrypted secrets such as API keys?"
+      correct: "config/credentials.yml.enc"
+      wrong: ["config/secrets.txt", "db/seeds.rb", "app/assets/keys.yml"]
