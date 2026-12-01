@@ -6,16 +6,18 @@ class QuizSelector
   REVIEW_COUNT = 2
 
   def self.next_for(user:, level:, bank: ChallengeBuilder.bank)
-    Challenge::CATEGORIES.each do |category|
-      begin
-        return new(
-          user: user,
-          category: category,
-          level: level,
-          bank: bank
-        ).call
-      rescue InsufficientQuestions
-        next
+    [false, true].each do |allow_review|
+      Challenge::CATEGORIES.each do |category|
+        begin
+          return new(
+            user: user,
+            category: category,
+            level: level,
+            bank: bank
+          ).call(allow_review: allow_review)
+        rescue InsufficientQuestions
+          next
+        end
       end
     end
 
@@ -29,7 +31,7 @@ class QuizSelector
     @bank = bank
   end
 
-  def call
+  def call(allow_review: false)
     questions = @bank.dig(@category, @level).to_a
 
     correct_questions = history
@@ -60,6 +62,16 @@ class QuizSelector
     selected = (reviews + unseen + retries)
       .uniq
       .first(Challenge::QUESTIONS_COUNT)
+
+    if allow_review && selected.any?
+      mastered = questions.select do |q|
+        correct_questions.include?(q["question"])
+      end
+
+      selected = (selected + mastered)
+        .uniq
+        .first(Challenge::QUESTIONS_COUNT)
+    end
 
     if selected.size < Challenge::QUESTIONS_COUNT
       raise InsufficientQuestions, "Not enough remaining questions"

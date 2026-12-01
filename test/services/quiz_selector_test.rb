@@ -202,6 +202,66 @@ test "does not create a challenge when no questions are available" do
   end
   end
 
+
+  test "completes remaining failed questions with mastered questions" do
+    challenge = build_first_challenge
+    answer_questions(challenge, failed_topics: ["arrays"])
+
+    bank = {
+      "Ruby" => { 1 => @bank["Ruby"][1].first(5) }
+    }
+
+    result = QuizSelector.next_for(
+      user: @user,
+      level: 1,
+      bank: bank
+    )
+
+    questions = result["Ruby"][1]
+
+    assert_equal 5, questions.count
+    assert_equal 5, questions.map { |q| q["id"] }.uniq.count
+    assert_equal "ruby_1_arrays_01", questions.first["id"]
+  end
+
+  test "prefers another category over mastered questions" do
+    challenge = build_first_challenge
+    answer_questions(challenge, failed_topics: ["arrays"])
+
+    bank = {
+      "Ruby" => { 1 => @bank["Ruby"][1].first(5) },
+      "OOP" => { 1 => @bank["OOP"][1] }
+    }
+
+    result = QuizSelector.next_for(
+      user: @user,
+      level: 1,
+      bank: bank
+    )
+
+    assert_equal "OOP", result.keys.first
+  end
+
+  test "never builds a quiz containing only mastered questions" do
+    challenge = build_first_challenge
+    answer_questions(challenge)
+
+    bank = {
+      "Ruby" => { 1 => @bank["Ruby"][1].first(5) }
+    }
+
+    assert_no_difference "Challenge.count" do
+      result = ChallengeBuilder.next_for(
+        user: @user,
+        level: 1,
+        bank: bank
+      )
+
+      assert_nil result
+    end
+  end
+
+
   private
 
   def select_questions
