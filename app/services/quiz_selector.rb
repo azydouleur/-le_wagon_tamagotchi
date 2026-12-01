@@ -1,12 +1,31 @@
+
 class QuizSelector
   class Error < StandardError; end
+  class InsufficientQuestions < Error; end
 
   REVIEW_COUNT = 2
+
+  def self.next_for(user:, level:, bank: ChallengeBuilder.bank)
+    Challenge::CATEGORIES.each do |category|
+      begin
+        return new(
+          user: user,
+          category: category,
+          level: level,
+          bank: bank
+        ).call
+      rescue InsufficientQuestions
+        next
+      end
+    end
+
+    nil
+  end
 
   def initialize(user:, category:, level:, bank: ChallengeBuilder.bank)
     @user = user
     @category = category
-    @level = level
+    @level = level.to_i
     @bank = bank
   end
 
@@ -43,7 +62,7 @@ class QuizSelector
       .first(Challenge::QUESTIONS_COUNT)
 
     if selected.size < Challenge::QUESTIONS_COUNT
-      raise Error, "Not enough remaining questions"
+      raise InsufficientQuestions, "Not enough remaining questions"
     end
 
     { @category => { @level => selected } }

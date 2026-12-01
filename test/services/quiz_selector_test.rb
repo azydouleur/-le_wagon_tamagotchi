@@ -112,6 +112,52 @@ class QuizSelectorTest < ActiveSupport::TestCase
                next_challenge.questions.pluck(:content).sort
   end
 
+  test "selects Ruby first for a new player" do
+  result = QuizSelector.next_for(
+    user: @user,
+    level: 1
+  )
+
+  assert_equal "Ruby", result.keys.first
+end
+
+test "moves to another category when Ruby is exhausted" do
+  challenge = build_first_challenge
+  answer_questions(challenge)
+
+  bank = {
+    "Ruby" => { 1 => @bank["Ruby"][1].first(5) },
+    "OOP" => { 1 => @bank["OOP"][1] }
+  }
+
+  result = QuizSelector.next_for(
+    user: @user,
+    level: 1,
+    bank: bank
+  )
+
+  assert_equal "OOP", result.keys.first
+  assert_equal 5, result["OOP"][1].count
+end
+
+test "returns nil when no complete quiz is available" do
+  challenge = build_first_challenge
+  answer_questions(challenge)
+
+  bank = {
+    "Ruby" => { 1 => @bank["Ruby"][1].first(5) }
+  }
+
+  result = QuizSelector.next_for(
+    user: @user,
+    level: 1,
+    bank: bank
+  )
+
+  assert_nil result
+  end
+
+
   private
 
   def select_questions
