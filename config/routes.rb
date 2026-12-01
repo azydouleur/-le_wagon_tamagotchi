@@ -1,14 +1,4 @@
 Rails.application.routes.draw do
-
-  resources :challenges, only: [ :show ] do
-    resource :chat, only: :show do
-      resources :messages, only: :create
-    end
-  end
-
-  get "challenges/new"
-  get "challenges/create"
-  get "challenges/show"
   devise_for :users
   root to: "pages#home"
 
@@ -16,6 +6,11 @@ Rails.application.routes.draw do
   resources :challenges, only: [:create, :show] do
     # POST /challenges/:challenge_id/user_answers validates one answer
     resources :user_answers, only: [:create]
+
+    # AI chat attached to a challenge
+    resource :chat, only: :show do
+      resources :messages, only: :create
+    end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

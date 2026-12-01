@@ -22,7 +22,8 @@ class UserAnswersController < ApplicationController
     current_user.with_lock do
       user_answer = current_user.user_answers.build(answer: answer)
       saved = user_answer.save
-      current_user.increment!(:xp, XP_PER_CORRECT_ANSWER) if saved && user_answer.correct?
+      # XP only for a first success on a question (UserAnswer#xp_eligible?)
+      current_user.increment!(:xp, XP_PER_CORRECT_ANSWER) if saved && user_answer.xp_eligible?
     end
 
     if saved
