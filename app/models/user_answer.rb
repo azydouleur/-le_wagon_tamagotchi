@@ -7,6 +7,26 @@ class UserAnswer < ApplicationRecord
   # A validated answer can never be changed afterwards.
   validate :answer_unchanged, on: :update
 
+  def xp_eligible?
+    return false unless persisted? && answer.correct?
+
+    question = answer.question
+    challenge = question.challenge
+
+    previous_success = user.user_answers
+      .joins(answer: { question: :challenge })
+      .where(answers: { score: Answer::CORRECT_SCORE })
+      .where(questions: { content: question.content })
+      .where(challenges: {
+        category: challenge.category,
+        level: challenge.level
+      })
+      .where("user_answers.id < ?", id)
+      .exists?
+
+    !previous_success
+  end
+
   private
 
   def answer_belongs_to_a_challenge_of_the_user
