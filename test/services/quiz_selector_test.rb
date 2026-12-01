@@ -1,0 +1,119 @@
+
+require "test_helper"
+
+class QuizSelectorTest < ActiveSupport::TestCase
+  setup do
+    @user = User.create!(
+      email: "selector@example.com",
+      password: "password123",
+      tama_name: "Tama",
+      feeling: "happy",
+      level: 1,
+      xp: 0,
+      satisfaction: 50
+    )
+
+    @bank = ChallengeBuilder.bank
+  end
+
+  test "selects five questions for a new player" do
+    questions = select_questions
+
+    assert_equal 5, questions.count
+    assert_equal @bank["Ruby"][1].first(5), questions
+  end
+
+  test "does not repeat correctly answered questions" do
+    challenge = build_first_challenge
+
+    answer_questions(challenge)
+
+    completed_questions = challenge.questions.pluck(:content)
+
+    selected_contents = select_questions.map do |question|
+      question["question"]
+    end
+
+    assert_empty completed_questions & selected_contents
+  end
+
+  test "prioritizes new questions about failed topics" do
+    challenge = build_first_challenge
+
+    answer_questions(challenge, failed_topics: ["strings", "arrays"])
+
+    questions = select_questions
+
+    assert_equal 5, questions.count
+    assert_equal ["strings", "arrays"],
+                 questions.first(2).map { |q| q["topic"] }
+
+    assert_equal "ruby_1_strings_02", questions.first["id"]
+    assert_equal "ruby_1_arrays_02", questions.second["id"]
+  end
+
+  test "keeps a failed question available when no variant remains" do
+    challenge = build_first_challenge
+
+    answer_questions(challenge, failed_topics: ["arrays"])
+
+    @bank["Ruby"][1] = @bank["Ruby"][1].first(5) +
+      @bank["Ruby"][1].last(4)
+
+    questions = select_questions
+
+    assert_includes questions.map { |q| q["id"] },
+                    "ruby_1_arrays_01"
+  end
+
+  test "raises an error when all questions are already mastered" do
+    2.times do
+      challenge = ChallengeBuilder.new(
+        user: @user,
+        category: "Ruby",
+        level: 1,
+        bank: { "Ruby" => { 1 => select_questions } }
+      ).call
+
+      answer_questions(challenge)
+    end
+
+    assert_raises(QuizSelector::Error) do
+      select_questions
+    end
+  end
+
+  private
+
+  def select_questions
+    QuizSelector.new(
+      user: @user,
+      category: "Ruby",
+      level: 1,
+      bank: @bank
+    ).call["Ruby"][1]
+  end
+
+  def build_first_challenge
+    ChallengeBuilder.new(
+      user: @user,
+      category: "Ruby",
+      level: 1,
+      bank: { "Ruby" => { 1 => select_questions } }
+    ).call
+  end
+
+  def answer_questions(challenge, failed_topics: [])
+    challenge.questions.each do |question|
+      entry = @bank["Ruby"][1].find do |q|
+        q["question"] == question.content
+      end
+
+      score = failed_topics.include?(entry["topic"]) ? 0 : 1
+
+      answer = question.answers.find_by!(score: score)
+
+      UserAnswer.create!(user: @user, answer: answer)
+    end
+  end
+end
