@@ -1,0 +1,34 @@
+class UserAnswersController < ApplicationController
+  XP_PER_CORRECT_ANSWER = 10
+
+  # POST /challenges/:challenge_id/user_answers
+  # Validates one answer. No correction is shown: the player moves on to the next question.
+  def create
+    @challenge = current_user.challenges.find(params[:challenge_id])
+
+    # Only accept an answer that belongs to a question of THIS challenge
+    answer = Answer.where(question_id: @challenge.questions.select(:id))
+                   .find_by(id: params.dig(:user_answer, :answer_id))
+
+    if answer.nil?
+      redirect_to challenge_path(@challenge), alert: "Please choose an answer."
+      return
+    end
+
+    saved = false
+
+    # with_lock opens a transaction and locks the user row, so two simultaneous
+    # clicks cannot both be saved or give XP twice.
+    current_user.with_lock do
+      user_answer = current_user.user_answers.build(answer: answer)
+      saved = user_answer.save
+      current_user.increment!(:xp, XP_PER_CORRECT_ANSWER) if saved && user_answer.correct?
+    end
+
+    if saved
+      redirect_to challenge_path(@challenge)
+    else
+      redirect_to challenge_path(@challenge), alert: "This question was already answered."
+    end
+  end
+end

@@ -1,2 +1,13 @@
-<h1>Challenges#show</h1>
-<p>Find me in app/views/challenges/show.html.erb</p>
+<div class="quiz-page">
+  <% if @completed %>
+    <%= render "challenges/results", challenge: @challenge, results: @results, score: @score %>
+  <% elsif @current_question %>
+    <%= render "challenges/question",
+               challenge: @challenge,
+               question: @current_question,
+               position: @questions.to_a.index(@current_question) + 1,
+               total: @questions.size %>
+  <% else %>
+    <p class="quiz-empty">No questions yet for this challenge.</p>
+  <% end %>
+</div>

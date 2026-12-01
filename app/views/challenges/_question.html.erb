@@ -1,0 +1,29 @@
+<section class="qcm-card">
+  <div class="qcm-card__progress">
+    <span class="qcm-card__theme"><%= challenge.category %></span>
+    <span class="qcm-card__counter">Question <%= position %> of <%= total %></span>
+  </div>
+
+  <div class="qcm-card__question">
+    <h1 class="qcm-card__title"><%= question.content %></h1>
+    <p class="qcm-card__hint">One answer only.</p>
+  </div>
+
+  <%# The field name must be user_answer[answer_id]: UserAnswersController reads it %>
+  <%= form_with scope: :user_answer, url: challenge_user_answers_path(challenge), method: :post, class: "qcm-card__form" do |form| %>
+    <div class="qcm-card__answers">
+      <% question.answers.sort_by(&:id).each_with_index do |answer, index| %>
+        <label class="qcm-answer">
+          <%= form.radio_button :answer_id, answer.id, class: "qcm-answer__input", required: true %>
+          <span class="qcm-answer__body">
+            <span class="qcm-answer__marker"><%= ("A".ord + index).chr %></span>
+            <span class="qcm-answer__text"><%= answer.content %></span>
+            <span class="qcm-answer__radio"></span>
+          </span>
+        </label>
+      <% end %>
+    </div>
+
+    <%= form.button "VALIDATE", type: :submit, class: "btn-quiz" %>
+  <% end %>
+</section>
