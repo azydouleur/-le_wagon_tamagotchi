@@ -8,21 +8,66 @@
 
 Ruby:
   1:
-    - question: "Which method prints text followed by a newline?"
+    - id: ruby_1_output_01
+      topic: output
+      question: "Which method prints text followed by a newline?"
       correct: "puts"
       wrong: ["echo", "console.log", "say"]
-    - question: "What does \"ruby\".upcase return?"
+
+    - id: ruby_1_strings_01
+      topic: strings
+      question: "What does \"ruby\".upcase return?"
       correct: "\"RUBY\""
       wrong: ["\"Ruby\"", "\"ruby\"", "nil"]
-    - question: "Which keyword defines a method?"
+
+    - id: ruby_1_methods_01
+      topic: methods
+      question: "Which keyword defines a method?"
       correct: "def"
       wrong: ["function", "fn", "method"]
-    - question: "What does [1, 2, 3].length return?"
+
+    - id: ruby_1_arrays_01
+      topic: arrays
+      question: "What does [1, 2, 3].length return?"
       correct: "3"
       wrong: ["2", "6", "1"]
-    - question: "Which character starts a single-line comment in Ruby?"
+
+    - id: ruby_1_comments_01
+      topic: comments
+      question: "Which character starts a single-line comment in Ruby?"
       correct: "#"
       wrong: ["//", "--", "%%"]
+
+    - id: ruby_1_output_02
+      topic: output
+      question: "Which method displays text without automatically adding a newline?"
+      correct: "print"
+      wrong: ["puts", "return", "gets"]
+
+    - id: ruby_1_strings_02
+      topic: strings
+      question: "What does \"HELLO\".downcase return?"
+      correct: "\"hello\""
+      wrong: ["\"HELLO\"", "\"Hello\"", "nil"]
+
+    - id: ruby_1_methods_02
+      topic: methods
+      question: "Which keyword closes a standard method definition in Ruby?"
+      correct: "end"
+      wrong: ["stop", "close", "finish"]
+
+    - id: ruby_1_arrays_02
+      topic: arrays
+      question: "What does [10, 20, 30].first return?"
+      correct: "10"
+      wrong: ["20", "30", "0"]
+
+    - id: ruby_1_comments_02
+      topic: comments
+      question: "What happens to code placed after # on a line outside a string?"
+      correct: "Ruby ignores it"
+      wrong: ["Ruby executes it", "Ruby prints it", "Ruby creates a variable"]
+
   2:
     - question: "What does [1, 2, 3].map { |n| n * 2 } return?"
       correct: "[2, 4, 6]"
