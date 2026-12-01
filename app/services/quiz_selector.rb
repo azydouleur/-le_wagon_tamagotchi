@@ -79,7 +79,6 @@ class QuizSelector
     { @category => { @level => selected } }
   end
 
-
   def progress
     questions = @bank.dig(@category, @level).to_a
 
