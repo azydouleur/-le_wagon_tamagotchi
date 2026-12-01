@@ -1,11 +1,11 @@
+
 class Challenge < ApplicationRecord
-  CATEGORIES = [ "Ruby", "OOP", "SQL", "HTML/CSS", "JavaScript", "Rails" ].freeze
-  # 1 = beginner, 2 = intermediate, 3 = advanced
-  # TODO: confirm the mapping with user.level with the gamification developer.
+  CATEGORIES = ["Ruby", "OOP", "SQL", "HTML/CSS", "JavaScript", "Rails"].freeze
   LEVELS = (1..3)
   QUESTIONS_COUNT = 5
 
   belongs_to :user
+
   has_one :chat, dependent: :destroy
   has_many :questions, dependent: :destroy
   has_many :answers, through: :questions
@@ -14,22 +14,28 @@ class Challenge < ApplicationRecord
   validates :category, presence: true, inclusion: { in: CATEGORIES }
   validates :level, presence: true, inclusion: { in: LEVELS }
 
-  # First question (in creation order) the user has not answered yet.
   def current_question
     questions.where.not(id: answered_question_ids).order(:id).first
   end
 
   def answered_count
-    user_answers.count
+    user_answers.distinct.count("answers.question_id")
   end
 
-  # Score is computed by Ruby from the stored answers, never by the AI.
+  def correct_answers
+    user_answers.where(answers: { score: Answer::CORRECT_SCORE })
+  end
+
+  def incorrect_answers
+    user_answers.where(answers: { score: 0 })
+  end
+
   def score
-    user_answers.where(answers: { score: Answer::CORRECT_SCORE }).count
+    correct_answers.count
   end
 
   def completed?
-    questions.exists? && current_question.nil?
+    questions.count == QUESTIONS_COUNT && current_question.nil?
   end
 
   private
