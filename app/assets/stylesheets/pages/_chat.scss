@@ -50,6 +50,12 @@ $chat-user-border: #c9649c;
   }
 }
 
+// Text being streamed by the AI: keeps the line breaks until the final rendering.
+.chat-bubble__streaming {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
 .chat-bubble__typing {
   margin: 0;
   letter-spacing: 2px;

@@ -73,4 +73,14 @@ class ChatTest < ActiveSupport::TestCase
 
     assert_not chat.awaiting_reply?
   end
+
+  test "awaiting_reply? stops blocking the chat after the pending timeout" do
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "What is map?")
+    chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "")
+
+    travel Chat::PENDING_TIMEOUT + 1.second do
+      assert_not chat.awaiting_reply?
+    end
+  end
 end

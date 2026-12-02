@@ -14,11 +14,16 @@ class Chat < ApplicationRecord
     "#{challenge.category.presence || 'Challenge'} debrief"
   end
 
+  # After this delay, an unanswered question no longer blocks the chat
+  # (e.g. the job was killed during a deploy).
+  PENDING_TIMEOUT = 2.minutes
+
   # True while the last question has no answer yet (or the answer is still
   # being written). Used to accept only one question at a time.
   def awaiting_reply?
     last_message = messages.chronological.last
     return false if last_message.nil?
+    return false if last_message.created_at < PENDING_TIMEOUT.ago
 
     last_message.user? || last_message.content.blank?
   end

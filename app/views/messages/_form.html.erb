@@ -1,4 +1,5 @@
-<%= form_with url: challenge_chat_messages_path(challenge), scope: :message, class: "chat-form" do |f| %>
+<%# id="chat_form": replaced by an empty form after each send (messages/create.turbo_stream) %>
+<%= form_with url: challenge_chat_messages_path(challenge), scope: :message, id: "chat_form", class: "chat-form" do |f| %>
   <%= f.label :content, "Your question", class: "visually-hidden" %>
   <%= f.text_area :content,
         class: "chat-form__input",

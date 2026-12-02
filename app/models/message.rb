@@ -1,5 +1,4 @@
 class Message < ApplicationRecord
-
   USER_ROLE = "user".freeze
   ASSISTANT_ROLE = "assistant".freeze
   ROLES = [ USER_ROLE, ASSISTANT_ROLE ].freeze
@@ -17,6 +16,10 @@ class Message < ApplicationRecord
   # Stable ordering for the history (id breaks ties on identical timestamps).
   scope :chronological, -> { order(:created_at, :id) }
 
+  # Every new message appears instantly on the open results page,
+  # through Action Cable (no page reload).
+  after_create_commit :broadcast_to_conversation
+
   def user?
     role == USER_ROLE
   end
@@ -25,4 +28,16 @@ class Message < ApplicationRecord
     role == ASSISTANT_ROLE
   end
 
+  # Same stream as `turbo_stream_from challenge, :chat` in chats/_conversation.
+  # The stream name is signed by Turbo: nobody can subscribe to another player's chat.
+  def conversation_stream
+    [ chat.challenge, :chat ]
+  end
+
+  private
+
+  def broadcast_to_conversation
+    broadcast_append_to conversation_stream, target: "messages",
+                        partial: "messages/message", locals: { message: self }
+  end
 end

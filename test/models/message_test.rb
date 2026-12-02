@@ -53,4 +53,9 @@ class MessageTest < ActiveSupport::TestCase
     assert_equal [ first, second ], @chat.messages.chronological.to_a
   end
 
+  test "a new message is broadcast to the conversation stream" do
+    assert_turbo_stream_broadcasts [ @chat.challenge, :chat ], count: 1 do
+      @chat.messages.create!(role: Message::USER_ROLE, content: "Hello")
+    end
+  end
 end
