@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
   devise_for :users
+  # Logged-in players land on the dashboard, visitors see the welcome page
+  authenticated :user do
+    root to: "pages#dashboard", as: :authenticated_root
+  end
   root to: "pages#home"
 
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
