@@ -1,2 +1,22 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="home" data-controller="home">
+  <div class="home__stars" data-home-target="stars"></div>
+  <div class="home__code" data-home-target="code"></div>
+
+  <h1 class="home__title">
+    Feed your AI pet<br>
+    by revising your<br>
+    code lessons
+  </h1>
+
+  <div class="home__pet">
+    <div class="home__glow"></div>
+    <div class="home__pet-box">
+      <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "Your AI pet", class: "home__pet-img home__pet-img--normal" %>
+      <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg", alt: "", class: "home__pet-img home__pet-img--happy" %>
+    </div>
+    <div class="home__shadow"></div>
+  </div>
+
+  <%= link_to "SIGN UP", new_user_registration_path, class: "btn-pixel",
+        data: { action: "mouseenter->home#happy mouseleave->home#normal" } %>
+</div>
