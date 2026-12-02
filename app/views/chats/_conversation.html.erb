@@ -1,0 +1,12 @@
+<%# Conversation with the Tama, rendered inside the results card (challenges/_results).
+    Only displayed once the challenge is completed (challenges#show handles that). %>
+<div id="chat" class="chat-conversation">
+  <div id="messages" class="chat-conversation__messages">
+    <div class="chat-bubble chat-bubble--assistant">
+      <p><%= chat_greeting(challenge) %></p>
+    </div>
+    <%= render partial: "messages/message", collection: chat_messages_for(challenge), as: :message %>
+  </div>
+
+  <%= render "messages/form", challenge: challenge %>
+</div>
