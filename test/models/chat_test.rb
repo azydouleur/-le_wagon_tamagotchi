@@ -47,4 +47,30 @@ class ChatTest < ActiveSupport::TestCase
     end
   end
 
+  test "awaiting_reply? is false for a new chat" do
+    assert_not Chat.find_or_create_for!(@challenge).awaiting_reply?
+  end
+
+  test "awaiting_reply? is true while the last question has no answer" do
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "What is map?")
+
+    assert chat.awaiting_reply?
+  end
+
+  test "awaiting_reply? is true while the answer is still empty" do
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "What is map?")
+    chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "")
+
+    assert chat.awaiting_reply?
+  end
+
+  test "awaiting_reply? is false once the Tama has answered" do
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "What is map?")
+    chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "It transforms each element.")
+
+    assert_not chat.awaiting_reply?
+  end
 end
