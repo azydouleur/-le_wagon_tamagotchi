@@ -14,4 +14,12 @@ class Chat < ApplicationRecord
     "#{challenge.category.presence || 'Challenge'} debrief"
   end
 
+  # True while the last question has no answer yet (or the answer is still
+  # being written). Used to accept only one question at a time.
+  def awaiting_reply?
+    last_message = messages.chronological.last
+    return false if last_message.nil?
+
+    last_message.user? || last_message.content.blank?
+  end
 end
