@@ -1,0 +1,100 @@
+// AI chat (Developer 4): conversation rendered inside the results card
+// (.qcm-card from pages/_challenges.scss). Only bubbles and input live here.
+
+$chat-ink: #1a1a1a;
+$chat-border: #d9d9d9;
+$chat-assistant-bg: #f3f3f3;
+$chat-user-bg: #e07fb3;
+$chat-user-border: #c9649c;
+
+.chat-conversation {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: $body-font; // the card uses Space Mono, the Figma bubbles use Work Sans
+}
+
+.chat-conversation__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+// The Tama speaks on the left, the player on the right.
+.chat-bubble {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: $chat-ink;
+  overflow-wrap: anywhere; // long words or URLs never overflow the card
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  &--assistant {
+    align-self: flex-start;
+    background: $chat-assistant-bg;
+    border: 1px solid $chat-border;
+  }
+
+  &--user {
+    align-self: flex-end;
+    background: $chat-user-bg;
+    border: 1px solid $chat-user-border;
+  }
+}
+
+.chat-bubble__typing {
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+// Rounded input box with the round send button inside.
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid $chat-border;
+  border-radius: 20px;
+}
+
+.chat-form__input {
+  width: 100%;
+  border: 0;
+  resize: none;
+  font-family: inherit; // textareas don't inherit the body font by default
+  font-size: 1rem;
+  color: $chat-ink;
+
+  &::placeholder {
+    color: #b3b3b3;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.chat-form__send {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #bdbdbd;
+  border-radius: 50%;
+  background: $chat-border;
+  color: #9a9a9a;
+
+  &:hover,
+  &:focus-visible {
+    background: #9966ef; // purple of the quiz cards
+    border-color: #9966ef;
+    color: #fff;
+  }
+}

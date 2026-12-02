@@ -1,0 +1,9 @@
+<div id="<%= dom_id(message) %>" class="chat-bubble chat-bubble--<%= message.role %>">
+  <% if message.assistant? && message.content.blank? %>
+    <%# Placeholder while the Tama is "typing" (filled by streaming in step 5) %>
+    <p class="chat-bubble__typing" aria-label="<%= tama_name_for(current_user) %> is typing">...</p>
+  <% else %>
+    <%# Plain text for now: safe Markdown rendering comes in step 6 %>
+    <%= simple_format(message.content) %>
+  <% end %>
+</div>

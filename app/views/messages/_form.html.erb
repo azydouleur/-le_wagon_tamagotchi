@@ -1,0 +1,12 @@
+<%= form_with url: challenge_chat_messages_path(challenge), scope: :message, class: "chat-form" do |f| %>
+  <%= f.label :content, "Your question", class: "visually-hidden" %>
+  <%= f.text_area :content,
+        class: "chat-form__input",
+        placeholder: "What would you like to know?",
+        rows: 2,
+        required: true,
+        maxlength: Message::MAX_USER_CONTENT_LENGTH %>
+  <%= f.button type: "submit", class: "chat-form__send", aria: { label: "Send" } do %>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  <% end %>
+<% end %>
