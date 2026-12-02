@@ -18,7 +18,31 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".gauge", 2
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"] .gauge__title', text: "GOOD"
     assert_select "form[action=?] button", challenges_path, text: "PLAY"
+  end
+
+  test "the feeling above satisfaction follows the rounded gauge percentage" do
+    sign_in @user
+
+    { 0 => "SLEEPY", 15 => "SLEEPY", 16 => "HUNGRY", 40 => "HUNGRY",
+      41 => "GOOD", 75 => "GOOD", 76 => "HAPPY", 100 => "HAPPY" }.each do |percent, feeling|
+      @user.update!(satisfaction: percent / 10.0)
+      get root_url
+
+      assert_select %([aria-label="Satisfaction"][aria-valuenow="#{percent}"] .gauge__title), text: feeling
+    end
+  end
+
+  test "an unset satisfaction starts at 50 percent and cannot decay below zero" do
+    @user.update!(satisfaction: nil)
+    sign_in @user
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+
+    travel 7.days
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="0"] .gauge__title', text: "SLEEPY"
   end
 
   test "dashboard offers to resume only when a challenge is unfinished" do

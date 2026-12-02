@@ -1,8 +1,8 @@
 <div class="dashboard">
   <div class="dashboard__gauges">
-    <%= render "pages/gauge", title: current_user.feeling.to_s.upcase,
+    <%= render "pages/gauge", title: @tamagotchi_satisfaction.feeling,
                               label: "Satisfaction",
-                              percent: satisfaction_percent(current_user) %>
+                              percent: @tamagotchi_satisfaction.percent %>
     <%= render "pages/gauge", title: "LEVEL",
                               label: "XP",
                               percent: xp_percent(current_user) %>
