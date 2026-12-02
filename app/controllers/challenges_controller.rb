@@ -4,10 +4,9 @@ class ChallengesController < ApplicationController
   before_action :set_challenge, only: [:show]
 
   # POST /challenges
-  # Builds a challenge from the quiz bank: QuizSelector picks the category and the
-  # questions (unseen ones first, then failed ones), ChallengeBuilder saves them.
+  # Builds an adaptive challenge using the player's quiz history to choose the difficulty.
   def create
-    @challenge = ChallengeBuilder.next_for(user: current_user, level: quiz_level)
+    @challenge = ChallengeBuilder.next_for(user: current_user)
 
     if @challenge
       redirect_to challenge_path(@challenge)
@@ -37,11 +36,5 @@ class ChallengesController < ApplicationController
 
   def set_challenge
     @challenge = current_user.challenges.find(params[:id])
-  end
-
-  # The quiz bank only has levels 1 to 3.
-  # TODO: confirm the mapping with user.level with the gamification developer.
-  def quiz_level
-    current_user.level.to_i.clamp(Challenge::LEVELS.min, Challenge::LEVELS.max)
   end
 end
