@@ -18,12 +18,15 @@ class UserAnswersController < ApplicationController
     saved = false
 
     # with_lock opens a transaction and locks the user row, so two simultaneous
-    # clicks cannot both be saved or give XP twice.
+    # clicks cannot both be saved or award quiz progress twice.
     current_user.with_lock do
       user_answer = current_user.user_answers.build(answer: answer)
       saved = user_answer.save
       # XP only for a first success on a question (UserAnswer#xp_eligible?)
       current_user.increment!(:xp, XP_PER_CORRECT_ANSWER) if saved && user_answer.xp_eligible?
+      if saved && @challenge.completed?
+        TamagotchiSatisfaction.new(current_user).reward_completion!(@challenge, at: user_answer.created_at)
+      end
     end
 
     if saved

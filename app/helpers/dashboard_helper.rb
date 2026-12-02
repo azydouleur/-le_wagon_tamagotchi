@@ -1,12 +1,7 @@
-# Turns the player's stats into a fill percentage (0-100) for the two gauges.
+# Turns the player's XP into a fill percentage (0-100).
 module DashboardHelper
-  # TODO: confirm both scales with the gamification developer.
-  MAX_SATISFACTION = 10
+  # TODO: confirm this scale with the gamification developer.
   XP_PER_LEVEL = 100
-
-  def satisfaction_percent(user)
-    gauge_percent(user.satisfaction.to_f, MAX_SATISFACTION)
-  end
 
   # Progress inside the current level: XP left over after the completed levels
   def xp_percent(user)

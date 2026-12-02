@@ -36,6 +36,62 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a completed quiz with no correct answers rewards satisfaction and resets inactivity" do
+    wrong_answers = [@wrong_answer] + add_wrong_answers
+    travel_to(@user.created_at + 12.hours, with_usec: true)
+
+    wrong_answers[0...-1].each do |answer|
+      post challenge_user_answers_url(@challenge), params: { user_answer: { answer_id: answer.id } }
+    end
+    assert_equal 5, @user.reload.satisfaction
+
+    travel_to(@user.created_at + 24.hours, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="40"] .gauge__title', text: "HUNGRY"
+
+    last_answer_params = { user_answer: { answer_id: wrong_answers.last.id } }
+    assert_no_difference -> { @user.reload.xp } do
+      post challenge_user_answers_url(@challenge), params: last_answer_params
+    end
+    assert @challenge.reload.completed?
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"] .gauge__title', text: "GOOD"
+
+    assert_no_difference -> { @user.reload.satisfaction } do
+      post challenge_user_answers_url(@challenge), params: last_answer_params
+    end
+
+    travel_to(@user.created_at + 47.hours, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+
+    travel_to(@user.created_at + 48.hours, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="40"]'
+
+    next_challenge = @user.challenges.create!(category: "Ruby", level: 1)
+    add_wrong_answers(next_challenge, count: Challenge::QUESTIONS_COUNT).each do |answer|
+      post challenge_user_answers_url(next_challenge), params: { user_answer: { answer_id: answer.id } }
+    end
+    assert next_challenge.reload.completed?
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+
+    travel_to(@user.created_at + 71.hours, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+  end
+
+  test "finishing a quiz caps satisfaction at 100 percent" do
+    @user.update!(satisfaction: 9.5)
+
+    ([@wrong_answer] + add_wrong_answers).each do |answer|
+      post challenge_user_answers_url(@challenge), params: { user_answer: { answer_id: answer.id } }
+    end
+
+    assert_equal 10, @user.reload.satisfaction
+  end
+
   test "answering the same question twice does not save again nor give XP twice" do
     post challenge_user_answers_url(@challenge), params: { user_answer: { answer_id: @correct_answer.id } }
 
@@ -65,5 +121,14 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
       post challenge_user_answers_url(@challenge)
     end
     assert_equal "Please choose an answer.", flash[:alert]
+  end
+
+  private
+
+  def add_wrong_answers(challenge = @challenge, count: Challenge::QUESTIONS_COUNT - 1)
+    Array.new(count) do |index|
+      question = challenge.questions.create!(content: "Practice question #{index + 1}?")
+      question.answers.create!(content: "Wrong answer", score: 0)
+    end
   end
 end
