@@ -1,0 +1,179 @@
+// Styles für Sign up (und später Log in)
+.auth {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 60px;
+  background: linear-gradient(180deg, #4b6a8f 0%, #2b3550 50%, #1b1a2c 100%);
+}
+
+.auth__star {
+  position: absolute;
+  z-index: 0;
+  width: 4px;
+  height: 4px;
+  background: #f4ddae;
+  box-shadow: 4px 0 #d8b47d, -4px 0 #d8b47d, 0 4px #d8b47d, 0 -4px #d8b47d;
+  opacity: 0;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.auth__pet {
+  position: relative;
+  z-index: 1;
+  margin-top: -60px;
+  margin-bottom: -76px;
+  animation: peek 3s ease-in-out infinite;
+}
+
+.auth__pet-img {
+  display: block;
+  width: 240px;
+  image-rendering: pixelated;
+}
+
+.auth__pet-img--blink,
+.auth__pet-img--happy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.auth__pet-img--blink {
+  animation: blink 4s steps(1) infinite;
+}
+
+.auth.is-looking-away .auth__pet-img--blink {
+  animation: none;
+  opacity: 1;
+}
+
+.auth.is-happy .auth__pet-img--happy  { opacity: 1; }
+.auth.is-happy .auth__pet-img--normal { opacity: 0; }
+.auth.is-happy .auth__pet-img--blink  { animation: none; opacity: 0; }
+
+.auth__card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  padding: 32px 28px;
+  color: #1b1a2c;
+}
+
+.auth__tag {
+  display: inline-block;
+  background: #8e5fe0;
+  color: #ffffff;
+  font-family: "Turret Road", sans-serif;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  margin-bottom: 16px;
+}
+
+.auth__title {
+  font-family: "Turret Road", sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+.auth__subtitle {
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.auth label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  color: #1b1a2c;
+  margin-bottom: 6px;
+}
+
+.auth abbr {
+  display: none;
+}
+
+.auth .form-control {
+  height: 44px;
+  border: 1px solid #d3d1c7;
+  border-radius: 0;
+  background: #ffffff;
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+
+  &::placeholder {
+    color: #888780;
+  }
+
+  &:focus {
+    border-color: #8e5fe0;
+    box-shadow: 0 0 0 3px rgba(142, 95, 224, 0.25);
+  }
+}
+
+.auth .form-text {
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  color: #5f5e5a;
+}
+
+.auth .btn-pixel {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-top: 8px;
+  padding: 10px 0 8px;
+  background: #8e5fe0;
+  border: 0;
+  border-top: 3px solid #b9a3f0;
+  border-bottom: 6px solid #5b3aa6;
+  border-radius: 0;
+  color: #ffffff;
+  font-family: "Turret Road", sans-serif;
+  font-size: 1.2rem;
+
+  &:hover {
+    background: #9b6ef0;
+    color: #ffffff;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    border-bottom-width: 3px;
+  }
+}
+
+.auth__link {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  color: #534ab7;
+}
+
+@keyframes peek {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+@keyframes blink {
+  0%, 91%  { opacity: 0; }
+  92%, 95% { opacity: 1; }
+  96%      { opacity: 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50%      { opacity: 0.9; transform: scale(1); }
+}
