@@ -17,6 +17,8 @@
     <div class="home__shadow"></div>
   </div>
 
-  <%= link_to "SIGN UP", new_user_registration_path, class: "btn-pixel",
+  <%= link_to "LOG IN", new_user_session_path, class: "btn-pixel",
         data: { action: "mouseenter->home#happy mouseleave->home#normal" } %>
+
+  <%= link_to "Sign up", new_user_registration_path, class: "home__signup-link" %>
 </div>
