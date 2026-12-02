@@ -1,14 +1,24 @@
 Rails.application.routes.draw do
   devise_for :users
+  # Logged-in players land on the dashboard, visitors see the welcome page
+  authenticated :user do
+    root to: "pages#dashboard", as: :authenticated_root
+  end
   root to: "pages#home"
 
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
   resources :challenges, only: [:create, :show] do
+    # GET /challenges/resume goes back to the unfinished challenge
+    collection do
+      get :resume
+    end
     # POST /challenges/:challenge_id/user_answers validates one answer
     resources :user_answers, only: [:create]
 
-    # AI chat attached to a challenge
-    resource :chat, only: :show do
+    # AI chat (Developer 4): the conversation is displayed on the results
+    # screen (challenges#show), so only the message route is needed.
+    # POST /challenges/:challenge_id/chat/messages
+    resource :chat, only: [] do
       resources :messages, only: :create
     end
   end

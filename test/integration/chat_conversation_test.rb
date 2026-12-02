@@ -1,0 +1,106 @@
+require "test_helper"
+
+# The chat is displayed on the results screen of a completed challenge (challenges#show).
+class ChatConversationTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = create_player("player@example.com")
+    sign_in @user
+    @challenge = build_challenge(@user)
+  end
+
+  test "shows the conversation on the results screen of a completed challenge" do
+    answer_all_questions(@challenge, @user, correct: 2)
+
+    get challenge_path(@challenge)
+
+    assert_response :success
+    assert_select ".qcm-card .chat-conversation", 1
+    assert_select ".chat-bubble--assistant", text: /concepts you haven't mastered yet/
+    assert_select "form.chat-form[action=?]", challenge_chat_messages_path(@challenge)
+    assert_select "textarea[name=?][maxlength=?]", "message[content]", Message::MAX_USER_CONTENT_LENGTH.to_s
+  end
+
+  test "greets differently after a perfect score" do
+    answer_all_questions(@challenge, @user, correct: Challenge::QUESTIONS_COUNT)
+
+    get challenge_path(@challenge)
+
+    assert_select ".chat-bubble--assistant", text: /Perfect score!/
+  end
+
+  test "does not create a chat when the results screen is only viewed" do
+    answer_all_questions(@challenge, @user)
+
+    assert_no_difference "Chat.count" do
+      get challenge_path(@challenge)
+    end
+  end
+
+  test "shows stored messages after the greeting, oldest first" do
+    answer_all_questions(@challenge, @user)
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "What is a migration?")
+    chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "It changes the database schema.")
+
+    get challenge_path(@challenge)
+
+    # greeting + 2 stored messages
+    assert_select "#messages .chat-bubble", 3
+    assert_select "#messages .chat-bubble--user", text: /What is a migration\?/
+    assert_match(/What is a migration\?.*It changes the database schema/m, response.body)
+  end
+
+  test "shows a typing indicator for an empty assistant message" do
+    answer_all_questions(@challenge, @user)
+    Chat.find_or_create_for!(@challenge).messages.create!(role: Message::ASSISTANT_ROLE, content: "")
+
+    get challenge_path(@challenge)
+
+    assert_select ".chat-bubble__typing", 1
+  end
+
+  test "does not show the conversation while the challenge is in progress" do
+    get challenge_path(@challenge)
+
+    assert_response :success
+    assert_select ".chat-conversation", 0
+  end
+
+  test "escapes HTML written in a message" do
+    answer_all_questions(@challenge, @user)
+    Chat.find_or_create_for!(@challenge)
+        .messages.create!(role: Message::USER_ROLE, content: "<script>alert('x')</script>")
+
+    get challenge_path(@challenge)
+
+    assert_no_match(/<script>alert/, response.body)
+  end
+
+  private
+
+  def create_player(email)
+    User.create!(
+      email: email, password: "password123", tama_name: "Tama",
+      feeling: "happy", level: 1, xp: 0, satisfaction: 50
+    )
+  end
+
+  # Same shape as the quiz bank: 5 questions, 4 answers each, 1 correct.
+  def build_challenge(user)
+    challenge = user.challenges.create!(category: "Ruby", level: 1)
+    Challenge::QUESTIONS_COUNT.times do |index|
+      question = challenge.questions.create!(content: "Question #{index + 1}?")
+      question.answers.create!(content: "Right", score: Answer::CORRECT_SCORE)
+      3.times { |i| question.answers.create!(content: "Wrong #{i}", score: 0) }
+    end
+    challenge
+  end
+
+  # Answers every question; the first `correct` ones are answered correctly.
+  def answer_all_questions(challenge, user, correct: 3)
+    challenge.questions.order(:id).each_with_index do |question, index|
+      score = index < correct ? Answer::CORRECT_SCORE : 0
+      UserAnswer.create!(user: user, answer: question.answers.find_by!(score: score))
+    end
+  end
+end

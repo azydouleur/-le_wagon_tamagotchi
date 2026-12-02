@@ -3,4 +3,8 @@ class PagesController < ApplicationController
 
   def home
   end
+
+  def dashboard
+    @tamagotchi_satisfaction = TamagotchiSatisfaction.new(current_user)
+  end
 end

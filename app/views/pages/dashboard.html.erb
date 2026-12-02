@@ -1,0 +1,23 @@
+<div class="dashboard">
+  <div class="dashboard__gauges">
+    <%= render "pages/gauge", title: @tamagotchi_satisfaction.feeling,
+                              label: "Satisfaction",
+                              percent: @tamagotchi_satisfaction.percent %>
+    <%= render "pages/gauge", title: "LEVEL",
+                              label: "XP",
+                              percent: xp_percent(current_user) %>
+  </div>
+
+  <div class="dashboard__pet">
+    <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg",
+                  alt: current_user.tama_name.presence || "Your AI pet",
+                  class: "dashboard__pet-img" %>
+  </div>
+
+  <div class="dashboard__actions">
+    <% if resumable_challenge %>
+      <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel" %>
+    <% end %>
+    <%= button_to "PLAY", challenges_path, class: "btn-pixel" %>
+  </div>
+</div>
