@@ -38,6 +38,18 @@ class ChallengesControllerTest < ActionDispatch::IntegrationTest
     assert_equal Challenge::QUESTIONS_COUNT, challenge.questions.count
   end
 
+  test "create chooses quiz difficulty separately from the player's level" do
+    @user.update!(level: 3)
+    sign_in @user
+
+    post challenges_url
+
+    challenge = @user.challenges.order(:id).last
+    assert_redirected_to challenge_url(challenge)
+    assert_equal 1, challenge.level
+    assert_equal 3, @user.reload.level
+  end
+
   test "show displays the first unanswered question with four answers" do
     sign_in @user
     get challenge_url(@challenge)
