@@ -88,4 +88,35 @@ class ChallengesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
+
+    test "resume redirects anonymous visitors to login" do
+    get resume_challenges_url
+    assert_redirected_to new_user_session_url
+  end
+
+  test "resume goes back to the unfinished challenge" do
+    sign_in @user
+    UserAnswer.create!(user: @user, answer: @questions.first.answers.first)
+    get resume_challenges_url
+
+    assert_redirected_to challenge_url(@challenge)
+  end
+
+  test "resume goes home when every question is answered" do
+    sign_in @user
+    @questions.each { |question| UserAnswer.create!(user: @user, answer: question.answers.first) }
+    get resume_challenges_url
+
+    assert_redirected_to root_url
+    assert_equal "You have no challenge to resume.", flash[:alert]
+  end
+
+  test "resume only looks at the latest challenge" do
+    sign_in @user
+    UserAnswer.create!(user: @user, answer: @questions.first.answers.first)
+    @user.challenges.create!(category: "SQL", level: 1) # newer one, no question left to answer
+    get resume_challenges_url
+
+    assert_redirected_to root_url
+  end
 end

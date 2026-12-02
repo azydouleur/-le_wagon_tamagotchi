@@ -4,6 +4,10 @@ Rails.application.routes.draw do
 
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
   resources :challenges, only: [:create, :show] do
+    # GET /challenges/resume goes back to the unfinished challenge
+    collection do
+      get :resume
+    end
     # POST /challenges/:challenge_id/user_answers validates one answer
     resources :user_answers, only: [:create]
 

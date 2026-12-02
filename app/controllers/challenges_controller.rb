@@ -17,6 +17,19 @@ class ChallengesController < ApplicationController
     redirect_to root_path, alert: "Could not start a challenge. Please try again."
   end
 
+  # GET /challenges/resume
+  # Sends the player back to their unfinished challenge, if any.
+  # No difficulty logic here: resuming never builds a new challenge.
+  def resume
+    challenge = ResumableChallenge.for(current_user)
+
+    if challenge
+      redirect_to challenge_path(challenge)
+    else
+      redirect_to root_path, alert: "You have no challenge to resume."
+    end
+  end
+
   # GET /challenges/:id
   # Shows the first unanswered question, or the results once every question is answered.
   # The quiz logic lives in the Challenge model (current_question, completed?, score).
