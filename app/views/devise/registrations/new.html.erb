@@ -1,25 +1,51 @@
-<h2>Sign up</h2>
+<div class="auth" data-controller="auth-pet">
+  <span class="auth__star" style="left: 10%; top: 4%;"></span>
+  <span class="auth__star" style="left: 86%; top: 8%; animation-delay: 0.9s;"></span>
+  <span class="auth__star" style="left: 6%; top: 28%; animation-delay: 1.3s;"></span>
+  <span class="auth__star" style="left: 92%; top: 40%; animation-delay: 0.2s;"></span>
+  <span class="auth__star" style="left: 4%; top: 96%; animation-delay: 1.6s;"></span>
+  <span class="auth__star" style="left: 90%; top: 97%; animation-delay: 0.4s;"></span>
 
-<%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= f.error_notification %>
-
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: true,
-                autofocus: true,
-                input_html: { autocomplete: "email" }%>
-    <%= f.input :password,
-                required: true,
-                hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :password_confirmation,
-                required: true,
-                input_html: { autocomplete: "new-password" } %>
+  <div class="auth__pet">
+    <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "Your AI pet", class: "auth__pet-img auth__pet-img--normal" %>
+    <%= image_tag "tamagotchi/tamagotchi_baby_blink.svg", alt: "", class: "auth__pet-img auth__pet-img--blink" %>
+    <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg", alt: "", class: "auth__pet-img auth__pet-img--happy" %>
   </div>
 
-  <div class="form-actions">
-    <%= f.button :submit, "Sign up" %>
-  </div>
-<% end %>
+  <div class="auth__card">
+    <span class="auth__tag">Welcome</span>
+    <h1 class="auth__title">Your new little friend<br>is waiting for you</h1>
+    <p class="auth__subtitle">Create your account to meet your new friend</p>
 
-<%= render "devise/shared/links" %>
+    <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= f.error_notification %>
+
+      <%= f.input :email,
+                  label: "email",
+                  required: true,
+                  autofocus: true,
+                  placeholder: "you@example.com",
+                  input_html: { autocomplete: "email" } %>
+
+      <%= f.input :password,
+                  label: "password",
+                  required: true,
+                  placeholder: "•••••••",
+                  hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
+                  input_html: { autocomplete: "new-password",
+                                data: { action: "focus->auth-pet#lookAway blur->auth-pet#lookBack" } } %>
+
+      <%= f.input :password_confirmation,
+                  label: "confirm password",
+                  required: true,
+                  placeholder: "•••••••",
+                  input_html: { autocomplete: "new-password",
+                                data: { action: "focus->auth-pet#lookAway blur->auth-pet#lookBack" } } %>
+
+      <%= f.button :submit, "Create your account", class: "btn-pixel",
+                   data: { action: "mouseenter->auth-pet#happy mouseleave->auth-pet#normal" } %>
+    <% end %>
+
+    <%= link_to "Already have an account? Log in", new_session_path(resource_name), class: "auth__link" %>
+  </div>
+</div>
