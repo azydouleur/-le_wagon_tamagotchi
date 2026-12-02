@@ -10,8 +10,8 @@
 
   <h1 class="qcm-card__title">Chat</h1>
 
-  <%# Chat area: built by the chat developer. The link or embed is to be agreed with them. %>
+<%# Chat area: conversation partial from the chat developer (agreed with Developer 1). %>
   <div class="results-chat">
-    <%= link_to "Talk to your assistant", "#", class: "results-chat__link" %>
+    <%= render "chats/conversation", challenge: challenge %>
   </div>
 </section>

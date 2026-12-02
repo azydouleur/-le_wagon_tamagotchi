@@ -11,8 +11,10 @@ Rails.application.routes.draw do
     # POST /challenges/:challenge_id/user_answers validates one answer
     resources :user_answers, only: [:create]
 
-    # AI chat attached to a challenge
-    resource :chat, only: :show do
+    # AI chat (Developer 4): the conversation is displayed on the results
+    # screen (challenges#show), so only the message route is needed.
+    # POST /challenges/:challenge_id/chat/messages
+    resource :chat, only: [] do
       resources :messages, only: :create
     end
   end
