@@ -1,1 +1,157 @@
 // Specific CSS for your home-page
+.home {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 24px 70px;
+  background: linear-gradient(180deg, #4b6a8f 0%, #2b3550 50%, #1b1a2c 100%);
+  text-align: center;
+}
+
+// Alles im Vordergrund liegt über Sternen und Code
+.home__title,
+.home__pet,
+.btn-pixel {
+  position: relative;
+  z-index: 2;
+}
+
+.home__title {
+  font-family: "Turret Road", sans-serif;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 2.2rem;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+// ---------- Hintergrund: Sterne + Code ----------
+.home__stars,
+.home__code {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home__star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #f4ddae;
+  box-shadow: 4px 0 #d8b47d, -4px 0 #d8b47d, 0 4px #d8b47d, 0 -4px #d8b47d;
+  opacity: 0;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.home__code-line {
+  position: absolute;
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  color: #a9eeea;
+  opacity: 0.18; // Stärke: 0.1 = kaum sichtbar, 0.3 = deutlich
+  white-space: pre;
+  transition: opacity 1.2s;
+}
+
+// ---------- Pet ----------
+.home__pet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home__glow {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(169, 238, 234, 0.2) 0%, rgba(169, 238, 234, 0) 65%);
+  transform: translateX(-50%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.home__pet-box {
+  position: relative;
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+.home__pet-img {
+  display: block;
+  width: 75vw;
+  max-width: 320px;
+  image-rendering: pixelated;
+}
+
+// Das fröhliche Bild liegt genau über dem normalen, ist aber unsichtbar
+.home__pet-img--happy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.home.is-happy .home__pet-img--happy  { opacity: 1; }
+.home.is-happy .home__pet-img--normal { opacity: 0; }
+
+.home__shadow {
+  width: 45%;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: rgba(10, 8, 30, 0.55);
+  animation: shadow 1.6s ease-in-out infinite;
+}
+
+// ---------- Button ----------
+.btn-pixel {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 12px 0;
+  background: #8e5fe0;
+  border-bottom: 8px solid #5b3aa6;
+  color: #ffffff;
+  font-family: "Turret Road", sans-serif;
+  font-size: 1.8rem;
+  text-decoration: none;
+  transition: transform 0.1s;
+
+  &:hover {
+    color: #ffffff;
+    background: #9b6ef0;
+  }
+
+  &:active {
+    transform: translateY(4px);
+    border-bottom-width: 4px;
+  }
+}
+
+// ---------- Animationen ----------
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50%      { transform: scaleX(0.75); opacity: 0.6; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50%      { transform: translateX(-50%) scale(1.08); opacity: 0.7; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50%      { opacity: 0.9; transform: scale(1); }
+}
