@@ -3,6 +3,7 @@ require_relative "../support/chat_test_helpers"
 
 class MessagesControllerTest < ActionDispatch::IntegrationTest
   include ChatTestHelpers
+  include ActiveJob::TestHelper
 
   setup do
     @user = create_player("player@example.com")
@@ -14,22 +15,64 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
 
   teardown { restore_llm }
 
-  test "creates the chat, the user message and the Tama's answer" do
-    assert_difference [ "Chat.count" ], 1 do
+  test "saves the question, adds an empty Tama bubble and starts the reply job" do
+    assert_difference "Chat.count", 1 do
       assert_difference "Message.count", 2 do
-        post challenge_chat_messages_path(@challenge), params: { message: { content: "What is map?" } }
+        post challenge_chat_messages_path(@challenge),
+             params: { message: { content: "What is map?" } }, as: :turbo_stream
       end
     end
 
+    question, placeholder = @challenge.reload.chat.messages.chronological.to_a
+    assert question.user?
+    assert_equal "What is map?", question.content
+    assert placeholder.assistant?
+    assert_empty placeholder.content
+    assert_enqueued_with(job: ChatReplyJob, args: [ placeholder ])
+  end
+
+  test "answers immediately without calling the AI in the request" do
+    post challenge_chat_messages_path(@challenge),
+         params: { message: { content: "What is map?" } }, as: :turbo_stream
+
+    assert_response :success
+    assert_nil @llm.question
+  end
+
+  test "the turbo stream response resets the form" do
+    post challenge_chat_messages_path(@challenge),
+         params: { message: { content: "What is map?" } }, as: :turbo_stream
+
+    assert_turbo_stream action: :replace, target: "chat_form"
+  end
+
+  test "the new bubbles are broadcast to the conversation stream" do
+    assert_turbo_stream_broadcasts [ @challenge, :chat ], count: 2 do
+      post challenge_chat_messages_path(@challenge),
+           params: { message: { content: "What is map?" } }, as: :turbo_stream
+    end
+  end
+
+  test "without Turbo, redirects to the conversation" do
+    post challenge_chat_messages_path(@challenge), params: { message: { content: "What is map?" } }
+
     assert_redirected_to challenge_path(@challenge, anchor: "chat")
-    user_message, answer = @challenge.reload.chat.messages.chronological.to_a
-    assert user_message.user?
-    assert_equal "What is map?", user_message.content
-    assert answer.assistant?
+  end
+
+  test "the reply job fills the Tama bubble with the AI answer" do
+    perform_enqueued_jobs do
+      post challenge_chat_messages_path(@challenge),
+           params: { message: { content: "What is map?" } }, as: :turbo_stream
+    end
+
+    placeholder = @challenge.reload.chat.messages.chronological.last
+    assert_equal "Good question! What do you think `map` returns?", placeholder.content
   end
 
   test "reuses the same chat for the next questions" do
-    post challenge_chat_messages_path(@challenge), params: { message: { content: "First" } }
+    perform_enqueued_jobs do
+      post challenge_chat_messages_path(@challenge), params: { message: { content: "First" } }
+    end
 
     assert_no_difference "Chat.count" do
       post challenge_chat_messages_path(@challenge), params: { message: { content: "Second" } }
@@ -44,35 +87,23 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
     assert @challenge.reload.chat.messages.chronological.first.user?
   end
 
-  test "rejects an empty message without calling the AI" do
+  test "rejects an empty message without starting the job" do
     assert_no_difference "Message.count" do
       post challenge_chat_messages_path(@challenge), params: { message: { content: "   " } }
     end
 
     assert_redirected_to challenge_path(@challenge, anchor: "chat")
-    assert_nil @llm.question
+    assert_no_enqueued_jobs only: ChatReplyJob
   end
 
-  test "refuses a new question while the previous one has no answer" do
-    chat = Chat.find_or_create_for!(@challenge)
-    chat.messages.create!(role: Message::USER_ROLE, content: "Still waiting")
+  test "refuses a new question while the Tama is still answering" do
+    post challenge_chat_messages_path(@challenge), params: { message: { content: "First" } }
 
     assert_no_difference "Message.count" do
       post challenge_chat_messages_path(@challenge), params: { message: { content: "Again?" } }
     end
 
     assert_equal "Your Tama is still answering your previous question.", flash[:alert]
-  end
-
-  test "removes the question and shows an alert when the AI fails" do
-    use_fake_llm(FakeLlmClient.new(error: RubyLLM::ServerError.new("boom")))
-
-    assert_no_difference "Message.count" do
-      post challenge_chat_messages_path(@challenge), params: { message: { content: "Hello?" } }
-    end
-
-    assert_redirected_to challenge_path(@challenge, anchor: "chat")
-    assert_equal "Your Tama couldn't answer right now. Please try again.", flash[:alert]
   end
 
   test "redirects to the quiz when the challenge is not completed" do

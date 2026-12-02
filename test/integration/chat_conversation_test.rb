@@ -20,6 +20,14 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     assert_select "textarea[name=?][maxlength=?]", "message[content]", Message::MAX_USER_CONTENT_LENGTH.to_s
   end
 
+  test "subscribes the page to the signed chat stream" do
+    answer_all_questions(@challenge, @user)
+
+    get challenge_path(@challenge)
+
+    assert_select "turbo-cable-stream-source[signed-stream-name]", 1
+  end
+
   test "greets differently after a perfect score" do
     answer_all_questions(@challenge, @user, correct: Challenge::QUESTIONS_COUNT)
 

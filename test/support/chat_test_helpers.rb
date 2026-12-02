@@ -23,10 +23,13 @@ class FakeLlmClient
     @history << { role: role, content: content }
   end
 
+  # Like RubyLLM: yields the answer piece by piece (one word per chunk here),
+  # then returns the complete response.
   def ask(content)
     raise @error if @error
 
     @question = content
+    @reply.split(/(?<= )/).each { |word| yield Response.new(word) } if block_given?
     Response.new(@reply)
   end
 end

@@ -2,8 +2,9 @@
 #
 # Ruby builds the whole pedagogical context (results, mistakes, level):
 # the AI only explains, it never computes a score.
+# This service only talks to the AI: saving and broadcasting are done by ChatReplyJob.
 #
-#   AiCompanion.new(chat).reply!  # => the saved assistant Message
+#   AiCompanion.new(chat).stream_answer { |text| ... }  # => the full answer (String)
 class AiCompanion
   class Error < StandardError; end
 
@@ -22,8 +23,12 @@ class AiCompanion
     @user = @challenge.user
   end
 
-  # Sends the last user message to the AI and saves the answer.
-  def reply!
+  # Shown when the AI fails. Never sent back to the AI as history.
+  ERROR_REPLY = "Oops, I lost my words... Could you ask your question again?".freeze
+
+  # Sends the player's last question to the AI.
+  # Yields each piece of text as soon as the AI writes it, then returns the full answer.
+  def stream_answer
     question = @chat.messages.chronological.where(role: Message::USER_ROLE).last
     raise Error, "No question to answer" if question.nil?
 
@@ -31,9 +36,11 @@ class AiCompanion
     history_before(question).each do |message|
       client.add_message(role: message.role.to_sym, content: message.content)
     end
-    response = client.ask(question.content)
 
-    @chat.messages.create!(role: Message::ASSISTANT_ROLE, content: response.content.to_s.strip)
+    response = client.ask(question.content) do |chunk|
+      yield chunk.content if block_given? && chunk.content.present?
+    end
+    response.content.to_s.strip
   rescue RubyLLM::Error, Faraday::Error => e
     Rails.logger.error("[AiCompanion] chat ##{@chat.id}: #{e.class} #{e.message}")
     raise Error, "The AI could not answer"
@@ -120,11 +127,11 @@ class AiCompanion
   end
 
   # Previous messages of the conversation, oldest first, without empty
-  # placeholders and without the question being answered.
+  # placeholders, error replies and the question being answered.
   def history_before(question)
     @chat.messages.chronological
-         .where.not(id: question.id)
-         .where.not(content: [ nil, "" ])
+         .where(id: ...question.id)
+         .where.not(content: [ nil, "", ERROR_REPLY ])
          .last(HISTORY_LIMIT)
   end
 end
