@@ -8,10 +8,17 @@
     <% end %>
   </ol>
 
+  <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-quiz" %>
+  <%# Plain anchor: data-turbo="false" lets the browser scroll without a new visit %>
+  <%= link_to "CHAT WITH ME", "#chat", class: "btn-quiz", data: { turbo: false } %>
+
   <h1 class="qcm-card__title">Chat</h1>
 
 <%# Chat area: conversation partial from the chat developer (agreed with Developer 1). %>
   <div class="results-chat">
     <%= render "chats/conversation", challenge: challenge %>
   </div>
+
+  <%= link_to "NEXT", recap_challenge_path(challenge), class: "btn-quiz" %>
+
 </section>

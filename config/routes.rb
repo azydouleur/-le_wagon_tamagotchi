@@ -12,6 +12,13 @@ Rails.application.routes.draw do
     collection do
       get :resume
     end
+    # Explanation page, and the AI text loaded inside it
+    member do
+      get :recap
+      get :explanation
+      post :replay
+    end
+
     # POST /challenges/:challenge_id/user_answers validates one answer
     resources :user_answers, only: [:create]
 
