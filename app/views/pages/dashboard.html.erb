@@ -1,18 +1,65 @@
+<% content_for :body_class, "dashboard-layout" %>
 <div class="dashboard">
+  <span class="dashboard__star" style="left: 8%; top: 22%;"></span>
+  <span class="dashboard__star" style="left: 92%; top: 34%; animation-delay: 0.9s;"></span>
+  <span class="dashboard__star" style="left: 4%; top: 70%; animation-delay: 1.6s;"></span>
+
   <div class="dashboard__gauges">
     <%= render "pages/gauge", title: @tamagotchi_satisfaction.feeling,
                               label: "Satisfaction",
                               percent: @tamagotchi_satisfaction.percent %>
-    <%= render "pages/gauge", title: "LEVEL",
+
+    <div class="dashboard__streak" title="Days in a row you played">
+      <svg width="18" height="24" viewBox="0 0 7 9" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#ffc65a" d="M3 0h1v1h1v2h1v1h1v4H6v1H1V8H0V4h1V3h1V1h1z"/>
+        <path fill="#fff" d="M3 4h1v1h1v3H2V5h1z"/>
+      </svg>
+      <span class="dashboard__streak-number"><%= @streak %></span>
+      <span class="dashboard__streak-label"><%= @streak == 1 ? "DAY" : "DAYS" %></span>
+    </div>
+
+    <%= render "pages/gauge", title: "LEVEL #{current_user.level || 1}",
                               label: "XP",
                               percent: xp_percent(current_user) %>
   </div>
 
   <div class="dashboard__pet">
+    <p class="dashboard__speech"><%= tama_speech(@tamagotchi_satisfaction.feeling) %></p>
     <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg",
                   alt: current_user.tama_name.presence || "Your AI pet",
                   class: "dashboard__pet-img" %>
   </div>
+
+  <%= link_to recaps_path, class: "dashboard__card dashboard__recap" do %>
+    <span class="dashboard__card-title">MODULE RECAP</span>
+    <span class="dashboard__card-text">Your AI study notes from every quiz, in one place.</span>
+    <% if @latest_recaps.any? %>
+      <span class="dashboard__notes">
+        <% @latest_recaps.each do |challenge| %>
+          <span class="dashboard__note">
+            <strong><%= challenge.category %> · LV <%= challenge.level %></strong>
+            <span><%= recap_day(challenge.created_at) %></span>
+          </span>
+        <% end %>
+      </span>
+    <% else %>
+      <span class="dashboard__card-text">Finish your first quiz to get a recap.</span>
+    <% end %>
+    <span class="dashboard__card-btn">ALL RECAPS ▸</span>
+  <% end %>
+
+  <%= link_to shop_path, class: "dashboard__shop" do %>
+    <svg width="56" height="48" viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#1b1a2c" d="M4 1h5v1h1v1h1v4h3v2H0V7h1V3h1V2h1V1z"/>
+      <path fill="#8e5fe0" d="M4 2h5v1h1v4H2V3h2z"/>
+      <path fill="#ffc65a" d="M2 5h8v1H2z"/>
+      <path fill="#fff" d="M5 3h1v1H5z"/>
+    </svg>
+    <span>
+      <span class="dashboard__shop-title">SHOP</span>
+      <span class="dashboard__shop-text">Caps, boots &amp; more</span>
+    </span>
+  <% end %>
 
   <div class="dashboard__actions">
     <% if resumable_challenge %>

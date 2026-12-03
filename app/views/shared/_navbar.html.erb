@@ -1,6 +1,14 @@
 <nav class="app-navbar">
   <%# Pet name on the left; visitors have no pet yet, so they see the app name %>
-  <%= link_to (user_signed_in? ? tama_name_for(current_user) : "TamagotMe"), root_path, class: "app-navbar__name" %>
+  <div class="app-navbar__left">
+    <%= link_to (user_signed_in? ? tama_name_for(current_user) : "TamagotMe"), root_path, class: "app-navbar__name" %>
+    <% if user_signed_in? %>
+      <%# Pencil: opens the page to rename the pet %>
+      <%= link_to edit_tamagotchi_path, class: "app-navbar__rename", aria: { label: "Rename #{tama_name_for(current_user)}" } do %>
+        <span aria-hidden="true">✎</span>
+      <% end %>
+    <% end %>
+  </div>
 
   <div class="dropdown">
     <%# Bootstrap opens the menu on click thanks to data-bs-toggle %>
@@ -12,6 +20,9 @@
 
     <ul class="dropdown-menu dropdown-menu-end">
       <li><%= link_to "Home", root_path, class: "dropdown-item" %></li>
+      <% if user_signed_in? %>
+        <li><%= link_to "Settings", edit_user_registration_path, class: "dropdown-item" %></li>
+      <% end %>
       <li>
         <% if user_signed_in? %>
           <%= link_to "Log out", destroy_user_session_path, class: "dropdown-item", data: { turbo_method: :delete } %>

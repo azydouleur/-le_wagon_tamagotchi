@@ -6,6 +6,11 @@ Rails.application.routes.draw do
   end
   root to: "pages#home"
 
+  # Dashboard extras: list of all AI recaps, the shop, renaming the pet
+  get "recaps", to: "pages#recaps", as: :recaps
+  get "shop", to: "pages#shop", as: :shop
+  resource :tamagotchi, only: %i[edit update]
+
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
   resources :challenges, only: [:create, :show] do
     # GET /challenges/resume goes back to the unfinished challenge

@@ -5,8 +5,9 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  # Only checked on sign up, so existing users without a name can still be updated
+  # Only checked on sign up and when renaming the pet (save(context: :rename)),
+  # so existing users without a name can still be updated elsewhere
   validates :tama_name, presence: { message: "Give a name to your pet" }, length: { maximum: 20 },
                         format: { with: /\A\w+\z/, message: "only letters, numbers and underscores" },
-                        on: :create
+                        on: %i[create rename]
 end
