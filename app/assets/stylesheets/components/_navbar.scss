@@ -1,12 +1,71 @@
-.navbar-lewagon {
+.app-navbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  background: white;
+  gap: 12px;
+  max-width: 434px; // 402px (dashboard gauges) + 2 x 16px of padding
+  margin: 0 auto;   // centers the navbar on desktop
+  padding: 12px 16px;
+  background: transparent;
+
+  &__name {
+    padding: 8px 12px;
+    background: #7345b4;
+    color: #fff;
+    font-family: "Turret Road", sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 40px;
+    border: 0;
+    background: #7345b4;
+
+    span {
+      display: block;
+      width: 22px;
+      height: 3px;
+      background: #fff;
+    }
+  }
+
+  .dropdown-menu {
+    font-family: "Space Mono", monospace;
+    box-shadow: 4px 4px 0 #000;
+  }
 }
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
+// The navbar floats over the page: keep the content below it
+body .dashboard {
+  padding-top: 76px;
 }
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
+body .quiz-page {
+  padding-top: 80px;
+}
+
+body .auth {
+  padding-top: 124px;
+}
+
+// Unstyled Devise pages start with a title
+.app-navbar ~ h2 {
+  padding-top: 76px;
 }
