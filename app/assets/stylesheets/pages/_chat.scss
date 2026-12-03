@@ -147,3 +147,15 @@ $chat-user-border: #c9649c;
     color: #fff;
   }
 }
+
+// Chat page (chats/show): the Tama peeks out from behind the card.
+.chat-page__tama {
+  width: 150px;
+  margin-bottom: -70px; // hides the bottom of the Tama behind the card
+  image-rendering: pixelated;
+}
+
+.chat-page__card {
+  position: relative;
+  z-index: 1; // above the Tama
+}

@@ -25,7 +25,7 @@ Rails.application.routes.draw do
     # AI chat (Developer 4): the conversation is displayed on the results
     # screen (challenges#show), so only the message route is needed.
     # POST /challenges/:challenge_id/chat/messages
-    resource :chat, only: [] do
+    resource :chat, only: :show do
       resources :messages, only: :create
     end
   end
