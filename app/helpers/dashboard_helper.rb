@@ -1,11 +1,8 @@
-# Turns the player's XP into a fill percentage (0-100).
+# Gauges and texts of the dashboard.
 module DashboardHelper
-  # TODO: confirm this scale with the gamification developer.
-  XP_PER_LEVEL = 100
-
-  # Progress inside the current level: XP left over after the completed levels
+  # XP gauge: share of the current level's questions already answered correctly
   def xp_percent(user)
-    gauge_percent(user.xp.to_i % XP_PER_LEVEL, XP_PER_LEVEL)
+    LevelProgress.new(user).percent
   end
 
   # What the pet says in its speech bubble, depending on its mood
