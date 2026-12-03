@@ -53,10 +53,10 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "without Turbo, redirects to the conversation" do
+  test "without Turbo, redirects to the chat page" do
     post challenge_chat_messages_path(@challenge), params: { message: { content: "What is map?" } }
 
-    assert_redirected_to challenge_path(@challenge, anchor: "chat")
+    assert_redirected_to challenge_chat_path(@challenge)
   end
 
   test "the reply job fills the Tama bubble with the AI answer" do
@@ -92,7 +92,7 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
       post challenge_chat_messages_path(@challenge), params: { message: { content: "   " } }
     end
 
-    assert_redirected_to challenge_path(@challenge, anchor: "chat")
+    assert_redirected_to challenge_chat_path(@challenge)
     assert_no_enqueued_jobs only: ChatReplyJob
   end
 

@@ -1,11 +1,10 @@
 class MessagesController < ApplicationController
+  include CompletedChallengeAccess
+
   # Technical protection against abuse and excessive AI calls (not a learning quota).
   rate_limit to: 10, within: 1.minute, only: :create,
              by: -> { current_user.id },
              with: -> { redirect_to conversation_path, status: :see_other, alert: "Your Tama needs a short break. Try again in a minute." }
-
-  before_action :set_challenge
-  before_action :require_completed_challenge
 
   # POST /challenges/:challenge_id/chat/messages
   def create
@@ -46,20 +45,9 @@ class MessagesController < ApplicationController
 
   private
 
-  # Another player's challenge raises RecordNotFound -> 404.
-  def set_challenge
-    @challenge = current_user.challenges.find(params[:challenge_id])
-  end
-
-  def require_completed_challenge
-    return if @challenge.completed?
-
-    redirect_to challenge_path(@challenge), status: :see_other, alert: "Finish the challenge before chatting with your Tama."
-  end
-
-  # Results screen, scrolled to the conversation.
+  # Chat page (ChatsController#show).
   def conversation_path
-    challenge_path(params[:challenge_id], anchor: "chat")
+    challenge_chat_path(params[:challenge_id])
   end
 
   def message_params

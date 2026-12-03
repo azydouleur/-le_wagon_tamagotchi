@@ -11,6 +11,7 @@ export default class extends Controller {
 
   connect() {
     this.scrollToBottom()
+    document.fonts?.ready.then(() => this.scrollToBottom())
     this.observer = new MutationObserver(() => {
       if (this.wasNearBottom) this.scrollToBottom()
     })

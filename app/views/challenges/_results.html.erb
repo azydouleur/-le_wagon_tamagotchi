@@ -1,24 +1,25 @@
-<section class="qcm-card">
-  <ol class="results-strip" aria-label="Your results: <%= score %> out of <%= results.size %>">
-    <% results.each_with_index do |correct, index| %>
-      <li class="results-chip <%= correct ? "results-chip--correct" : "results-chip--wrong" %>"
-          aria-label="Question <%= index + 1 %>: <%= correct ? "correct" : "wrong" %>">
-        <%= index + 1 %> <span aria-hidden="true"><%= correct ? "✓" : "✕" %></span>
+<%# Success page (Figma "success page"), shown by challenges#show once the quiz is completed.
+    Built by the chat developer, agreed with Developer 1.
+    questions and results come in quiz order from ChallengesController#show. %>
+<section class="success-page__content">
+  <ol class="results-strip success-recap" aria-label="Your results: <%= score %> out of <%= results.size %>">
+    <% questions.zip(results).each_with_index do |(question, correct), index| %>
+      <li class="results-chip success-recap__item <%= correct ? "results-chip--correct" : "results-chip--wrong" %>">
+        <span class="success-recap__number"><%= index + 1 %></span>
+        <span class="success-recap__question"><%= question.content %></span>
+        <span class="success-recap__verdict"><%= correct ? "✓ Correct" : "✕ Wrong" %></span>
       </li>
     <% end %>
   </ol>
 
-  <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-quiz" %>
-  <%# Plain anchor: data-turbo="false" lets the browser scroll without a new visit %>
-  <%= link_to "CHAT WITH ME", "#chat", class: "btn-quiz", data: { turbo: false } %>
+  <h1 class="success-page__title"><%= success_title(score) %></h1>
 
-  <h1 class="qcm-card__title">Chat</h1>
+  <%= image_tag success_tama_image(score),
+                alt: "#{tama_name_for(challenge.user)} after the quiz",
+                class: "success-page__tama" %>
 
-<%# Chat area: conversation partial from the chat developer (agreed with Developer 1). %>
-  <div class="results-chat">
-    <%= render "chats/conversation", challenge: challenge %>
+  <div class="success-page__actions">
+    <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-quiz" %>
+    <%= link_to "CHAT WITH ME", challenge_chat_path(challenge), class: "btn-quiz" %>
   </div>
-
-  <%= link_to "NEXT", recap_challenge_path(challenge), class: "btn-quiz" %>
-
 </section>

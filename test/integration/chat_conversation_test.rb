@@ -1,6 +1,6 @@
 require "test_helper"
 
-# The chat is displayed on the results screen of a completed challenge (challenges#show).
+# The chat page of a completed challenge (ChatsController#show).
 class ChatConversationTest < ActionDispatch::IntegrationTest
   setup do
     @user = create_player("player@example.com")
@@ -8,10 +8,10 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     @challenge = build_challenge(@user)
   end
 
-  test "shows the conversation on the results screen of a completed challenge" do
+  test "shows the conversation on the chat page of a completed challenge" do
     answer_all_questions(@challenge, @user, correct: 2)
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_response :success
     assert_select ".qcm-card .chat-conversation", 1
@@ -23,7 +23,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
   test "subscribes the page to the signed chat stream" do
     answer_all_questions(@challenge, @user)
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_select "turbo-cable-stream-source[signed-stream-name]", 1
   end
@@ -31,7 +31,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
   test "greets differently after a perfect score" do
     answer_all_questions(@challenge, @user, correct: Challenge::QUESTIONS_COUNT)
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_select ".chat-bubble--assistant", text: /Perfect score!/
   end
@@ -40,7 +40,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     answer_all_questions(@challenge, @user)
 
     assert_no_difference "Chat.count" do
-      get challenge_path(@challenge)
+      get challenge_chat_path(@challenge)
     end
   end
 
@@ -50,7 +50,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     chat.messages.create!(role: Message::USER_ROLE, content: "What is a migration?")
     chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "It changes the database schema.")
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     # greeting + 2 stored messages
     assert_select "#messages .chat-bubble", 3
@@ -62,16 +62,15 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     answer_all_questions(@challenge, @user)
     Chat.find_or_create_for!(@challenge).messages.create!(role: Message::ASSISTANT_ROLE, content: "")
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_select ".chat-bubble__typing", 1
   end
 
-  test "does not show the conversation while the challenge is in progress" do
-    get challenge_path(@challenge)
+  test "redirects to the quiz while the challenge is in progress" do
+    get challenge_chat_path(@challenge)
 
-    assert_response :success
-    assert_select ".chat-conversation", 0
+    assert_redirected_to challenge_path(@challenge)
   end
 
   test "renders the Tama's Markdown as safe HTML" do
@@ -80,7 +79,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     chat.messages.create!(role: Message::USER_ROLE, content: "Show me map")
     chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "Try **this**:\n\n```ruby\n[1, 2].map { |n| n * 2 }\n```")
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_select ".chat-bubble--assistant strong", "this"
     assert_select ".chat-bubble--assistant pre code", /map/
@@ -91,7 +90,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     Chat.find_or_create_for!(@challenge)
         .messages.create!(role: Message::USER_ROLE, content: "Is **this** bold?")
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_select ".chat-bubble--user", text: /\*\*this\*\*/
     assert_select ".chat-bubble--user strong", 0
@@ -100,7 +99,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
   test "attaches the auto-scroll controller to the messages list" do
     answer_all_questions(@challenge, @user)
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_select "#messages[data-controller=?]", "chat-scroll"
   end
@@ -110,7 +109,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     Chat.find_or_create_for!(@challenge)
         .messages.create!(role: Message::USER_ROLE, content: "<script>alert('x')</script>")
 
-    get challenge_path(@challenge)
+    get challenge_chat_path(@challenge)
 
     assert_no_match(/<script>alert/, response.body)
   end
