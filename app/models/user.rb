@@ -5,6 +5,8 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  # validates :tama_name, presence: { message: "Give a name to your pet" }, length: { maximum: 20 },
-  #                       format: { with: /\A\w+\z/, message: "only letters, numbers and underscores" }
+  # Only checked on sign up, so existing users without a name can still be updated
+  validates :tama_name, presence: { message: "Give a name to your pet" }, length: { maximum: 20 },
+                        format: { with: /\A\w+\z/, message: "only letters, numbers and underscores" },
+                        on: :create
 end
