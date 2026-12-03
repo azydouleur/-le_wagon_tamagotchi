@@ -3,8 +3,7 @@ require "test_helper"
 class PlayStreakTest < ActiveSupport::TestCase
   setup do
     @user = User.create!(email: "streak@example.com", password: "password123", tama_name: "Tama")
-    challenge = @user.challenges.create!(category: "Ruby", level: 1)
-    @answer = challenge.questions.create!(content: "Q?").answers.create!(content: "A", score: 1)
+    @challenge = @user.challenges.create!(category: "Ruby", level: 1)
   end
 
   test "counts the days in a row, even if today is not played yet" do
@@ -20,6 +19,7 @@ class PlayStreakTest < ActiveSupport::TestCase
   private
 
   def play(time)
-    @user.user_answers.create!(answer: @answer, created_at: time)
+    answer = @challenge.questions.create!(content: "Q?").answers.create!(content: "A", score: 1)
+    @user.user_answers.create!(answer: answer, created_at: time)
   end
 end

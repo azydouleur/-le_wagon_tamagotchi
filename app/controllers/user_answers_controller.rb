@@ -25,6 +25,8 @@ class UserAnswersController < ApplicationController
       saved = user_answer.save
       # XP only for a first success on a question (UserAnswer#xp_eligible?)
       current_user.increment!(:xp, XP_PER_CORRECT_ANSWER) if saved && user_answer.xp_eligible?
+      # The level only changes when a correct answer is saved
+      LevelProgress.new(current_user).sync! if saved && user_answer.correct?
       if saved && @challenge.completed?
         TamagotchiSatisfaction.new(current_user).reward_completion!(@challenge, at: user_answer.created_at)
       end
