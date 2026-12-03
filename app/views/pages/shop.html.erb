@@ -1,0 +1,38 @@
+<% content_for :body_class, "dashboard-layout" %>
+<div class="subpage">
+  <header class="subpage__header">
+    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" } %>
+    <h1 class="subpage__title">SHOP</h1>
+    <span class="subpage__spacer"></span>
+  </header>
+
+  <div class="shop">
+    <div class="shop__pet">
+      <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg",
+                    alt: current_user.tama_name.presence || "Your AI pet",
+                    class: "shop__pet-img" %>
+      <div class="shop__slots">
+        <% %w[head neck feet].each do |slot| %>
+          <span class="shop__slot"><span><%= slot.upcase %></span><span>empty</span></span>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="shop__items">
+      <% @items.each do |item| %>
+        <div class="shop__item <%= "shop__item--locked" if item.locked_for?(current_user) %>">
+          <%= render "shop/icon", key: item.key %>
+          <span class="shop__item-name"><%= item.name.upcase %></span>
+          <% if item.locked_for?(current_user) %>
+            <span class="shop__item-lock">UNLOCK AT LV <%= item.min_level %></span>
+          <% else %>
+            <%# Buying is switched on together with the reward system (coins) %>
+            <button type="button" class="shop__buy" disabled><%= item.price %> coins</button>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="subpage__intro">Coins are coming soon: you will earn them with every right answer.</p>
+</div>

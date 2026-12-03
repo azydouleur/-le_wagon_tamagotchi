@@ -1,0 +1,28 @@
+<% content_for :body_class, "dashboard-layout" %>
+<div class="subpage">
+  <header class="subpage__header">
+    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" } %>
+    <h1 class="subpage__title">MODULE RECAP</h1>
+    <span class="subpage__spacer"></span>
+  </header>
+
+  <p class="subpage__intro">Your AI study notes from every quiz you finished.</p>
+
+  <% if @challenges.any? %>
+    <div class="recaps">
+      <% @challenges.each do |challenge| %>
+        <%= link_to recap_challenge_path(challenge), class: "recaps__note" do %>
+          <span class="recaps__category"><%= challenge.category %></span>
+          <span class="recaps__meta">Level <%= challenge.level %> · <%= challenge.score %> / <%= Challenge::QUESTIONS_COUNT %></span>
+          <span class="recaps__date"><%= l(challenge.created_at.to_date, format: :long) %></span>
+          <span class="recaps__open">Read ▸</span>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="subpage__empty">
+      <p>No recaps yet. Finish a quiz and your Tama writes your first study notes.</p>
+      <%= button_to "PLAY", challenges_path, class: "btn-pixel" %>
+    </div>
+  <% end %>
+</div>

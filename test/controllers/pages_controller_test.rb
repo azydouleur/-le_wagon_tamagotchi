@@ -57,4 +57,36 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "a[href=?]", resume_challenges_path
   end
+  test "the dashboard links to the recaps and the shop and shows the streak" do
+    sign_in @user
+    get root_url
+
+    assert_select "a[href=?]", recaps_path
+    assert_select "a[href=?]", shop_path
+    assert_select ".dashboard__streak-number", text: "0"
+  end
+
+  test "the recaps page lists only finished quizzes" do
+    sign_in @user
+    finished = @user.challenges.create!(category: "SQL", level: 1)
+    Challenge::QUESTIONS_COUNT.times do
+      answer = finished.questions.create!(content: "Q?").answers.create!(content: "A", score: 1)
+      @user.user_answers.create!(answer: answer)
+    end
+    @user.challenges.create!(category: "Ruby", level: 1)
+
+    get recaps_url
+
+    assert_response :success
+    assert_select "a[href=?]", recap_challenge_path(finished)
+    assert_select ".recaps__note", 1
+  end
+
+  test "the shop shows every item" do
+    sign_in @user
+    get shop_url
+
+    assert_response :success
+    assert_select ".shop__item", ShopItem::ITEMS.size
+  end
 end
