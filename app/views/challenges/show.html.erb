@@ -1,3 +1,5 @@
+<%# Same-page visits: update only what changed and keep the scroll position %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve unless @completed %>
 
 <% content_for :body_class, "quiz-layout" %>
 <div class="quiz-page <%= "success-page" if @completed %>">
@@ -5,10 +7,11 @@
     <%= render "challenges/results", challenge: @challenge, questions: @questions, results: @results, score: @score %>
   <% elsif @current_question %>
     <%= render "challenges/question",
-               challenge: @challenge,
-               question: @current_question,
-               position: @questions.to_a.index(@current_question) + 1,
-               total: @questions.size %>
+                challenge: @challenge,
+                question: @current_question,
+                answered: @answered,
+                position: @questions.to_a.index(@current_question) + 1,
+                total: @questions.size %>
   <% else %>
     <p class="quiz-empty">No questions yet for this challenge.</p>
   <% end %>

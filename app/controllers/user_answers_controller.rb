@@ -16,6 +16,7 @@ class UserAnswersController < ApplicationController
     end
 
     saved = false
+    user_answer = nil
 
     # with_lock opens a transaction and locks the user row, so two simultaneous
     # clicks cannot both be saved or award quiz progress twice.
@@ -30,6 +31,8 @@ class UserAnswersController < ApplicationController
     end
 
     if saved
+      # Read once by challenges#show to display the colored answer
+      flash[:answered_id] = user_answer.id
       redirect_to challenge_path(@challenge)
     else
       redirect_to challenge_path(@challenge), alert: "This question was already answered."

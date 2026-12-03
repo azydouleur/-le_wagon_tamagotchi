@@ -123,6 +123,19 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Please choose an answer.", flash[:alert]
   end
 
+  test "the validated answer is shown in color before the next question" do
+    add_wrong_answers
+    post challenge_user_answers_url(@challenge), params: { user_answer: { answer_id: @wrong_answer.id } }
+    follow_redirect!
+
+    assert_select ".qcm-answer--wrong .qcm-answer__input[checked][disabled]"
+    assert_select "[data-controller=next-question]"
+
+    get challenge_url(@challenge)
+    assert_select "[data-controller=next-question]", 0
+    assert_select ".qcm-card__title", "Practice question 1?"
+  end
+
   private
 
   def add_wrong_answers(challenge = @challenge, count: Challenge::QUESTIONS_COUNT - 1)
