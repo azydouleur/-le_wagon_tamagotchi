@@ -5,7 +5,7 @@ class NavbarTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_select ".app-navbar__name", "TamagotMe"
-    assert_select ".app-navbar .dropdown-item[href=?]", root_path, "Profile"
+    assert_select ".app-navbar .dropdown-item[href=?]", root_path, "Home"
     assert_select ".app-navbar .dropdown-item[href=?]", new_user_session_path, "Log in"
   end
 

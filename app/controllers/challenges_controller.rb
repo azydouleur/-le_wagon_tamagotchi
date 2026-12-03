@@ -36,6 +36,11 @@ class ChallengesController < ApplicationController
   # The quiz logic lives in the Challenge model (current_question, completed?, score).
   def show
     @questions = @challenge.questions.order(:id).includes(:answers)
+    @answered = @challenge.user_answers.find_by(id: flash[:answered_id])&.answer
+    if @answered
+      @current_question = @answered.question
+      return
+    end
     @current_question = @challenge.current_question
     @completed = @challenge.completed?
     return unless @completed

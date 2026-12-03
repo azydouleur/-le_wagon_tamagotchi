@@ -269,3 +269,47 @@ a.btn-quiz {
     white-space: pre;
   }
 }
+
+// Feedback on the validated answer (green = correct, red = wrong)
+.qcm-answer--correct .qcm-answer__input:checked + .qcm-answer__body {
+  background: #e6f4ec;
+  border-color: #1d5c3a;
+
+  .qcm-answer__marker {
+    background: #1d5c3a;
+    color: #fff;
+  }
+
+  .qcm-answer__text {
+    color: #1d5c3a;
+  }
+
+  .qcm-answer__radio {
+    border-color: #1d5c3a;
+    background: radial-gradient(circle, #1d5c3a 0 40%, transparent 45%);
+  }
+}
+
+.qcm-answer--wrong .qcm-answer__input:checked + .qcm-answer__body {
+  background: #fde8e6;
+  border-color: #8b1e1e;
+
+  .qcm-answer__marker {
+    background: #8b1e1e;
+    color: #fff;
+  }
+
+  .qcm-answer__text {
+    color: #8b1e1e;
+  }
+
+  .qcm-answer__radio {
+    border-color: #8b1e1e;
+    background: radial-gradient(circle, #8b1e1e 0 40%, transparent 45%);
+  }
+}
+
+.btn-quiz:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

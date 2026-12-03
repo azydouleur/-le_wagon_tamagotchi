@@ -1,3 +1,4 @@
+<%# answered: the Answer just validated, or nil while the player is choosing %>
 <section class="qcm-card">
   <div class="qcm-card__progress">
     <span class="qcm-card__theme"><%= challenge.category %></span>
@@ -6,15 +7,21 @@
 
   <div class="qcm-card__question">
     <h1 class="qcm-card__title"><%= question.content %></h1>
-    <p class="qcm-card__hint">One answer only.</p>
+    <% if answered %>
+      <p class="qcm-card__hint" role="status"><%= answered.correct? ? "Correct!" : "Wrong answer." %></p>
+    <% else %>
+      <p class="qcm-card__hint">One answer only.</p>
+    <% end %>
   </div>
 
   <%# The field name must be user_answer[answer_id]: UserAnswersController reads it %>
   <%= form_with scope: :user_answer, url: challenge_user_answers_path(challenge), method: :post, class: "qcm-card__form" do |form| %>
     <div class="qcm-card__answers">
       <% question.answers.sort_by(&:id).each_with_index do |answer, index| %>
-        <label class="qcm-answer">
-          <%= form.radio_button :answer_id, answer.id, class: "qcm-answer__input", required: true %>
+        <% chosen = answer == answered %>
+        <label class="qcm-answer <%= (answer.correct? ? "qcm-answer--correct" : "qcm-answer--wrong") if chosen %>">
+          <%= form.radio_button :answer_id, answer.id, class: "qcm-answer__input", required: true,
+                                checked: chosen, disabled: answered.present? %>
           <span class="qcm-answer__body">
             <span class="qcm-answer__marker"><%= ("A".ord + index).chr %></span>
             <span class="qcm-answer__text"><%= answer.content %></span>
@@ -24,6 +31,10 @@
       <% end %>
     </div>
 
-    <%= form.button "VALIDATE", type: :submit, class: "btn-quiz" %>
+    <%= form.button "VALIDATE", type: :submit, class: "btn-quiz", disabled: answered.present? %>
+  <% end %>
+
+  <% if answered %>
+    <div hidden data-controller="next-question" data-next-question-url-value="<%= challenge_path(challenge) %>"></div>
   <% end %>
 </section>
