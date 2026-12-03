@@ -1,0 +1,88 @@
+// Success page (Figma "success page"): shown right after the quiz.
+// Mobile-first; colors and buttons follow the quiz pages (pages/_challenges.scss).
+
+.success-page {
+  background: linear-gradient(#4f7596, #1c1a2e);
+}
+
+.success-page__content {
+  width: 100%;
+  max-width: 346px;
+  min-height: calc(100dvh - 140px); // room for the navbar and the page padding
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+// Recap of the quiz: one row per question, with its result (green / red rows on the page background).
+.success-page .success-recap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.success-page .success-recap__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1.35;
+
+  &.results-chip--correct {
+    background: #e6f4ea;
+    color: #2e6b3f;
+  }
+
+  &.results-chip--wrong {
+    background: #fbe9e9;
+    color: #a33a3a;
+  }
+}
+
+.success-recap__number {
+  font-weight: 700;
+}
+
+.success-recap__question {
+  flex: 1;
+  color: #1a1a1a;
+  overflow-wrap: anywhere;
+}
+
+.success-recap__verdict {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.success-page__title {
+  margin: 12px 0 0;
+  font-family: "Turret Road", sans-serif;
+  font-weight: 800;
+  font-size: 2.6rem;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #fff;
+}
+
+.success-page__tama {
+  width: 60%;
+  max-width: 220px;
+  margin: auto 0; // keeps the Tama centered between the title and the buttons
+  image-rendering: pixelated;
+}
+
+.success-page__actions {
+  width: 100%;
+  max-width: 272px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

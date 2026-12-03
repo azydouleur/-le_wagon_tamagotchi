@@ -1,8 +1,8 @@
 
 <% content_for :body_class, "quiz-layout" %>
-<div class="quiz-page">
+<div class="quiz-page <%= "success-page" if @completed %>">
   <% if @completed %>
-    <%= render "challenges/results", challenge: @challenge, results: @results, score: @score %>
+    <%= render "challenges/results", challenge: @challenge, questions: @questions, results: @results, score: @score %>
   <% elsif @current_question %>
     <%= render "challenges/question",
                challenge: @challenge,
