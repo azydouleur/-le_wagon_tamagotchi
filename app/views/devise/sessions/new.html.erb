@@ -1,20 +1,56 @@
-<h2>Log in</h2>
+<div class="auth" data-controller="auth-pet">
+  <span class="auth__star" style="left: 10%; top: 4%;"></span>
+  <span class="auth__star" style="left: 86%; top: 8%; animation-delay: 0.9s;"></span>
+  <span class="auth__star" style="left: 6%; top: 28%; animation-delay: 1.3s;"></span>
+  <span class="auth__star" style="left: 92%; top: 40%; animation-delay: 0.2s;"></span>
+  <span class="auth__star" style="left: 4%; top: 96%; animation-delay: 1.6s;"></span>
+  <span class="auth__star" style="left: 90%; top: 97%; animation-delay: 0.4s;"></span>
 
-<%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: false,
-                autofocus: true,
-                input_html: { autocomplete: "email" } %>
-    <%= f.input :password,
-                required: false,
-                input_html: { autocomplete: "current-password" } %>
-    <%= f.input :remember_me, as: :boolean if devise_mapping.rememberable? %>
+  <%# Shooting stars: fly across the sky every few seconds %>
+  <span class="auth__shooting-star" style="left: 70%; top: 6%;"></span>
+  <span class="auth__shooting-star" style="left: 30%; top: 18%; animation-delay: 3.5s;"></span>
+
+  <%# Pixel fireworks: only once, in the first 4 seconds after the page opens %>
+  <span class="auth__firework" style="left: 18%; top: 16%;"></span>
+  <span class="auth__firework" style="left: 80%; top: 24%; --fw-color: #ffc65a; animation-delay: 0.6s;"></span>
+  <span class="auth__firework" style="left: 12%; top: 58%; --fw-color: #1edd88; animation-delay: 1.2s;"></span>
+  <span class="auth__firework" style="left: 88%; top: 64%; --fw-color: #fd6b8b; animation-delay: 0.9s;"></span>
+
+  <div class="auth__pet" data-auth-pet-target="pet">
+    <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "Your AI pet", class: "auth__pet-img auth__pet-img--normal" %>
+    <%= image_tag "tamagotchi/tamagotchi_baby_blink.svg", alt: "", class: "auth__pet-img auth__pet-img--blink" %>
+    <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg", alt: "", class: "auth__pet-img auth__pet-img--happy" %>
   </div>
 
-  <div class="form-actions">
-    <%= f.button :submit, "Log in" %>
-  </div>
-<% end %>
+  <div class="auth__card">
+    <span class="auth__tag">Welcome back</span>
+    <h1 class="auth__title">Your friend<br>missed you</h1>
+    <p class="auth__subtitle">Log in to check how it is doing</p>
 
-<%= render "devise/shared/links" %>
+    <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <%= f.input :email,
+                  label: "email",
+                  required: false,
+                  autofocus: true,
+                  placeholder: "you@example.com",
+                  input_html: { autocomplete: "email" } %>
+
+      <%= f.input :password,
+                  label: "password",
+                  required: false,
+                  placeholder: "•••••••",
+                  input_html: { autocomplete: "current-password",
+                                data: { action: "focus->auth-pet#hide blur->auth-pet#popUp" } } %>
+
+      <div class="auth__row">
+        <%= f.input :remember_me, as: :boolean, label: "remember me" if devise_mapping.rememberable? %>
+        <%= link_to "forgot password?", new_password_path(resource_name), class: "auth__small-link" %>
+      </div>
+
+      <%= f.button :submit, "Log in", class: "btn-pixel",
+                   data: { action: "mouseenter->auth-pet#happy mouseleave->auth-pet#normal" } %>
+    <% end %>
+
+    <%= link_to "No account yet? Sign up", new_registration_path(resource_name), class: "auth__link" %>
+  </div>
+</div>

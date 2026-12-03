@@ -6,7 +6,7 @@
   <span class="auth__star" style="left: 4%; top: 96%; animation-delay: 1.6s;"></span>
   <span class="auth__star" style="left: 90%; top: 97%; animation-delay: 0.4s;"></span>
 
-  <div class="auth__pet">
+  <div class="auth__pet" data-auth-pet-target="pet">
     <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "Your AI pet", class: "auth__pet-img auth__pet-img--normal" %>
     <%= image_tag "tamagotchi/tamagotchi_baby_blink.svg", alt: "", class: "auth__pet-img auth__pet-img--blink" %>
     <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg", alt: "", class: "auth__pet-img auth__pet-img--happy" %>
@@ -20,10 +20,16 @@
     <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
       <%= f.error_notification %>
 
+      <%= f.input :tama_name,
+                  label: "name your tamagotchi",
+                  required: true,
+                  autofocus: true,
+                  placeholder: "e.g. Pixel",
+                  input_html: { maxlength: 20, autocomplete: "off" } %>
+
       <%= f.input :email,
                   label: "email",
                   required: true,
-                  autofocus: true,
                   placeholder: "you@example.com",
                   input_html: { autocomplete: "email" } %>
 
@@ -33,14 +39,14 @@
                   placeholder: "•••••••",
                   hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
                   input_html: { autocomplete: "new-password",
-                                data: { action: "focus->auth-pet#lookAway blur->auth-pet#lookBack" } } %>
+                                data: { action: "focus->auth-pet#hide blur->auth-pet#popUp" } } %>
 
       <%= f.input :password_confirmation,
                   label: "confirm password",
                   required: true,
                   placeholder: "•••••••",
                   input_html: { autocomplete: "new-password",
-                                data: { action: "focus->auth-pet#lookAway blur->auth-pet#lookBack" } } %>
+                                data: { action: "focus->auth-pet#hide blur->auth-pet#popUp" } } %>
 
       <%= f.button :submit, "Create your account", class: "btn-pixel",
                    data: { action: "mouseenter->auth-pet#happy mouseleave->auth-pet#normal" } %>
