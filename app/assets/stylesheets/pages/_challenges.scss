@@ -5,7 +5,6 @@ $quiz-purple-light: #f4effd;
 $quiz-border: #e0e6e2;
 
 .quiz-page {
-  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -222,5 +221,16 @@ $quiz-border: #e0e6e2;
       font-family: "Space Mono", monospace;
       font-size: 14px;
     }
+  }
+}
+
+.quiz-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+
+  > .quiz-page {
+    flex: 1 0 auto;
   }
 }

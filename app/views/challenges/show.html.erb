@@ -1,3 +1,5 @@
+
+<% content_for :body_class, "quiz-layout" %>
 <div class="quiz-page">
   <% if @completed %>
     <%= render "challenges/results", challenge: @challenge, results: @results, score: @score %>
