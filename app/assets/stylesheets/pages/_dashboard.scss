@@ -9,7 +9,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "header"
     "gauges"
     "pet"
     "recap"
@@ -24,9 +23,8 @@
 
   @media (min-width: 992px) {
     grid-template-columns: 280px minmax(0, 1fr) 280px;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
-      "header header header"
       "gauges gauges gauges"
       "recap  pet    shop"
       "actions actions actions";
@@ -44,84 +42,6 @@
   box-shadow: 4px 0 #d8b47d, -4px 0 #d8b47d, 0 4px #d8b47d, 0 -4px #d8b47d;
   opacity: 0;
   animation: twinkle 2.6s ease-in-out infinite; // keyframes in _auth.scss
-}
-
-// ---- Header: pet name + settings ----
-
-.dashboard__header {
-  grid-area: header;
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.dashboard__name {
-  summary {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    list-style: none;
-    cursor: pointer;
-
-    &::-webkit-details-marker { display: none; }
-  }
-}
-
-.dashboard__name-text {
-  font-family: "Turret Road", sans-serif;
-  font-weight: 800;
-  font-size: 1.5rem;
-  text-transform: uppercase;
-}
-
-.dashboard__icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.dashboard__rename {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-
-  input[type="text"] {
-    width: 180px;
-    height: 44px;
-    padding: 0 10px;
-    border: 2px solid #1b1a2c;
-    border-radius: 0;
-    font-family: "Space Mono", monospace;
-  }
-
-  input[type="submit"] {
-    padding: 0 14px;
-    background: #ffc65a;
-    border: 0;
-    border-bottom: 4px solid #e09a2a;
-    color: #1b1a2c;
-    font-family: "Turret Road", sans-serif;
-    font-weight: 700;
-  }
-}
-
-.dashboard__settings {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  background: #8e5fe0;
-  border-bottom: 4px solid #5b3aa6;
-
-  &:hover { background: #9b6ef0; }
 }
 
 // ---- Gauges + streak ----
@@ -620,4 +540,81 @@
 .shop__item-lock {
   border: 2px solid #4a4766;
   color: #b9a3f0;
+}
+
+// Rename page
+.rename {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.rename__pet {
+  width: 200px;
+  image-rendering: pixelated;
+}
+
+.rename__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 0.8rem;
+  }
+
+  input[type="text"] {
+    height: 48px;
+    padding: 0 12px;
+    border: 2px solid #1b1a2c;
+    border-radius: 0;
+    font-family: "Space Mono", monospace;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+      border-color: #8e5fe0;
+      box-shadow: 0 0 0 3px rgba(142, 95, 224, 0.4);
+    }
+  }
+
+  .btn-pixel {
+    width: 100%;
+    max-width: none;
+    margin-top: 8px;
+  }
+}
+
+.rename__hint,
+.rename__error {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.rename__hint { color: #d3d1c7; }
+.rename__error { color: #fd6b8b; }
+
+// Navbar on the game pages: name top left, menu top right, across the full width
+.dashboard-layout .app-navbar {
+  @media (min-width: 992px) {
+    max-width: none;
+    padding: 24px 40px;
+  }
+}
+
+// Keep the content below the floating navbar (it is taller on desktop)
+body.dashboard-layout .subpage {
+  padding-top: 76px;
+}
+
+@media (min-width: 992px) {
+  body.dashboard-layout .dashboard,
+  body.dashboard-layout .subpage {
+    padding-top: 100px;
+  }
 }

@@ -6,6 +6,13 @@ class TamagotchisControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
+  test "shows the rename page" do
+    get edit_tamagotchi_url
+
+    assert_response :success
+    assert_select "input[name=?][value=?]", "user[tama_name]", "Tama"
+  end
+
   test "renames the pet" do
     patch tamagotchi_url, params: { user: { tama_name: "Bobo" } }
 
@@ -16,7 +23,7 @@ class TamagotchisControllerTest < ActionDispatch::IntegrationTest
   test "refuses an invalid name" do
     patch tamagotchi_url, params: { user: { tama_name: "no spaces!" } }
 
-    assert_redirected_to root_path
+    assert_response :unprocessable_entity
     assert_equal "Tama", @user.reload.tama_name
   end
 end

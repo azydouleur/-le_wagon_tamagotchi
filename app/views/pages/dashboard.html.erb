@@ -4,28 +4,6 @@
   <span class="dashboard__star" style="left: 92%; top: 34%; animation-delay: 0.9s;"></span>
   <span class="dashboard__star" style="left: 4%; top: 70%; animation-delay: 1.6s;"></span>
 
-  <header class="dashboard__header">
-    <%# Pet name: the pencil opens a small form to rename it (no JavaScript needed) %>
-    <details class="dashboard__name">
-      <summary>
-        <span class="dashboard__name-text"><%= current_user.tama_name.presence || "Tama" %></span>
-        <span class="dashboard__icon-btn"><span aria-hidden="true">✎</span><span class="visually-hidden">Rename your Tamagotchi</span></span>
-      </summary>
-      <%= form_with model: current_user, url: tamagotchi_path, method: :patch, class: "dashboard__rename" do |f| %>
-        <%= f.label :tama_name, "New name", class: "visually-hidden" %>
-        <%= f.text_field :tama_name, maxlength: 20, required: true, autocomplete: "off" %>
-        <%= f.submit "SAVE" %>
-      <% end %>
-    </details>
-
-    <%= link_to edit_user_registration_path, class: "dashboard__settings", aria: { label: "Settings" } do %>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>
-      </svg>
-    <% end %>
-  </header>
-
   <div class="dashboard__gauges">
     <%= render "pages/gauge", title: @tamagotchi_satisfaction.feeling,
                               label: "Satisfaction",
