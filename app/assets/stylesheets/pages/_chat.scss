@@ -50,6 +50,49 @@ $chat-user-border: #c9649c;
   }
 }
 
+// Markdown rendered in the Tama's answers (ChatsHelper#chat_markdown).
+.chat-bubble {
+  p {
+    margin-bottom: 0.5rem;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 0.5rem;
+    padding-left: 1.2rem;
+  }
+
+  a {
+    color: #6b45b0;
+  }
+
+  // Inline code: `map`
+  code {
+    padding: 0 4px;
+    border-radius: 3px;
+    background: rgba(153, 102, 239, 0.15); // purple of the quiz cards
+    font-family: "Space Mono", monospace;
+    font-size: 0.85em;
+    color: $chat-ink;
+  }
+
+  // Code block: scrolls horizontally instead of breaking the bubble on mobile
+  pre {
+    margin: 0 0 0.5rem;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #1e1b2e;
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      background: none;
+      color: #f4f0ff;
+      white-space: pre;
+    }
+  }
+}
+
 // Text being streamed by the AI: keeps the line breaks until the final rendering.
 .chat-bubble__streaming {
   margin: 0;

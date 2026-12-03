@@ -5,8 +5,11 @@
     <% if message.assistant? && message.content.blank? %>
       <%# Placeholder while the Tama is "typing": replaced by the streamed text %>
       <p class="chat-bubble__typing" aria-label="<%= tama_name_for(message.chat.challenge.user) %> is typing">...</p>
+    <% elsif message.assistant? %>
+      <%# The Tama writes Markdown: converted to safe HTML (ChatsHelper#chat_markdown) %>
+      <%= chat_markdown(message.content) %>
     <% else %>
-      <%# Plain text for now: safe Markdown rendering comes in step 6 %>
+      <%# The player's text is shown as typed (escaped, line breaks kept) %>
       <%= simple_format(message.content) %>
     <% end %>
   </div>

@@ -74,6 +74,37 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     assert_select ".chat-conversation", 0
   end
 
+  test "renders the Tama's Markdown as safe HTML" do
+    answer_all_questions(@challenge, @user)
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "Show me map")
+    chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "Try **this**:\n\n```ruby\n[1, 2].map { |n| n * 2 }\n```")
+
+    get challenge_path(@challenge)
+
+    assert_select ".chat-bubble--assistant strong", "this"
+    assert_select ".chat-bubble--assistant pre code", /map/
+  end
+
+  test "shows the player's text as typed, without Markdown" do
+    answer_all_questions(@challenge, @user)
+    Chat.find_or_create_for!(@challenge)
+        .messages.create!(role: Message::USER_ROLE, content: "Is **this** bold?")
+
+    get challenge_path(@challenge)
+
+    assert_select ".chat-bubble--user", text: /\*\*this\*\*/
+    assert_select ".chat-bubble--user strong", 0
+  end
+
+  test "attaches the auto-scroll controller to the messages list" do
+    answer_all_questions(@challenge, @user)
+
+    get challenge_path(@challenge)
+
+    assert_select "#messages[data-controller=?]", "chat-scroll"
+  end
+
   test "escapes HTML written in a message" do
     answer_all_questions(@challenge, @user)
     Chat.find_or_create_for!(@challenge)
