@@ -1,0 +1,21 @@
+<% content_for :body_class, "quiz-layout" %>
+<div class="quiz-page explanation-page">
+  <section class="qcm-card">
+    <div class="qcm-card__progress">
+      <span class="qcm-card__theme"><%= @challenge.category %></span>
+      <span class="qcm-card__counter">Score <%= @challenge.score %> / <%= Challenge::QUESTIONS_COUNT %></span>
+    </div>
+
+    <h1 class="qcm-card__title">Explanations</h1>
+
+    <%# The page shows at once; Turbo then loads the AI text into this frame %>
+    <%= turbo_frame_tag "explanation", src: explanation_challenge_path(@challenge), class: "explanation" do %>
+      <p>Your Tama is writing...</p>
+    <% end %>
+  </section>
+
+  <div class="explanation-page__actions">
+    <%= button_to "PLAY AGAIN", replay_challenge_path(@challenge), class: "btn-quiz" %>
+    <%= link_to "EXIT", root_path, class: "btn-quiz" %>
+  </div>
+</div>

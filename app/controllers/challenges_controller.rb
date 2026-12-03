@@ -1,7 +1,8 @@
 class ChallengesController < ApplicationController
   # Every action works on a challenge owned by the logged-in user,
   # so a player can never open someone else's quiz.
-  before_action :set_challenge, only: [:show]
+  before_action :set_challenge, only: %i[show recap explanation replay]
+  before_action :require_completed_challenge, only: %i[recap explanation replay]
 
   # POST /challenges
   # Builds an adaptive challenge using the player's quiz history to choose the difficulty.
@@ -45,9 +46,45 @@ class ChallengesController < ApplicationController
     @score = @challenge.score
   end
 
+  # GET /challenges/:id/recap
+  def recap
+  end
+
+  # GET /challenges/:id/explanation
+  # Content of the Turbo Frame of the explanation page.
+  def explanation
+    @explanation = RecapWriter.new(@challenge).call
+  rescue RecapWriter::Error
+    @explanation = nil
+  end
+
+  # POST /challenges/:id/replay
+  # "PLAY AGAIN": a new challenge in the same category and level.
+  def replay
+    challenge = ChallengeBuilder.new(user: current_user, category: @challenge.category,
+                                     level: @challenge.level, bank: replay_bank).call
+
+    redirect_to challenge_path(challenge)
+  rescue ChallengeBuilder::Error, ActiveRecord::RecordInvalid
+    redirect_to root_path, alert: "Could not start a challenge. Please try again."
+  end
+
   private
 
   def set_challenge
     @challenge = current_user.challenges.find(params[:id])
+  end
+
+  def require_completed_challenge
+    return if @challenge.completed?
+
+    redirect_to challenge_path(@challenge), alert: "Finish the challenge first."
+  end
+
+  def replay_bank
+    QuizSelector.new(user: current_user, category: @challenge.category, level: @challenge.level)
+                .call(allow_review: true)
+  rescue QuizSelector::InsufficientQuestions
+    ChallengeBuilder.bank
   end
 end

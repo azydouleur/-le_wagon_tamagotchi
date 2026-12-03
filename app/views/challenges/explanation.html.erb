@@ -1,0 +1,9 @@
+<%= turbo_frame_tag "explanation" do %>
+  <% if @explanation %>
+    <%# chat_markdown sanitizes the AI output (ChatsHelper) %>
+    <%= chat_markdown(@explanation) %>
+  <% else %>
+    <p>Your Tama could not write the explanation.</p>
+    <%= link_to "Try again", explanation_challenge_path(@challenge) %>
+  <% end %>
+<% end %>

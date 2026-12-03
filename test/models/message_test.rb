@@ -1,6 +1,8 @@
 require "test_helper"
+require "turbo/broadcastable/test_helper"
 
 class MessageTest < ActiveSupport::TestCase
+  include Turbo::Broadcastable::TestHelper
 
   setup do
     user = User.create!(
