@@ -34,13 +34,25 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "an unset satisfaction starts at 50 percent and cannot decay below zero" do
+  test "satisfaction starts at 50 percent and loses one point per full ten minutes" do
     @user.update!(satisfaction: nil)
     sign_in @user
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
 
-    travel 7.days
+    travel_to(@user.created_at + 9.minutes + 59.seconds, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+
+    travel_to(@user.created_at + 10.minutes, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="49"]'
+
+    travel_to(@user.created_at + 30.minutes, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="47"]'
+
+    travel_to(@user.created_at + 9.hours, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="0"] .gauge__title', text: "SLEEPY"
   end

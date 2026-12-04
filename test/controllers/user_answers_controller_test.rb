@@ -38,14 +38,15 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
 
   test "a completed quiz with no correct answers rewards satisfaction and resets inactivity" do
     wrong_answers = [@wrong_answer] + add_wrong_answers
-    travel_to(@user.created_at + 12.hours, with_usec: true)
+    travel_to(@user.created_at + 5.minutes, with_usec: true)
 
     wrong_answers[0...-1].each do |answer|
       post challenge_user_answers_url(@challenge), params: { user_answer: { answer_id: answer.id } }
     end
     assert_equal 5, @user.reload.satisfaction
 
-    travel_to(@user.created_at + 24.hours, with_usec: true)
+    first_completion_at = @user.created_at + 100.minutes
+    travel_to(first_completion_at, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="40"] .gauge__title', text: "HUNGRY"
 
@@ -61,13 +62,14 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
       post challenge_user_answers_url(@challenge), params: last_answer_params
     end
 
-    travel_to(@user.created_at + 47.hours, with_usec: true)
+    travel_to(first_completion_at + 9.minutes + 59.seconds, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
 
-    travel_to(@user.created_at + 48.hours, with_usec: true)
+    second_completion_at = first_completion_at + 10.minutes
+    travel_to(second_completion_at, with_usec: true)
     get root_url
-    assert_select '[aria-label="Satisfaction"][aria-valuenow="40"]'
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="49"]'
 
     next_challenge = @user.challenges.create!(category: "Ruby", level: 1)
     add_wrong_answers(next_challenge, count: Challenge::QUESTIONS_COUNT).each do |answer|
@@ -75,11 +77,11 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
     end
     assert next_challenge.reload.completed?
     get root_url
-    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="59"]'
 
-    travel_to(@user.created_at + 71.hours, with_usec: true)
+    travel_to(second_completion_at + 9.minutes, with_usec: true)
     get root_url
-    assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="59"]'
   end
 
   test "finishing a quiz caps satisfaction at 100 percent" do
