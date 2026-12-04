@@ -72,6 +72,16 @@
   color: #fff;
 }
 
+// Coins won by this quiz (CoinWallet.coins_for_score)
+.success-page__coins {
+  margin: -16px 0 0;
+  color: #ffc65a;
+  font-family: "Turret Road", sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
 .success-page__tama {
   width: 60%;
   max-width: 220px;

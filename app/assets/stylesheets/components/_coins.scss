@@ -1,0 +1,40 @@
+// Coin counter (shared/_coins) and coin states in the shop.
+
+.coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(27, 26, 44, 0.6);
+  border: 2px solid #e09a2a;
+  color: #ffc65a;
+  font-family: "Turret Road", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.coins__icon {
+  width: 18px;
+  height: 18px;
+}
+
+// Navbar menu: "Shop" on the left, the coin counter on the right
+.app-navbar__shop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  .coins {
+    padding: 2px 8px;
+    font-size: 0.85rem;
+  }
+}
+
+// Shop: the player has enough coins (buying itself opens soon)
+.shop__buy--affordable:disabled {
+  background: #ffc65a;
+  border-bottom-color: #e09a2a;
+  color: #1b1a2c;
+}

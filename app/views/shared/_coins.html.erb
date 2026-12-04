@@ -1,0 +1,10 @@
+<%# Coin counter of the signed-in player (CoinWallet). Used on the dashboard and in the shop. %>
+<span class="coins" title="Your coins: 2 per right answer, +5 for a perfect quiz">
+  <svg class="coins__icon" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">
+    <path fill="#e09a2a" d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z"/>
+    <path fill="#ffc65a" d="M2 1h4v1h1v4H6v1H2V6H1V2h1z"/>
+    <path fill="#fff3c4" d="M3 2h1v1H3zM2 3h1v2H2z"/>
+  </svg>
+  <span class="coins__amount"><%= coin_wallet.balance %></span>
+  <span class="visually-hidden">coins</span>
+</span>
