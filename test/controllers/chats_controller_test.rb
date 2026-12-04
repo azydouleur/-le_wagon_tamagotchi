@@ -17,8 +17,9 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", "Chat"
-    assert_select ".qcm-card__theme", "Ruby"
-    assert_select ".qcm-card__counter", "Score 2 / 5"
+    assert_select ".qcm-card, .qcm-card__theme, .qcm-card__counter", 0
+    assert_select ".chat-page__panel .success-recap__item", 5
+    assert_select ".success-recap__item.results-chip--correct", 2
     assert_select ".chat-conversation", 1
     assert_select "img.chat-page__tama", 1
   end

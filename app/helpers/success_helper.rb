@@ -19,4 +19,10 @@ module SuccessHelper
       "tamagotchi/tamagotchi_baby_normal.svg"
     end
   end
+
+  # One [question, correct] pair per question, in quiz order.
+  def quiz_results(challenge)
+    correct_ids = challenge.correct_answers.pluck("answers.question_id")
+    challenge.questions.order(:id).map { |question| [question, correct_ids.include?(question.id)] }
+  end
 end
