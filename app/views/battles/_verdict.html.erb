@@ -1,0 +1,30 @@
+<% if @phase == :finished %>
+  <span hidden data-audio-cue="quiz-complete" data-audio-cue-id="battle-<%= @battle.code %>-<%= @battle.match_number %>-finish"></span>
+  <h2><%= @winner ? "#{@winner.name} wins!" : "It's a draw!" %></h2>
+<% else %>
+  <% if @battle.answered?(current_user.id) %>
+    <span hidden data-audio-cue="<%= @battle.correct?(current_user.id) ? "quiz-correct" : "quiz-wrong" %>"
+          data-audio-cue-id="battle-<%= @battle.code %>-<%= @battle.match_number %>-<%= @battle.round_index %>-review"></span>
+  <% end %>
+  <h2>Round <%= @battle.round_index + 1 %> result</h2>
+<% end %>
+
+<p class="battle-page__verdict" role="status">
+  <% if @battle.answered?(current_user.id) %>
+    <%= @battle.correct?(current_user.id) ? "You answered correctly." : "Your answer was incorrect." %>
+  <% else %>
+    Time ran out for you.
+  <% end %>
+</p>
+<p>Correct answer <strong><%= @battle.prompt.choices.fetch(@battle.prompt.correct_choice) %></strong></p>
+
+<% if @battle.confirmed?(current_user.id) %>
+  <p role="status"><%= @phase == :finished ? "Rematch requested. Waiting for your opponent." : "Waiting for your opponent to continue." %></p>
+<% elsif @phase == :finished %>
+  <%= button_to "REMATCH", rematch_battle_path(@battle.code), params: { match: @battle.match_number },
+                class: "btn-pixel", data: { sound: "ui-confirm" } %>
+<% else %>
+  <%= button_to "NEXT QUESTION", advance_battle_path(@battle.code),
+                params: { match: @battle.match_number, round: @battle.round_index },
+                class: "btn-pixel", data: { sound: "ui-confirm" } %>
+<% end %>

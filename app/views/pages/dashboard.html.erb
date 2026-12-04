@@ -55,5 +55,9 @@
       <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
     <% end %>
     <%= button_to "PLAY", challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
+    <% if Rails.env.local? %>
+      <%= button_to "CODE BATTLE", battles_path, class: "btn-pixel btn-pixel--compact",
+                    form_class: "dashboard__battle", data: { sound: "ui-confirm" } %>
+    <% end %>
   </div>
 </div>

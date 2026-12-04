@@ -1,0 +1,19 @@
+<h2>Battle lobby</h2>
+<p>Five questions. <%= CodeBattle::ROUND_DURATION.to_i %> seconds per question. One point per correct answer.</p>
+
+<% if @battle.full? %>
+  <% if @battle.confirmed?(current_user.id) %>
+    <p role="status">Ready. Waiting for your opponent.</p>
+  <% else %>
+    <%= button_to "READY", ready_battle_path(@battle.code), params: { match: @battle.match_number },
+                  class: "btn-pixel", data: { sound: "ui-confirm" } %>
+  <% end %>
+<% else %>
+  <div class="battle-page__invite">
+    <%= label_tag :battle_invite, "Invitation link" %>
+    <%= text_field_tag :battle_invite, battle_url(@battle.code), readonly: true,
+                       data: { battle_target: "invite" } %>
+    <button type="button" class="btn-pixel btn-pixel--compact" data-action="battle#copyInvite"
+            data-battle-target="copy" aria-live="polite">Copy link</button>
+  </div>
+<% end %>

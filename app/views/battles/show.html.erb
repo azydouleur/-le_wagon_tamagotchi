@@ -1,0 +1,38 @@
+<% content_for :title, "Code Battle | TamagotMe" %>
+<% turbo_exempts_page_from_cache %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
+
+<main class="battle-page" data-controller="battle" aria-labelledby="battle-title">
+  <div class="battle-page__shell">
+    <header class="battle-page__header">
+      <h1 id="battle-title">Code Battle</h1>
+      <%= link_to "Exit", root_path, class: "battle-page__exit", data: { sound: "ui-back" } %>
+    </header>
+
+    <% if @joined %>
+      <%= turbo_stream_from(*@battle.stream) %>
+      <%= render "players" %>
+
+      <section id="battle-board" class="battle-page__card" data-battle-phase="<%= @phase %>">
+        <% if @phase == :lobby %>
+          <%= render "lobby" %>
+        <% elsif @phase == :question %>
+          <%= render "question" %>
+        <% else %>
+          <%= render "verdict" %>
+        <% end %>
+      </section>
+    <% else %>
+      <section id="battle-board" class="battle-page__card" data-battle-phase="<%= @battle.full? ? "full" : "invite" %>">
+        <% if @battle.full? %>
+          <h2>This battle is full</h2>
+        <% else %>
+          <h2>Join a private battle</h2>
+          <p>Play five coding questions against a friend.</p>
+          <%= button_to "JOIN BATTLE", join_battle_path(@battle.code), class: "btn-pixel",
+                        data: { sound: "ui-confirm" } %>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+</main>

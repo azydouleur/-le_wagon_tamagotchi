@@ -1,0 +1,20 @@
+<ul class="battle-page__players" aria-label="Battle players">
+  <% @battle.players.each do |player| %>
+    <li class="battle-page__player" data-battle-player-id="<%= player.id %>">
+      <% mood = @winner&.id == player.id ? "happy" : "normal" %>
+      <%= image_tag "tamagotchi/tamagotchi_baby_#{mood}.svg", class: "battle-page__pet", alt: "" %>
+      <span class="battle-page__player-name"><%= player.name %><%= " (you)" if player.id == current_user.id %></span>
+      <% if @phase == :lobby %>
+        <span><%= @battle.confirmed?(player.id) ? "Ready" : "Getting ready" %></span>
+      <% elsif @phase == :question %>
+        <span><%= @battle.answered?(player.id) ? "Answer locked" : "Answering" %></span>
+      <% end %>
+      <% unless @phase == :lobby %>
+        <strong class="battle-page__score"><%= pluralize(@battle.score_for(player.id, at: @now), "point") %></strong>
+      <% end %>
+    </li>
+  <% end %>
+  <% unless @battle.full? %>
+    <li class="battle-page__player battle-page__player--empty">Waiting for an opponent</li>
+  <% end %>
+</ul>

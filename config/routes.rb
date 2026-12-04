@@ -11,6 +11,19 @@ Rails.application.routes.draw do
   get "shop", to: "pages#shop", as: :shop
   resource :tamagotchi, only: %i[edit update]
 
+  # Prototype rooms are stored in the local Rails process.
+  if Rails.env.local?
+    resources :battles, only: %i[create show], param: :code, constraints: { code: /[a-zA-Z0-9]{16}/ } do
+      member do
+        post :join
+        post :ready
+        post :answer
+        post :advance
+        post :rematch
+      end
+    end
+  end
+
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
   resources :challenges, only: [:create, :show] do
     # GET /challenges/resume goes back to the unfinished challenge

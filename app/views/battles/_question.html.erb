@@ -1,0 +1,38 @@
+<% if @battle.round_index.zero? %>
+  <span hidden data-audio-cue="quiz-start" data-audio-cue-id="battle-<%= @battle.code %>-<%= @battle.match_number %>-start"></span>
+<% end %>
+
+<div class="battle-page__round">
+  <span>Question <%= @battle.round_index + 1 %> / <%= @battle.question_count %></span>
+  <span id="battle-clock-<%= @battle.code %>-<%= @battle.match_number %>-<%= @battle.round_index %>" class="battle-page__clock"
+        role="timer" aria-label="Time remaining" data-battle-target="clock"
+        data-remaining-ms="<%= @battle.milliseconds_left(@now) %>">
+    <%= (@battle.milliseconds_left(@now) / 1_000.0).ceil %>s
+  </span>
+</div>
+<span class="battle-page__category"><%= @battle.prompt.category %></span>
+<h2 id="battle-question"><%= @battle.prompt.text %></h2>
+
+<% if @battle.answered?(current_user.id) %>
+  <p role="status">Answer locked. Waiting for your opponent.</p>
+<% else %>
+  <%= form_with url: answer_battle_path(@battle.code), method: :post, class: "battle-page__form",
+                id: "battle-answer-#{@battle.code}-#{@battle.match_number}-#{@battle.round_index}",
+                data: { action: "turbo:before-morph-element->battle#keepAnswer" } do |form| %>
+    <%= hidden_field_tag :match, @battle.match_number %>
+    <%= hidden_field_tag :round, @battle.round_index %>
+    <fieldset class="qcm-card__answers">
+      <legend class="visually-hidden">Choose one answer</legend>
+      <% @battle.prompt.choices.each_with_index do |choice, index| %>
+        <label class="qcm-answer">
+          <%= radio_button_tag :choice, index, false, required: true, class: "qcm-answer__input" %>
+          <span class="qcm-answer__body">
+            <span class="qcm-answer__marker" aria-hidden="true"><%= ("A".ord + index).chr %></span>
+            <span class="qcm-answer__text"><%= choice %></span>
+          </span>
+        </label>
+      <% end %>
+    </fieldset>
+    <%= form.button "LOCK ANSWER", class: "btn-pixel", data: { sound: "ui-confirm" } %>
+  <% end %>
+<% end %>

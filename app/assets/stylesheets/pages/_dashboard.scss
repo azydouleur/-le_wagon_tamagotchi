@@ -331,11 +331,16 @@
   position: relative;
   z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 
   > *, form {
     flex: 1;
     margin: 0;
+  }
+
+  > .dashboard__battle {
+    flex-basis: 100%;
   }
 
   // Look: components/_buttons.scss
