@@ -5,6 +5,8 @@ class PurchasesController < ApplicationController
              by: -> { current_user.id },
              with: -> { redirect_to shop_path, status: :see_other, alert: "Slow down a little! Try again in a minute." }
 
+  before_action :set_purchase, only: %i[equip unequip]
+
   # POST /purchases
   def create
     item = ShopItem.find(params[:item_key])
@@ -41,5 +43,24 @@ class PurchasesController < ApplicationController
     else
       redirect_to shop_path, status: :see_other, alert: purchase.errors.full_messages.to_sentence
     end
+  end
+
+  # PATCH /purchases/:id/equip
+  def equip
+    @purchase.equip!
+    redirect_to shop_path, status: :see_other, notice: "#{@purchase.item.name} equipped!"
+  end
+
+  # PATCH /purchases/:id/unequip
+  def unequip
+    @purchase.unequip!
+    redirect_to shop_path, status: :see_other, notice: "#{@purchase.item.name} taken off."
+  end
+
+  private
+
+  # Scoped to the player: another player's purchase raises RecordNotFound -> 404
+  def set_purchase
+    @purchase = current_user.purchases.find(params[:id])
   end
 end

@@ -10,7 +10,13 @@ Rails.application.routes.draw do
   get "recaps", to: "pages#recaps", as: :recaps
   get "shop", to: "pages#shop", as: :shop
   # Buying an item of the shop: POST /purchases (item_key)
-  resources :purchases, only: :create
+  # Wearing it: PATCH /purchases/:id/equip and /purchases/:id/unequip
+  resources :purchases, only: :create do
+    member do
+      patch :equip
+      patch :unequip
+    end
+  end
   resource :tamagotchi, only: %i[edit update]
 
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time

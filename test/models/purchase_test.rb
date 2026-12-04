@@ -55,4 +55,26 @@ class PurchaseTest < ActiveSupport::TestCase
     assert_equal "Bow", ShopItem.find("bow").name
     assert_nil ShopItem.find("rocket")
   end
+
+  test "equip! puts the item on and takes off the other item of the same slot" do
+    cap = @user.purchases.create!(item_key: "cap")     # head
+    bow = @user.purchases.create!(item_key: "bow")     # head
+    scarf = @user.purchases.create!(item_key: "scarf") # neck
+    cap.equip!
+    scarf.equip!
+
+    bow.equip!
+
+    assert bow.reload.equipped?
+    assert_not cap.reload.equipped?
+    assert scarf.reload.equipped?, "another slot is not touched"
+  end
+
+  test "unequip! takes the item off" do
+    cap = @user.purchases.create!(item_key: "cap", equipped: true)
+
+    cap.unequip!
+
+    assert_not cap.reload.equipped?
+  end
 end

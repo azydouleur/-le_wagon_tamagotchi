@@ -49,13 +49,23 @@ class CoinsTest < ActionDispatch::IntegrationTest
     assert_select "form input[name=item_key][value=bow]", 1
   end
 
-  test "bought items are marked OWNED and the balance goes down" do
+  test "bought items can be equipped and the balance goes down" do
     4.times { answer_all_questions(build_challenge(@user, category: "Ruby"), @user, correct: 5) } # 60 coins
-    @user.purchases.create!(item_key: "bow") # 40
+    bow = @user.purchases.create!(item_key: "bow") # 40
 
     get shop_path
 
     assert_select ".coins__amount", "20"
-    assert_select ".shop__buy--owned", "OWNED"
+    assert_select "form[action=?] button.shop__buy--owned", equip_purchase_path(bow), text: "EQUIP"
+  end
+
+  test "the slots show what the Tamagotchi wears" do
+    @user.purchases.create!(item_key: "scarf", equipped: true)
+
+    get shop_path
+
+    assert_select ".shop__slot--filled", 1
+    assert_select ".shop__slot--filled", text: /NECK\s*SCARF/
+    assert_select "form[action=?] button.shop__buy--equipped", unequip_purchase_path(@user.purchases.first), text: "UNEQUIP"
   end
 end

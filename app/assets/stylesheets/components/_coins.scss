@@ -46,10 +46,31 @@
   }
 }
 
-// Shop: item already bought.
+// Shop: item worn by the Tamagotchi
+.shop__buy.shop__buy--equipped {
+  background: #ffc65a;
+  border: 2px solid #ffc65a;
+  color: #1b1a2c;
+  cursor: pointer;
+}
+
+// Shop: slot of the Tamagotchi with an item on it
+.shop__slot.shop__slot--filled {
+  border-style: solid;
+  border-color: #ffc65a;
+  color: #ffc65a;
+
+  .shop__icon {
+    width: 28px;
+    height: 24px;
+  }
+}
+
+// Shop: item already bought (EQUIP button).
 // Two classes: pages/_dashboard.scss (loaded after this file) also styles .shop__buy
 .shop__buy.shop__buy--owned {
   background: transparent;
   border: 2px solid #ffc65a;
   color: #ffc65a;
+  cursor: pointer;
 }

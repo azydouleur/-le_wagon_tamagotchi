@@ -74,4 +74,33 @@ class PurchasesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_user_session_path
   end
+
+  test "equips an owned item" do
+    cap = @user.purchases.create!(item_key: "cap")
+
+    patch equip_purchase_path(cap)
+
+    assert_redirected_to shop_path
+    assert_equal "Cap equipped!", flash[:notice]
+    assert cap.reload.equipped?
+  end
+
+  test "takes an item off" do
+    cap = @user.purchases.create!(item_key: "cap", equipped: true)
+
+    patch unequip_purchase_path(cap)
+
+    assert_equal "Cap taken off.", flash[:notice]
+    assert_not cap.reload.equipped?
+  end
+
+  test "can't equip another player's item" do
+    other = create_player("other@example.com")
+    cap = other.purchases.create!(item_key: "cap")
+
+    patch equip_purchase_path(cap)
+
+    assert_response :not_found
+    assert_not cap.reload.equipped?
+  end
 end

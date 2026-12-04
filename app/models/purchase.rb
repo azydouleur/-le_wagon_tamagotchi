@@ -14,6 +14,21 @@ class Purchase < ApplicationRecord
     ShopItem.find(item_key)
   end
 
+  # Puts the item on the Tamagotchi: one item per slot (head, neck, feet),
+  # so the item already worn on that slot is taken off.
+  # Lock on the player: two clicks at the same time can't leave 2 items on one slot.
+  def equip!
+    user.with_lock do
+      same_slot_keys = ShopItem.all.select { |other| other.slot == item.slot }.map(&:key)
+      user.purchases.where(item_key: same_slot_keys).where.not(id: id).update_all(equipped: false, updated_at: Time.current)
+      update!(equipped: true)
+    end
+  end
+
+  def unequip!
+    update!(equipped: false)
+  end
+
   private
 
   # The crown needs level 5 (ShopItem#locked_for?)
