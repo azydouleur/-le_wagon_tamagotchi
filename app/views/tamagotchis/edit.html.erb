@@ -1,7 +1,8 @@
 <% content_for :body_class, "dashboard-layout" %>
 <div class="subpage">
   <header class="subpage__header">
-    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" } %>
+    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" },
+                data: { sound: "ui-back" } %>
     <h1 class="subpage__title">RENAME</h1>
     <span class="subpage__spacer"></span>
   </header>

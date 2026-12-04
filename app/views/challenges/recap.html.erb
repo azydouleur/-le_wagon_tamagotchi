@@ -16,7 +16,8 @@
 
   <%# Side by side on the phone (components/_buttons.scss) %>
   <div class="btn-row">
-    <%= button_to "PLAY AGAIN", replay_challenge_path(@challenge), class: "btn-pixel btn-pixel--compact" %>
-    <%= link_to "EXIT", root_path, class: "btn-pixel btn-pixel--compact" %>
+    <%= button_to "PLAY AGAIN", replay_challenge_path(@challenge), class: "btn-pixel btn-pixel--compact",
+                  data: { sound: "quiz-start" } %>
+    <%= link_to "EXIT", root_path, class: "btn-pixel btn-pixel--compact", data: { sound: "ui-back" } %>
   </div>
 </div>

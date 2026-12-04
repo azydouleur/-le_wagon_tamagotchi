@@ -39,6 +39,8 @@ class ChallengesController < ApplicationController
     @answered = @challenge.user_answers.find_by(id: flash[:answered_id])&.answer
     if @answered
       @current_question = @answered.question
+      # The verdict is shown before the results page plays its completion sound.
+      flash.keep(:quiz_completed_id) if flash[:quiz_completed_id] == @challenge.id
       return
     end
     @current_question = @challenge.current_question

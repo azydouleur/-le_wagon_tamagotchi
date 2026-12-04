@@ -1,7 +1,8 @@
 <% content_for :body_class, "dashboard-layout" %>
 <div class="subpage">
   <header class="subpage__header">
-    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" } %>
+    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" },
+                data: { sound: "ui-back" } %>
     <h1 class="subpage__title">MODULE RECAP</h1>
     <span class="subpage__spacer"></span>
   </header>
@@ -22,7 +23,7 @@
   <% else %>
     <div class="subpage__empty">
       <p>No recaps yet. Finish a quiz and your Tama writes your first study notes.</p>
-      <%= button_to "PLAY", challenges_path, class: "btn-pixel" %>
+      <%= button_to "PLAY", challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
     </div>
   <% end %>
 </div>

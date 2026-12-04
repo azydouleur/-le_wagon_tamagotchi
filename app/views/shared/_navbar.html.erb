@@ -10,27 +10,30 @@
     <% end %>
   </div>
 
-  <div class="dropdown">
-    <%# Bootstrap opens the menu on click thanks to data-bs-toggle %>
-    <button class="app-navbar__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+  <div class="app-navbar__controls">
+    <%= render "shared/game_audio" %>
+    <div class="dropdown">
+      <%# Bootstrap opens the menu on click thanks to data-bs-toggle %>
+      <button class="app-navbar__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-    <ul class="dropdown-menu dropdown-menu-end">
-      <li><%= link_to "Home", root_path, class: "dropdown-item" %></li>
-      <% if user_signed_in? %>
-        <li><%= link_to "Shop", shop_path, class: "dropdown-item" %></li>
-        <li><%= link_to "Settings", edit_user_registration_path, class: "dropdown-item" %></li>
-      <% end %>
-      <li>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><%= link_to "Home", root_path, class: "dropdown-item" %></li>
         <% if user_signed_in? %>
-          <%= link_to "Log out", destroy_user_session_path, class: "dropdown-item", data: { turbo_method: :delete } %>
-        <% else %>
-          <%= link_to "Log in", new_user_session_path, class: "dropdown-item" %>
+          <li><%= link_to "Shop", shop_path, class: "dropdown-item" %></li>
+          <li><%= link_to "Settings", edit_user_registration_path, class: "dropdown-item" %></li>
         <% end %>
-      </li>
-    </ul>
+        <li>
+          <% if user_signed_in? %>
+            <%= link_to "Log out", destroy_user_session_path, class: "dropdown-item", data: { turbo_method: :delete } %>
+          <% else %>
+            <%= link_to "Log in", new_user_session_path, class: "dropdown-item" %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
   </div>
 </nav>
