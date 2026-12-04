@@ -111,29 +111,7 @@
 }
 
 // ---------- Button ----------
-.btn-pixel {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  padding: 12px 0;
-  background: #8e5fe0;
-  border-bottom: 8px solid #5b3aa6;
-  color: #ffffff;
-  font-family: "Turret Road", sans-serif;
-  font-size: 1.8rem;
-  text-decoration: none;
-  transition: transform 0.1s;
-
-  &:hover {
-    color: #ffffff;
-    background: #9b6ef0;
-  }
-
-  &:active {
-    transform: translateY(4px);
-    border-bottom-width: 4px;
-  }
-}
+// Look: components/_buttons.scss
 
 // ---------- Animationen ----------
 @keyframes bounce {

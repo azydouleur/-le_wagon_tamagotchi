@@ -290,18 +290,10 @@
     margin: 0;
   }
 
+  // Look: components/_buttons.scss
   .btn-pixel {
-    width: 100%;
     max-width: none;
-    font-size: 1.6rem;
-    text-align: center;
-  }
-
-  // <button> from button_to: reset the browser's default border
-  button.btn-pixel {
-    border: 0;
-    border-bottom: 8px solid #5b3aa6;
-    cursor: pointer;
+    margin: 0 0 6px;
   }
 }
 
@@ -321,11 +313,6 @@
 
   @media (min-width: 992px) {
     padding: 24px 40px 40px;
-  }
-
-  .btn-pixel {
-    border: 0;
-    border-bottom: 8px solid #5b3aa6;
   }
 }
 
