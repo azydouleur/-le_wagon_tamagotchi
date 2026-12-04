@@ -4,7 +4,7 @@
     <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" },
                 data: { sound: "ui-back" } %>
     <h1 class="subpage__title">SHOP</h1>
-    <span class="subpage__spacer"></span>
+    <%= render "shared/coins" %>
   </header>
 
   <div class="shop">
@@ -27,13 +27,17 @@
           <% if item.locked_for?(current_user) %>
             <span class="shop__item-lock">UNLOCK AT LV <%= item.min_level %></span>
           <% else %>
-            <%# Buying is switched on together with the reward system (coins) %>
-            <button type="button" class="shop__buy" disabled><%= item.price %> coins</button>
+            <%# Coins are counted (CoinWallet); buying itself opens soon %>
+            <% if coin_wallet.can_afford?(item) %>
+              <button type="button" class="shop__buy shop__buy--affordable" disabled><%= item.price %> coins ✓</button>
+            <% else %>
+              <button type="button" class="shop__buy" disabled>Need <%= coin_wallet.missing_for(item) %> more</button>
+            <% end %>
           <% end %>
         </div>
       <% end %>
     </div>
   </div>
 
-  <p class="subpage__intro">Coins are coming soon: you will earn them with every right answer.</p>
+  <p class="subpage__intro">Earn 2 coins per right answer and 5 more for a perfect quiz. Buying opens soon!</p>
 </div>

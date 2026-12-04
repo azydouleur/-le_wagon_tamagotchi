@@ -23,7 +23,13 @@
       <ul class="dropdown-menu dropdown-menu-end">
         <li><%= link_to "Home", root_path, class: "dropdown-item" %></li>
         <% if user_signed_in? %>
-          <li><%= link_to "Shop", shop_path, class: "dropdown-item" %></li>
+          <li>
+            <%# Shop link with the coin balance (CoinWallet) %>
+            <%= link_to shop_path, class: "dropdown-item app-navbar__shop" do %>
+              <span>Shop</span>
+              <%= render "shared/coins" %>
+            <% end %>
+          </li>
           <li><%= link_to "Settings", edit_user_registration_path, class: "dropdown-item" %></li>
         <% end %>
         <li>
