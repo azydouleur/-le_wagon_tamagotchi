@@ -74,7 +74,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_select "a[href=?]", recaps_path
-    assert_select "a[href=?]", shop_path
+    assert_select ".app-navbar .dropdown-menu a[href=?]", shop_path
+    assert_select ".dashboard a[href=?]", shop_path, count: 0
     assert_select ".dashboard__streak-number", text: "0"
   end
 
