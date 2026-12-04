@@ -48,19 +48,6 @@
     <span class="dashboard__card-btn">ALL RECAPS ▸</span>
   <% end %>
 
-  <%= link_to shop_path, class: "dashboard__shop" do %>
-    <svg width="56" height="48" viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges">
-      <path fill="#1b1a2c" d="M4 1h5v1h1v1h1v4h3v2H0V7h1V3h1V2h1V1z"/>
-      <path fill="#8e5fe0" d="M4 2h5v1h1v4H2V3h2z"/>
-      <path fill="#ffc65a" d="M2 5h8v1H2z"/>
-      <path fill="#fff" d="M5 3h1v1H5z"/>
-    </svg>
-    <span>
-      <span class="dashboard__shop-title">SHOP</span>
-      <span class="dashboard__shop-text">Caps, boots &amp; more</span>
-    </span>
-  <% end %>
-
   <div class="dashboard__actions">
     <% if resumable_challenge %>
       <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel" %>
