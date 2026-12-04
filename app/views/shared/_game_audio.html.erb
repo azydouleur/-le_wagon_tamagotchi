@@ -1,0 +1,19 @@
+<%
+  effects = %w[
+    ui-click ui-select ui-back ui-confirm
+    tama-pet tama-sleepy tama-hungry tama-good tama-happy
+    quiz-start quiz-correct quiz-wrong quiz-complete
+  ].index_with { |name| asset_path("game_audio/#{name}.wav") }
+%>
+<div id="game-audio"
+     data-turbo-permanent
+     data-controller="audio"
+     data-audio-effects-value="<%= effects.to_json %>"
+     data-action="click@document->audio#click change@document->audio#change turbo:render@document->audio#pageChanged">
+  <button type="button" class="app-navbar__sound" aria-label="Sound" aria-pressed="false"
+          data-audio-target="toggle" data-action="audio#toggle" hidden>
+    Sound <span data-audio-target="status">off</span>
+  </button>
+  <audio data-audio-target="music" src="<%= asset_path("game_audio/tama-pixel-loop.m4a") %>" preload="none" loop hidden></audio>
+  <audio data-audio-target="effects" preload="none" hidden></audio>
+</div>
