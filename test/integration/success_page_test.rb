@@ -50,8 +50,8 @@ class SuccessPageTest < ActionDispatch::IntegrationTest
 
     get challenge_path(@challenge)
 
-    assert_select "a.btn-quiz[href=?]", recap_challenge_path(@challenge), text: "SKIP TO RECAP"
-    assert_select "a.btn-quiz[href=?]", challenge_chat_path(@challenge), text: "CHAT WITH ME"
+    assert_select ".btn-row a.btn-pixel[href=?]", recap_challenge_path(@challenge), text: "SKIP TO RECAP"
+    assert_select ".btn-row a.btn-pixel[href=?]", challenge_chat_path(@challenge), text: "CHAT WITH ME"
   end
 
   test "the chat is no longer on the success page" do

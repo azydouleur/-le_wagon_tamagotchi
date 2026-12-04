@@ -127,30 +127,10 @@
   color: #5f5e5a;
 }
 
+// Look: components/_buttons.scss
 .auth .btn-pixel {
-  display: block;
-  width: 100%;
   max-width: none;
   margin-top: 8px;
-  padding: 10px 0 8px;
-  background: #8e5fe0;
-  border: 0;
-  border-top: 3px solid #b9a3f0;
-  border-bottom: 6px solid #5b3aa6;
-  border-radius: 0;
-  color: #ffffff;
-  font-family: "Turret Road", sans-serif;
-  font-size: 1.2rem;
-
-  &:hover {
-    background: #9b6ef0;
-    color: #ffffff;
-  }
-
-  &:active {
-    transform: translateY(3px);
-    border-bottom-width: 3px;
-  }
 }
 
 .auth__link {

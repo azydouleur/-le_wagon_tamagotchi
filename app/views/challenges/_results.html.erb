@@ -18,8 +18,9 @@
                 alt: "#{tama_name_for(challenge.user)} after the quiz",
                 class: "success-page__tama" %>
 
-  <div class="success-page__actions">
-    <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-quiz" %>
-    <%= link_to "CHAT WITH ME", challenge_chat_path(challenge), class: "btn-quiz" %>
+  <%# Side by side on the phone (components/_buttons.scss) %>
+  <div class="btn-row">
+    <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-pixel btn-pixel--compact" %>
+    <%= link_to "CHAT WITH ME", challenge_chat_path(challenge), class: "btn-pixel btn-pixel--compact" %>
   </div>
 </section>
