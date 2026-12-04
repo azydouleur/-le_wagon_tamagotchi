@@ -27,9 +27,15 @@
           <% if item.locked_for?(current_user) %>
             <span class="shop__item-lock">UNLOCK AT LV <%= item.min_level %></span>
           <% else %>
-            <%# Coins are counted (CoinWallet); buying itself opens soon %>
-            <% if coin_wallet.can_afford?(item) %>
-              <button type="button" class="shop__buy shop__buy--affordable" disabled><%= item.price %> coins ✓</button>
+            <%# Coins: CoinWallet. Buying: PurchasesController %>
+            <% if coin_wallet.owns?(item) %>
+              <span class="shop__buy shop__buy--owned">OWNED</span>
+            <% elsif coin_wallet.can_afford?(item) %>
+              <%= button_to "BUY · #{item.price} coins", purchases_path,
+                            params: { item_key: item.key },
+                            class: "shop__buy shop__buy--affordable",
+                            form_class: "shop__buy-form",
+                            data: { sound: "ui-confirm" } %>
             <% else %>
               <button type="button" class="shop__buy" disabled>Need <%= coin_wallet.missing_for(item) %> more</button>
             <% end %>
@@ -39,5 +45,5 @@
     </div>
   </div>
 
-  <p class="subpage__intro">Earn 2 coins per right answer and 5 more for a perfect quiz. Buying opens soon!</p>
+  <p class="subpage__intro">Earn 2 coins per right answer and 5 more for a perfect quiz.</p>
 </div>

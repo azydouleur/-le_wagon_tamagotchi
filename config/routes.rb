@@ -9,6 +9,8 @@ Rails.application.routes.draw do
   # Dashboard extras: list of all AI recaps, the shop, renaming the pet
   get "recaps", to: "pages#recaps", as: :recaps
   get "shop", to: "pages#shop", as: :shop
+  # Buying an item of the shop: POST /purchases (item_key)
+  resources :purchases, only: :create
   resource :tamagotchi, only: %i[edit update]
 
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
