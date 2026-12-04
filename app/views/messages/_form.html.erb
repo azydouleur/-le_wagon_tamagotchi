@@ -7,7 +7,7 @@
         rows: 2,
         required: true,
         maxlength: Message::MAX_USER_CONTENT_LENGTH %>
-  <%= f.button type: "submit", class: "chat-form__send", aria: { label: "Send" } do %>
+  <%= f.button type: "submit", class: "chat-form__send", aria: { label: "Send" }, data: { sound: "ui-confirm" } do %>
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   <% end %>
 <% end %>

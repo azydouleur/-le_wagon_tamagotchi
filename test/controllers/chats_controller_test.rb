@@ -28,7 +28,7 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
 
     get challenge_chat_path(@challenge)
 
-    assert_select "a.btn-quiz[href=?]", recap_challenge_path(@challenge), text: "NEXT"
+    assert_select "a.btn-pixel[href=?]", recap_challenge_path(@challenge), text: "NEXT"
   end
 
   test "viewing the page does not create a chat" do

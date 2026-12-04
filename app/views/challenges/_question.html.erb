@@ -6,9 +6,11 @@
   </div>
 
   <div class="qcm-card__question">
-    <h1 class="qcm-card__title"><%= question.content %></h1>
+    <h1 class="<%= question_title_class(question.content) %>"><%= question.content %></h1>
     <% if answered %>
-      <p class="qcm-card__hint" role="status"><%= answered.correct? ? "Correct!" : "Wrong answer." %></p>
+      <p class="qcm-card__hint" role="status"
+         data-audio-cue="<%= answered.correct? ? "quiz-correct" : "quiz-wrong" %>"
+         data-audio-cue-id="answer-<%= answered.id %>"><%= answered.correct? ? "Correct!" : "Wrong answer." %></p>
     <% else %>
       <p class="qcm-card__hint">One answer only.</p>
     <% end %>
@@ -24,14 +26,15 @@
                                 checked: chosen, disabled: answered.present? %>
           <span class="qcm-answer__body">
             <span class="qcm-answer__marker"><%= ("A".ord + index).chr %></span>
-            <span class="qcm-answer__text"><%= answer.content %></span>
+            <span class="<%= answer_text_class(answer.content) %>"><%= answer.content %></span>
             <span class="qcm-answer__radio"></span>
           </span>
         </label>
       <% end %>
     </div>
 
-    <%= form.button "VALIDATE", type: :submit, class: "btn-quiz", disabled: answered.present? %>
+    <%= form.button "VALIDATE", type: :submit, class: "btn-pixel", disabled: answered.present?,
+                    data: { sound: "ui-confirm" } %>
   <% end %>
 
   <% if answered %>

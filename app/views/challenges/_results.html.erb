@@ -1,7 +1,9 @@
 <%# Success page (Figma "success page"), shown by challenges#show once the quiz is completed.
     Built by the chat developer, agreed with Developer 1.
     questions and results come in quiz order from ChallengesController#show. %>
-<section class="success-page__content">
+<%= tag.section class: "success-page__content",
+                data: (flash[:quiz_completed_id] == challenge.id ?
+                  { audio_cue: "quiz-complete", audio_cue_id: "quiz-#{challenge.id}" } : {}) do %>
   <ol class="results-strip success-recap" aria-label="Your results: <%= score %> out of <%= results.size %>">
     <% questions.zip(results).each_with_index do |(question, correct), index| %>
       <li class="results-chip success-recap__item <%= correct ? "results-chip--correct" : "results-chip--wrong" %>">
@@ -18,8 +20,9 @@
                 alt: "#{tama_name_for(challenge.user)} after the quiz",
                 class: "success-page__tama" %>
 
-  <div class="success-page__actions">
-    <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-quiz" %>
-    <%= link_to "CHAT WITH ME", challenge_chat_path(challenge), class: "btn-quiz" %>
+  <%# Side by side on the phone (components/_buttons.scss) %>
+  <div class="btn-row">
+    <%= link_to "SKIP TO RECAP", recap_challenge_path(challenge), class: "btn-pixel btn-pixel--compact" %>
+    <%= link_to "CHAT WITH ME", challenge_chat_path(challenge), class: "btn-pixel btn-pixel--compact" %>
   </div>
-</section>
+<% end %>

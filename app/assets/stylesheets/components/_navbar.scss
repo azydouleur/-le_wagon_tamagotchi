@@ -33,6 +33,32 @@
     gap: 6px;
   }
 
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  &__sound {
+    min-height: 40px;
+    padding: 0 10px;
+    border: 0;
+    background: #7345b4;
+    color: #fff;
+    font: 700 0.875rem "Turret Road", sans-serif;
+
+    &:hover,
+    &[aria-pressed="true"] {
+      background: #5b3aa6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
   &__rename {
     display: flex;
     align-items: center;

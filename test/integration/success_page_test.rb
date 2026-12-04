@@ -50,8 +50,8 @@ class SuccessPageTest < ActionDispatch::IntegrationTest
 
     get challenge_path(@challenge)
 
-    assert_select "a.btn-quiz[href=?]", recap_challenge_path(@challenge), text: "SKIP TO RECAP"
-    assert_select "a.btn-quiz[href=?]", challenge_chat_path(@challenge), text: "CHAT WITH ME"
+    assert_select ".btn-row a.btn-pixel[href=?]", recap_challenge_path(@challenge), text: "SKIP TO RECAP"
+    assert_select ".btn-row a.btn-pixel[href=?]", challenge_chat_path(@challenge), text: "CHAT WITH ME"
   end
 
   test "the chat is no longer on the success page" do
@@ -67,5 +67,25 @@ class SuccessPageTest < ActionDispatch::IntegrationTest
 
     assert_select ".success-page", 0
     assert_select ".qcm-card__title", "Question 1?"
+    assert_select "[data-audio-cue]", count: 0
+  end
+
+  test "plays a completion cue only on the first results page after the last verdict" do
+    questions = @challenge.questions.order(:id).to_a
+    questions[0...-1].each do |question|
+      @user.user_answers.create!(answer: question.answers.find_by!(score: 1))
+    end
+
+    answer = questions.last.answers.find_by!(score: 0)
+    post challenge_user_answers_path(@challenge), params: { user_answer: { answer_id: answer.id } }
+    follow_redirect!
+    assert_select '[role="status"][data-audio-cue="quiz-wrong"]', text: "Wrong answer."
+    assert_select '[data-audio-cue="quiz-complete"]', count: 0
+
+    get challenge_path(@challenge)
+    assert_select '.success-page__content[data-audio-cue="quiz-complete"]', count: 1
+
+    get challenge_path(@challenge)
+    assert_select '[data-audio-cue="quiz-complete"]', count: 0
   end
 end
