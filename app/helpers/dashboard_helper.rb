@@ -7,14 +7,26 @@ module DashboardHelper
 
   # What the pet says in its speech bubble, depending on its mood
   TAMA_SPEECH = {
-    "SLEEPY" => "Zzz… wake me up with a quiz!",
-    "HUNGRY" => "I'm getting hungry… one quiz?",
-    "GOOD" => "Ready to learn something new?",
-    "HAPPY" => "Best day ever! Let's keep going!"
+    "SLEEPY" => "Zzz… play with me?",
+    "HUNGRY" => "I'm hungry! One quiz?",
+    "GOOD" => "Ready for a quiz?",
+    "HAPPY" => "Yay! Best day ever!"
+  }.freeze
+
+  # Which picture of the pet fits its mood
+  TAMA_IMAGES = {
+    "SLEEPY" => "tamagotchi/tamagotchi_baby_blink.svg",
+    "HUNGRY" => "tamagotchi/tamagotchi_baby_hungry.svg",
+    "GOOD" => "tamagotchi/tamagotchi_baby_normal.svg",
+    "HAPPY" => "tamagotchi/tamagotchi_baby_happy.svg"
   }.freeze
 
   def tama_speech(feeling)
     TAMA_SPEECH.fetch(feeling, TAMA_SPEECH["GOOD"])
+  end
+
+  def tama_image(feeling)
+    TAMA_IMAGES.fetch(feeling, TAMA_IMAGES["GOOD"])
   end
 
   # Short date for the recap notes: "today", "yesterday" or "3 Dec"

@@ -23,9 +23,10 @@
                               percent: xp_percent(current_user) %>
   </div>
 
-  <div class="dashboard__pet">
-    <p class="dashboard__speech"><%= tama_speech(@tamagotchi_satisfaction.feeling) %></p>
-    <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg",
+  <% feeling = @tamagotchi_satisfaction.feeling %>
+  <div class="dashboard__pet dashboard__pet--<%= feeling.downcase %>">
+    <p class="dashboard__speech"><%= tama_speech(feeling) %></p>
+    <%= image_tag tama_image(feeling),
                   alt: current_user.tama_name.presence || "Your AI pet",
                   class: "dashboard__pet-img" %>
   </div>
