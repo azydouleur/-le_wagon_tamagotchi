@@ -23,11 +23,12 @@
                               percent: xp_percent(current_user) %>
   </div>
 
-  <div class="dashboard__pet">
+  <div class="dashboard__pet" data-tama-feeling="<%= @tamagotchi_satisfaction.feeling %>">
     <p class="dashboard__speech"><%= tama_speech(@tamagotchi_satisfaction.feeling) %></p>
-    <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg",
-                  alt: current_user.tama_name.presence || "Your AI pet",
-                  class: "dashboard__pet-img" %>
+    <button type="button" class="dashboard__pet-button" aria-label="Pet <%= tama_name_for(current_user) %>"
+            data-sound="tama-pet">
+      <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "", class: "dashboard__pet-img" %>
+    </button>
   </div>
 
   <%= link_to recaps_path, class: "dashboard__card dashboard__recap" do %>
@@ -50,8 +51,8 @@
 
   <div class="dashboard__actions">
     <% if resumable_challenge %>
-      <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel" %>
+      <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
     <% end %>
-    <%= button_to "PLAY", challenges_path, class: "btn-pixel" %>
+    <%= button_to "PLAY", challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
   </div>
 </div>
